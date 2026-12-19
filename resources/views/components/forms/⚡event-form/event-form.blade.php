@@ -1,8 +1,12 @@
 <form wire:submit="save" class="max-w-3xl space-y-6">
 
+    {{-- Event details --}}
+
     <div class="ple-form-section space-y-6">
 
-        <flux:heading size="lg">Event details</flux:heading>
+        <flux:heading size="lg">
+            Event details
+        </flux:heading>
 
         <flux:input
             label="Event title"
@@ -31,7 +35,9 @@
                 </flux:select.option>
 
             @endforeach
+
         </flux:select>
+
         <flux:textarea
             label="Description"
             wire:model="description"
@@ -40,10 +46,13 @@
 
     </div>
 
-    <div class="rounded-xl border border-zinc-200
-                p-6 dark:border-zinc-700 space-y-6">
+    {{-- Date and location --}}
 
-        <flux:heading size="lg">Date and location</flux:heading>
+    <div class="ple-form-section space-y-6">
+
+        <flux:heading size="lg">
+            Date and location
+        </flux:heading>
 
         <div class="grid gap-4 md:grid-cols-2">
 
@@ -73,40 +82,150 @@
 
     </div>
 
-    <div class="ple-form-actions">
+    {{-- Publishing --}}
+
+    <div class="ple-form-section space-y-4">
+
+        <div class="flex items-center justify-between">
+
+            <flux:heading size="lg">
+                Publishing
+            </flux:heading>
+
+            @if ($status === 'published')
+                <flux:badge color="green">
+                    Published
+                </flux:badge>
+            @else
+                <flux:badge color="zinc">
+                    Draft
+                </flux:badge>
+            @endif
+
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+
+            {{-- Draft --}}
+
+            <label
+                wire:key="publishing-draft"
+                @class([
+                    'relative flex cursor-pointer items-start gap-3',
+                    'rounded-xl border p-4 transition-all duration-200',
+                    'border-zinc-900 bg-zinc-100 dark:border-zinc-400 dark:bg-zinc-800'
+                        => $status === 'draft',
+                    'border-zinc-200 bg-white hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900'
+                        => $status !== 'draft',
+                ])
+            >
+
+                <input
+                    type="radio"
+                    wire:model.live="status"
+                    value="draft"
+                    class="mt-1 accent-zinc-900"
+                />
+
+                <div class="flex-1 space-y-1">
+
+                    <div class="flex items-center gap-2">
+
+                        <flux:icon.document-text
+                            class="size-5 text-zinc-500"
+                        />
+
+                        <flux:heading>
+                            Draft
+                        </flux:heading>
+
+                    </div>
+
+                    <flux:text size="sm">
+                        Hidden from the public catalogue.
+                    </flux:text>
+
+                </div>
+
+            </label>
+
+            {{-- Published --}}
+
+            <label
+                wire:key="publishing-published"
+                @class([
+                    'relative flex cursor-pointer items-start gap-3',
+                    'rounded-xl border p-4 transition-all duration-200',
+                    'border-green-600 bg-green-50 dark:bg-green-950'
+                        => $status === 'published',
+                    'border-zinc-200 bg-white hover:border-green-500 dark:border-zinc-700 dark:bg-zinc-900'
+                        => $status !== 'published',
+                ])
+            >
+
+                <input
+                    type="radio"
+                    wire:model.live="status"
+                    value="published"
+                    class="mt-1 accent-green-600"
+                />
+
+                <div class="flex-1 space-y-1">
+
+                    <div class="flex items-center gap-2">
+
+                        <flux:icon.globe-alt
+                            class="size-5 text-green-600"
+                        />
+
+                        <flux:heading>
+                            Published
+                        </flux:heading>
+
+                    </div>
+
+                    <flux:text size="sm">
+                        Visible in the public catalogue and mobile app.
+                    </flux:text>
+
+                </div>
+
+            </label>
+
+        </div>
+
+        <flux:error name="status" />
+
+    </div>
+
+    {{-- Form actions --}}
+
+    <div class="flex items-center justify-end gap-3
+                border-t border-zinc-200 pt-6
+                dark:border-zinc-700">
 
         <flux:button
+            variant="ghost"
             :href="route('admin.events.index')"
             wire:navigate
         >
             Cancel
         </flux:button>
 
-        <flux:separator />
-
-        <flux:heading size="lg">
-            Publishing
-        </flux:heading>
-
-        <flux:select
-            wire:model="status"
-            label="Event status"
-            description="Published events are visible in the mobile application."
-        >
-            <flux:select.option value="draft">
-                Draft
-            </flux:select.option>
-
-            <flux:select.option value="published">
-                Published
-            </flux:select.option>
-        </flux:select>
-
         <flux:button
             type="submit"
             variant="primary"
+            icon="check"
+            wire:loading.attr="disabled"
+            wire:target="save"
         >
-            Save event
+            <span wire:loading.remove wire:target="save">
+                Save event
+            </span>
+
+            <span wire:loading wire:target="save">
+                Saving...
+            </span>
         </flux:button>
 
     </div>
