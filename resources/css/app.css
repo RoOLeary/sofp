@@ -165,6 +165,34 @@ select:focus[data-flux-control] {
     display: none;
 }
 
+/* PLÉ — Sidebar transition */
+
+@media (min-width: 1024px) {
+
+    .ple-sidebar {
+        transition:
+            width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            min-width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            max-width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            flex-basis 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ple-sidebar a {
+        white-space: nowrap;
+    }
+
+    .ple-sidebar [data-flux-icon] {
+        flex-shrink: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ple-sidebar {
+        transition: none;
+    }
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
