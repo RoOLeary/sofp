@@ -58,7 +58,12 @@ Route::prefix('v1')
 
 
         // Speakers
-        Route::get('/events/{event}/speakers',[SpeakerController::class, 'index']
-            )->name('api.events.speakers.index');
+        Route::get('/speakers', [SpeakerController::class, 'index'])
+            ->name('api.speakers.index');
+
+        Route::get('/events/{event}/speakers', [
+            SpeakerController::class,
+            'forEvent',
+        ])->name('api.events.speakers.index');
 
     });
