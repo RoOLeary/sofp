@@ -1,0 +1,58 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Api\V1\EventController;
+use App\Http\Controllers\Api\V1\EventCategoryController;
+use App\Http\Controllers\Api\V1\TicketTypeController;
+
+/*
+|--------------------------------------------------------------------------
+| Existing authenticated user endpoint
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+/*
+|--------------------------------------------------------------------------
+| Public API v1
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('v1')
+    ->name('api.v1.')
+    ->group(function () {
+
+        // Events
+
+        Route::get('/events', [EventController::class, 'index'])
+            ->name('events.index');
+
+        Route::get('/events/{event:slug}', [EventController::class, 'show'])
+            ->name('events.show');
+
+        // Event categories
+
+        Route::get('/categories', [EventCategoryController::class, 'index'])
+            ->name('categories.index');
+
+        Route::get('/categories/{category:slug}', [EventCategoryController::class, 'show'])
+            ->name('categories.show');
+
+        Route::get('/categories/{category:slug}/events', [EventCategoryController::class, 'events'])
+            ->name('categories.events');
+
+        // Ticket types
+
+        Route::get('/events/{event:slug}/ticket-types', [TicketTypeController::class, 'index'])
+            ->name('ticket-types.index');
+
+        Route::get('/events/{event:slug}/ticket-types/{ticketType}', [TicketTypeController::class, 'show'])
+            ->whereNumber('ticketType')
+            ->name('ticket-types.show');
+
+    });

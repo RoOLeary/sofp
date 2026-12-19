@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+
+.ple-sidebar {
+    background-color: #18181b !important;
+    color: #e4e4e7;
+    border-color: #27272a;
+}
+
+.ple-sidebar a:hover {
+    background-color: #27272a;
+    color: #ffffff;
+}
+
+/* PLÉ — Dashboard Widgets */
+
+.ple-stat {
+    background: var(--ple-panel, #ffffff);
+    border: 1px solid var(--ple-border, #e4e4e7);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.045);
+    transition: all 150ms ease;
+}
+
+.ple-stat:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+}
+
+.ple-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgb(196 61 35 / 0.08);
+    color: var(--color-accent-content);
+}
+
+.ple-stat-value {
+    font-size: 2rem;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+.ple-stat-label {
+    color: var(--ple-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.ple-panel {
+    background: var(--ple-panel, #ffffff);
+    border: 1px solid var(--ple-border, #e4e4e7);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.035);
+}
+
+.ple-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ple-border);
+}
+
+.ple-panel-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ple-border);
+}
+
+.ple-list-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--ple-workspace);
+    color: var(--ple-muted);
+}
+
+/* PLÉ — Sidebar Navigation */
+
+.ple-nav-heading {
+    padding: 1.25rem 0.75rem 0.375rem;
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Collapsed desktop sidebar */
+
+[data-flux-sidebar-collapsed-desktop] .ple-nav-heading {
+    display: none;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */

@@ -1,0 +1,1 @@
+import './sofp-scanner.js';

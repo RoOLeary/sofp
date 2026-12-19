@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Event extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'event_category_id',
+        'title',
+        'slug',
+        'description',
+        'venue',
+        'location',
+        'image_url',
+        'link',
+        'starts_at',
+        'ends_at',
+        'capacity',
+        'status',
+    ];
+
+    protected $casts = [
+        'starts_at' => 'datetime',
+        'ends_at' => 'datetime',
+        'capacity' => 'integer',
+    ];
+
+    public function category()
+    {
+        return $this->belongsTo(
+            EventCategory::class,
+            'event_category_id'
+        );
+    }
+
+    public function ticketTypes()
+    {
+        return $this->hasMany(TicketType::class);
+    }
+}
