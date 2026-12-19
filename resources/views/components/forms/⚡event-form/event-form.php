@@ -19,6 +19,7 @@ return new class extends Component
     public string $starts_at = '';
     public string $ends_at = '';
     public string $eventCategoryId = '';
+    public string $status = 'draft';
 
     #[Computed]
     public function categories()
@@ -30,7 +31,7 @@ return new class extends Component
     {
         if ($event?->exists) {
             $this->event = $event;
-
+            $this->status = $event->status ?? 'draft';
             $this->title = $event->title;
             $this->slug = $event->slug;
             $this->description = $event->description ?? '';
@@ -75,6 +76,10 @@ return new class extends Component
 
         $this->validate([
             'eventCategoryId' => 'nullable|integer|exists:event_categories,id',
+            'status' => ['required', Rule::in([
+                'draft',
+                'published',
+            ])],
         ]);
 
         $validated['event_category_id'] = $this->eventCategoryId === ''

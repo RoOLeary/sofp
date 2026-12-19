@@ -82,6 +82,26 @@
             Cancel
         </flux:button>
 
+        <flux:separator />
+
+        <flux:heading size="lg">
+            Publishing
+        </flux:heading>
+
+        <flux:select
+            wire:model="status"
+            label="Event status"
+            description="Published events are visible in the mobile application."
+        >
+            <flux:select.option value="draft">
+                Draft
+            </flux:select.option>
+
+            <flux:select.option value="published">
+                Published
+            </flux:select.option>
+        </flux:select>
+
         <flux:button
             type="submit"
             variant="primary"
