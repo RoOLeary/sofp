@@ -10,24 +10,54 @@ class SpeakerController extends Controller
 {
     public function index()
     {
-        $events = Event::query()
-            ->where('status', 'published')
-            ->with('speakers.category')
-            ->get();
+    $speakers = Speaker::query()
 
-        $speakers = $events
-            ->flatMap(fn ($event) =>
-                $event->speakers->map(fn ($speaker) =>
-                    $this->formatSpeaker($speaker, $event)
-                )
-            )
-            ->sortBy('name')
-            ->values();
+        ->whereHas('events', function ($query) {
+            $query->where('events.status', 'published');
+        })
 
-        return response()->json([
-            'data' => $speakers,
+        ->with([
+            'category',
+            'events' => fn ($query) =>
+                $query->where('events.status', 'published'),
+        ])
+
+        ->orderBy('name')
+        ->get()
+
+        ->map(fn ($speaker) => [
+
+            'id' => (string) $speaker->id,
+
+            'slug' => $speaker->slug,
+
+            'name' => $speaker->name,
+
+            'role' => $speaker->role ?? '',
+
+            'bio' => $speaker->bio ?? '',
+
+            'imageUrl' => $speaker->image_url ?? '',
+
+            'category' => $speaker->category?->name,
+
+            'appearances' => $speaker->events
+                ->map(fn ($event) => [
+
+                    'eventId' => (string) $event->id,
+
+                    'eventTitle' => $event->title,
+
+                    'talkTitle' => $event->pivot->talk_title ?? '',
+
+                ])->values(),
+
         ]);
-    }
+
+    return response()->json([
+        'data' => $speakers,
+    ]);
+}
 
     public function forEvent(Event $event)
     {
