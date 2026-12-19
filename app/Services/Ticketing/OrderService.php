@@ -23,7 +23,7 @@ class OrderService
         bool $simulatePayment,
         string $requestKey,
     ): Order {
-        if (!app()->isLocal()) {
+    if (\Illuminate\Support\Facades\Gate::denies('access-ticketing-demo')) {
             throw ValidationException::withMessages(['order' => 'Demo ordering is only available locally.']);
         }
 

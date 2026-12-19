@@ -4,74 +4,98 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
+// Dashboard
+
 Route::view('/dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
+    ->middleware([
+        'auth',
+        'verified',
+        'can:access-ticketing-admin',
+    ])
     ->name('dashboard');
 
-Route::middleware(['auth', 'verified'])
+// Administration
+
+Route::middleware([
+    'auth',
+    'verified',
+    'can:access-ticketing-admin',
+])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
 
-    // Events
-    Route::livewire('/events', 'pages::events.index')
-        ->name('events.index');
+        // Events
 
-    Route::livewire('/events/create', 'pages::events.create')
-        ->name('events.create');
+        Route::livewire('/events', 'pages::events.index')
+            ->name('events.index');
 
-    Route::livewire('/events/{event}/edit', 'pages::events.edit')
-        ->name('events.edit');
+        Route::livewire('/events/create', 'pages::events.create')
+            ->name('events.create');
 
-    Route::livewire('/events/{event}', 'pages::events.show')
-        ->name('events.show');
+        Route::livewire('/events/{event}/edit', 'pages::events.edit')
+            ->name('events.edit');
 
-    // Categories
-    Route::livewire('/categories', 'pages::categories.index')
-        ->name('categories.index');
+        Route::livewire('/events/{event}', 'pages::events.show')
+            ->name('events.show');
 
-    // Ticket Types
-    Route::livewire('/ticket-types', 'pages::ticket-types.index')
-        ->name('ticket-types.index');
+        // Categories
 
-    // Orders
-    Route::livewire('/orders', 'pages::orders.index')
-        ->name('orders.index');
+        Route::livewire('/categories', 'pages::categories.index')
+            ->name('categories.index');
 
-    Route::livewire('/orders/{order}', 'pages::orders.show')
-        ->name('orders.show');
+        // Ticket Types
 
-    // Issued tickets
-    Route::livewire('/tickets', 'pages::tickets.index')
-        ->name('tickets.index');
+        Route::livewire('/ticket-types', 'pages::ticket-types.index')
+            ->name('ticket-types.index');
 
-    Route::livewire('/tickets/{ticket}', 'pages::tickets.show')
-        ->name('tickets.show');
+        // Orders
 
-    // Customers
-    Route::livewire('/customers', 'pages::customers.index')
-        ->name('customers.index');
+        Route::livewire('/orders', 'pages::orders.index')
+            ->name('orders.index');
 
-    Route::livewire('/customers/{customer}', 'pages::customers.show')
-        ->name('customers.show');
+        Route::livewire('/orders/{order}', 'pages::orders.show')
+            ->name('orders.show');
 
-    // Payments
-    Route::livewire('/payments', 'pages::payments.index')
-        ->name('payments.index');
+        // Issued Tickets
 
-    // Reporting
-    Route::livewire('/reports', 'pages::reports.index')
-        ->name('reports.index');
+        Route::livewire('/tickets', 'pages::tickets.index')
+            ->name('tickets.index');
 
-    // Check-ins
-    Route::livewire('/check-ins', 'pages::check-ins.index')
-        ->name('check-ins.index');
+        Route::livewire('/tickets/{ticket}', 'pages::tickets.show')
+            ->name('tickets.show');
 
-    Route::livewire('/scanner', 'pages::check-ins.scanner')
-        ->name('scanner');
-});
+        // Customers
 
-if (app()->isLocal()) {
+        Route::livewire('/customers', 'pages::customers.index')
+            ->name('customers.index');
+
+        Route::livewire('/customers/{customer}', 'pages::customers.show')
+            ->name('customers.show');
+
+        // Payments
+
+        Route::livewire('/payments', 'pages::payments.index')
+            ->name('payments.index');
+
+        // Reporting
+
+        Route::livewire('/reports', 'pages::reports.index')
+            ->name('reports.index');
+
+        // Check-ins
+
+        Route::livewire('/check-ins', 'pages::check-ins.index')
+            ->name('check-ins.index');
+
+        Route::livewire('/scanner', 'pages::check-ins.scanner')
+            ->name('scanner');
+
+    });
+
+// Protected Demo Ticket API
+
+if (app()->isLocal() || config('ticketing.demo_enabled')) {
 
     Route::get('/api/v1/demo/tickets/{ticket}', function (
         \App\Models\Ticket $ticket
@@ -82,8 +106,11 @@ if (app()->isLocal()) {
                 'qr_token' => $ticket->qr_token,
             ]);
 
-    })->middleware(['auth', 'verified'])
-      ->name('api.v1.demo.tickets.show');
+    })->middleware([
+        'auth',
+        'verified',
+        'can:access-ticketing-demo',
+    ])->name('api.v1.demo.tickets.show');
 
 }
 

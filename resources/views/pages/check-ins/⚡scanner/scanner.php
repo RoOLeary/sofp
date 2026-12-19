@@ -8,13 +8,13 @@ return new class extends Component {
     public string $eventId = '';
     public string $credential = '';
     public array $result = [];
-    public function mount(): void { abort_unless(app()->isLocal(),403); }
+    public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
     #[Computed]
     public function events() { return Event::whereIn('status',['draft','published'])->orderBy('title')->get(); }
     public function updatedEventId(): void { $this->result = []; $this->credential = ''; }
     public function redeem(string $credential, string $method = 'camera'): void
     {
-        abort_unless(app()->isLocal() && auth()->check(),403);
+        abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo') && auth()->check(),403);
         $this->validate(['eventId'=>'required|integer|exists:events,id']);
         if (strlen($credential) > 128 || !in_array($method,['camera','manual'],true)) {
             $this->result = ['ok'=>false,'message'=>'Invalid ticket credential.'];

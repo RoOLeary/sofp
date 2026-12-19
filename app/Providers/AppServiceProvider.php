@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +26,25 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        Gate::define('access-ticketing-admin', function (User $user) {
+            return app()->isLocal() || (
+                $user->email_verified_at !== null
+                && in_array(
+                    strtolower($user->email),
+                    config('ticketing.admin_emails', []),
+                    true
+                )
+            );
+        });
+
+        Gate::define('access-ticketing-demo', function (User $user) {
+            return Gate::forUser($user)->allows('access-ticketing-admin')
+                && (
+                    app()->isLocal()
+                    || config('ticketing.demo_enabled', false)
+                );
+        });
     }
 
     /**

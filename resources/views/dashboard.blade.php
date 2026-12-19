@@ -1,8 +1,17 @@
 <x-layouts::app :title="__('Dashboard')">
-    @if(app()->isLocal())
+
+    @can('access-ticketing-demo')
+
         <livewire:dashboard-overview />
+
     @else
+
         <flux:heading size="xl">Dashboard</flux:heading>
-        <flux:text>Ticketing reporting is not enabled outside the local environment yet.</flux:text>
-    @endif
+
+        <flux:text>
+            Ticketing reporting is not enabled.
+        </flux:text>
+
+    @endcan
+
 </x-layouts::app>

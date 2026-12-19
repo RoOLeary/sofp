@@ -6,7 +6,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 return new class extends Component {
-    public function mount(): void { abort_unless(app()->isLocal(),403); }
+    public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
     #[Computed]
     public function summary() { return app(ReportingService::class)->overview(); }
     #[Computed]

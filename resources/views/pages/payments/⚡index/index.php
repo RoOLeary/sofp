@@ -13,7 +13,7 @@ return new class extends Component
 
     public function mount(): void
     {
-        abort_unless(app()->isLocal(), 403);
+        abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403);
     }
 
     public function updatedSearch(): void

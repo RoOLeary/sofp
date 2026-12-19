@@ -8,7 +8,7 @@ use Livewire\WithPagination;
 return new class extends Component {
     use WithPagination;
     public string $eventId = '';
-    public function mount(): void { abort_unless(app()->isLocal(),403); }
+    public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
     public function updatedEventId(): void { $this->resetPage(); }
     #[Computed]
     public function events() { return Event::orderBy('title')->get(); }

@@ -7,7 +7,7 @@ use Livewire\WithPagination;
 return new class extends Component {
     use WithPagination;
     public string $search = '';
-    public function mount(): void { abort_unless(app()->isLocal(), 403); }
+    public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403); }
     public function updatedSearch(): void { $this->resetPage(); }
     #[Computed]
     public function tickets()

@@ -23,7 +23,7 @@ return new class extends Component {
 
     public function mount(): void
     {
-        abort_unless(app()->isLocal(), 403);
+        abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403);
         $this->requestKey = (string) Str::ulid();
     }
     public function updatedEventId(): void { $this->ticketTypeId = ''; }
@@ -49,7 +49,7 @@ return new class extends Component {
     }
     public function save(OrderService $service)
     {
-        abort_unless(app()->isLocal(), 403);
+        abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403);
         $data = $this->validate([
             'customerId' => 'required|integer|exists:customers,id',
             'eventId' => 'required|integer|exists:events,id',

@@ -14,7 +14,7 @@ return new class extends Component {
     public string $search = '';
     public string $notice = '';
 
-    public function mount(): void { abort_unless(app()->isLocal(), 403); }
+    public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403); }
     public function updatedSearch(): void { $this->resetPage(); }
 
     #[Computed]
@@ -28,7 +28,7 @@ return new class extends Component {
     }
     public function edit(int $id): void
     {
-        abort_unless(app()->isLocal(), 403);
+        abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403);
         $customer = Customer::findOrFail($id);
         $this->editingId = $customer->id;
         $this->name = $customer->name;
@@ -38,7 +38,7 @@ return new class extends Component {
     }
     public function save(): void
     {
-        abort_unless(app()->isLocal(), 403);
+        abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'), 403);
         $data = $this->validate(['name' => 'required|string|max:255', 'email' => 'required|email|max:255']);
         if ($this->editingId !== null) {
             Customer::findOrFail($this->editingId)->update($data);
