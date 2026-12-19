@@ -149,6 +149,53 @@
 
             </label>
 
+            <div class="ple-form-section space-y-6">
+
+                <flux:heading size="lg">
+                    Media &amp; links
+                </flux:heading>
+
+                <flux:input
+                    label="Event image URL"
+                    wire:model.blur="image_url"
+                    type="url"
+                    placeholder="https://example.com/event.jpg"
+                    description="Displayed on event cards and within the mobile application."
+                />
+
+                @if (filter_var($image_url, FILTER_VALIDATE_URL))
+                    <img
+                        src="{{ $image_url }}"
+                        alt="Event image preview"
+                        class="h-48 w-full rounded-xl object-cover"
+                    />
+                @endif
+
+                <flux:input
+                    label="External website"
+                    wire:model="link"
+                    type="url"
+                    placeholder="https://example.com"
+                />
+
+            </div>
+
+            <div class="ple-form-section space-y-6">
+
+                <flux:heading size="lg">
+                    Capacity &amp; admission
+                </flux:heading>
+
+                <flux:input
+                    label="Maximum event capacity"
+                    wire:model="capacity"
+                    type="number"
+                    min="1"
+                    description="Maximum number of attendees across all ticket types. Leave blank for unlimited capacity."
+                />
+
+            </div>
+
             {{-- Published --}}
 
             <label

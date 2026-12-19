@@ -20,6 +20,9 @@ return new class extends Component
     public string $ends_at = '';
     public string $eventCategoryId = '';
     public string $status = 'draft';
+    public string $image_url = '';
+    public string $link = '';
+    public string $capacity = '';
 
     #[Computed]
     public function categories()
@@ -39,6 +42,9 @@ return new class extends Component
             $this->venue = $event->venue ?? '';
             $this->location = $event->location ?? '';
             $this->status = $event->status ?? 'draft';
+            $this->image_url = $event->image_url ?? '';
+            $this->link = $event->link ?? '';
+            $this->capacity = (string) ($event->capacity ?? '');
 
             $this->eventCategoryId = (string) (
                 $event->event_category_id ?? ''
@@ -98,6 +104,12 @@ return new class extends Component
                 ]),
             ],
 
+            'image_url' => 'nullable|url:http,https|max:255',
+            'link' => 'nullable|url:http,https|max:255',
+            'capacity' => 'nullable|integer|min:1',
+
+            
+
         ]);
 
         // Convert the Livewire form property to the database column.
@@ -111,7 +123,18 @@ return new class extends Component
 
         // Normalise optional fields.
 
+       // Normalise optional fields.
+
         $validated['ends_at'] = $validated['ends_at'] ?: null;
+        $validated['description'] = $this->description ?: null;
+        $validated['venue'] = $this->venue ?: null;
+        $validated['location'] = $this->location ?: null;
+        $validated['image_url'] = $this->image_url ?: null;
+        $validated['link'] = $this->link ?: null;
+
+        $validated['capacity'] = $this->capacity === ''
+            ? null
+            : (int) $this->capacity;
 
         // Create or update the event.
 

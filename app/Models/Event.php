@@ -23,6 +23,9 @@ class Event extends Model
         'ends_at',
         'capacity',
         'status',
+        'image_url',
+        'link',
+        'capacity',
     ];
 
     protected $casts = [
