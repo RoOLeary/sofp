@@ -99,6 +99,91 @@
 
         @endforelse
 
+        {{-- Assigned Speakers --}}
+
+<div class="ple-form-section space-y-4">
+
+    <div class="flex items-center justify-between">
+
+        <flux:heading size="lg">
+            Speakers
+        </flux:heading>
+
+        <flux:button
+            size="sm"
+            icon="microphone"
+            :href="route('admin.speakers.index')"
+            wire:navigate
+        >
+            Manage speakers
+        </flux:button>
+
+    </div>
+
+    @forelse ($event->speakers as $speaker)
+
+        <div
+            wire:key="event-speaker-{{ $speaker->id }}"
+            class="flex items-center gap-4
+                   border-b border-zinc-200 py-4
+                   last:border-b-0 dark:border-zinc-700"
+        >
+
+            @if ($speaker->image_url)
+
+                <img
+                    src="{{ $speaker->image_url }}"
+                    alt="{{ $speaker->name }}"
+                    class="size-14 rounded-lg object-cover"
+                />
+
+            @else
+
+                <flux:avatar :name="$speaker->name" />
+
+            @endif
+
+            <div class="flex-1">
+
+                <div class="font-semibold">
+                    {{ $speaker->name }}
+                </div>
+
+                <flux:text size="sm">
+                    {{ $speaker->role }}
+                </flux:text>
+
+                @if ($speaker->pivot->talk_title)
+
+                    <div class="mt-1 text-sm font-medium">
+                        {{ $speaker->pivot->talk_title }}
+                    </div>
+
+                @endif
+
+            </div>
+
+            <flux:button
+                size="sm"
+                variant="ghost"
+                icon="pencil-square"
+                :href="route('admin.speakers.edit', $speaker)"
+                wire:navigate
+            >
+                Edit
+            </flux:button>
+
+        </div>
+
+    @empty
+
+        <flux:text class="py-6">
+            No speakers assigned to this event.
+        </flux:text>
+
+    @endforelse
+
+</div>
     </div>
 
 </div>

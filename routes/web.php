@@ -14,16 +14,16 @@ Route::view('/dashboard', 'dashboard')
     ])
     ->name('dashboard');
 
-// Administration
+    // Administration
 
-Route::middleware([
-    'auth',
-    'verified',
-    'can:access-ticketing-admin',
-])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
+    Route::middleware([
+        'auth',
+        'verified',
+        'can:access-ticketing-admin',
+    ])
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
 
         // Events
 
@@ -48,6 +48,24 @@ Route::middleware([
 
         Route::livewire('/ticket-types', 'pages::ticket-types.index')
             ->name('ticket-types.index');
+
+        // Speakers
+
+        Route::livewire('/speakers', 'pages::speakers.index')
+            ->name('speakers.index');
+
+        Route::livewire('/speakers/create', 'pages::speakers.form')
+            ->name('speakers.create');
+
+        Route::livewire('/speakers/{speaker}/edit', 'pages::speakers.form')
+            ->name('speakers.edit');
+
+        // Speaker Categories
+
+        Route::livewire(
+            '/speaker-categories',
+            'pages::speaker-categories.index'
+        )->name('speaker-categories.index');
 
         // Orders
 

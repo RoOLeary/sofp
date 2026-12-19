@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\EventCategoryController;
 use App\Http\Controllers\Api\V1\TicketTypeController;
+use App\Http\Controllers\Api\V1\SpeakerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -54,5 +55,10 @@ Route::prefix('v1')
         Route::get('/events/{event:slug}/ticket-types/{ticketType}', [TicketTypeController::class, 'show'])
             ->whereNumber('ticketType')
             ->name('ticket-types.show');
+
+
+        // Speakers
+        Route::get('/events/{event}/speakers',[SpeakerController::class, 'index']
+            )->name('api.events.speakers.index');
 
     });

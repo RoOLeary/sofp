@@ -85,6 +85,18 @@
                     Ticket Types
                 </flux:sidebar.item>
 
+                <flux:sidebar.item
+                    icon="microphone"
+                    :href="route('admin.speakers.index')"
+                    :current="request()->routeIs(
+                        'admin.speakers.*',
+                        'admin.speaker-categories.*'
+                    )"
+                    wire:navigate
+                >
+                    Speakers
+                </flux:sidebar.item>
+
                 {{-- Sales & Operations --}}
 
                 <div class="ple-nav-heading">
