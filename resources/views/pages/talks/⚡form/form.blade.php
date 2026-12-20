@@ -139,22 +139,99 @@
                             p-6 dark:border-zinc-700">
 
                     <flux:heading size="lg">
-                        Media & Resources
+                        Media &amp; Resources
                     </flux:heading>
 
-                    <flux:input
-                        wire:model.live.debounce.500ms="image_url"
-                        label="Cover image URL"
-                        type="url"
-                    />
+                    <div class="overflow-hidden rounded-xl border border-zinc-200
+                                dark:border-zinc-700">
 
-                    @if (filter_var($image_url, FILTER_VALIDATE_URL))
-                        <img
-                            src="{{ $image_url }}"
-                            alt="Talk cover preview"
-                            class="max-h-56 w-full rounded-lg object-cover"
+                        @if ($cover && !$errors->has('cover'))
+
+                            <img
+                                src="{{ $cover->temporaryUrl() }}"
+                                alt="New talk cover preview"
+                                class="aspect-video w-full object-cover"
+                            />
+
+                        @elseif ($talk?->image_path)
+
+                            <img
+                                src="{{ $talk->image_url }}"
+                                alt="{{ $title ?: 'Talk cover' }}"
+                                class="aspect-video w-full object-cover"
+                            />
+
+                        @elseif (
+                            filter_var($image_url, FILTER_VALIDATE_URL) &&
+                            in_array(parse_url($image_url, PHP_URL_SCHEME), ['http', 'https'])
+                        )
+
+                            <img
+                                src="{{ $image_url }}"
+                                alt="Talk cover preview"
+                                class="aspect-video w-full object-cover"
+                            />
+
+                        @else
+
+                            <div class="flex aspect-video w-full items-center justify-center
+                                        bg-zinc-100 dark:bg-zinc-800">
+                                <flux:icon.photo class="size-12 text-zinc-400" />
+                            </div>
+
+                        @endif
+
+                    </div>
+
+                    <flux:field>
+
+                        <flux:label>Upload talk cover</flux:label>
+
+                        <input
+                            type="file"
+                            wire:model="cover"
+                            accept="image/jpeg,image/png,image/webp"
+                            class="block w-full text-sm text-zinc-500
+                                   file:mr-4 file:cursor-pointer file:rounded-lg
+                                   file:border-0 file:bg-zinc-100
+                                   file:px-4 file:py-2.5 file:font-medium
+                                   dark:file:bg-zinc-700 dark:file:text-white"
                         />
+
+                        <flux:description>
+                            JPG, PNG or WebP. Maximum 5 MB.
+                            A landscape image (16:9) is recommended.
+                        </flux:description>
+
+                        <flux:error name="cover" />
+
+                    </flux:field>
+
+                    <div
+                        wire:loading
+                        wire:target="cover"
+                        class="text-sm text-zinc-500"
+                    >
+                        Uploading cover...
+                    </div>
+
+                    @if ($cover && !$errors->has('cover'))
+
+                        <flux:badge color="green" icon="check">
+                            Ready to save
+                        </flux:badge>
+
                     @endif
+
+                    <flux:separator />
+
+                    <flux:input
+                        wire:model.blur="image_url"
+                        label="External cover image URL"
+                        type="url"
+                        placeholder="https://..."
+                        description="Used when no talk cover has been uploaded."
+                    />
 
                     <flux:input
                         wire:model="recording_url"
@@ -245,8 +322,16 @@
                 type="submit"
                 variant="primary"
                 icon="check"
+                wire:loading.attr="disabled"
+                wire:target="cover,save"
             >
-                Save talk
+                <span wire:loading.remove wire:target="save">
+                    Save talk
+                </span>
+
+                <span wire:loading wire:target="save">
+                    Saving...
+                </span>
             </flux:button>
 
         </div>

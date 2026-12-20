@@ -74,11 +74,21 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/speakers/{speaker}/edit', 'pages::speakers.form')
             ->name('speakers.edit');
 
-        // User Management
+   
+        // Users
 
-        Route::livewire('/users', 'pages::users.index')
-            ->middleware('can:manage-users')
-            ->name('users.index');
+        Route::middleware('can:manage-users')->group(function () {
+
+            Route::livewire('/users', 'pages::admin.users.index')
+                ->name('users.index');
+
+            Route::livewire('/users/create', 'pages::admin.users.form')
+                ->name('users.create');
+
+            Route::livewire('/users/{user}/edit', 'pages::admin.users.form')
+                ->name('users.edit');
+
+        });
 
         // Speaker Categories
 

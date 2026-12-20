@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 
 class Talk extends Model
 {
@@ -25,6 +27,8 @@ class Talk extends Model
         'starts_at',
         'ends_at',
         'status',
+        'image_url',
+        'image_path',
     ];
 
     protected function casts(): array
@@ -53,5 +57,20 @@ class Talk extends Model
             ->whereHas('event', function ($query) {
                 $query->where('status', 'published');
             });
+    }
+
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function (?string $value, array $attributes): ?string {
+                if (!empty($attributes['image_path'])) {
+                    return Storage::disk(
+                        config('filesystems.media_disk', 'public')
+                    )->url($attributes['image_path']);
+                }
+
+                return $value;
+            },
+        );
     }
 }

@@ -5,13 +5,18 @@ use App\Models\Speaker;
 use App\Models\Talk;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 new class extends Component
 {
+    use WithFileUploads;
+
     public ?Talk $talk = null;
+    public $cover = null;
 
     public string $event_id = '';
     public string $title = '';
@@ -54,7 +59,7 @@ new class extends Component
         $this->description = $talk->description ?? '';
         $this->type = $talk->type;
         $this->stage = $talk->stage ?? '';
-        $this->image_url = $talk->image_url ?? '';
+        $this->image_url = $talk->getRawOriginal('image_url') ?? '';
         $this->recording_url = $talk->recording_url ?? '';
         $this->status = $talk->status;
 
@@ -73,6 +78,8 @@ new class extends Component
     #[Computed]
     public function events()
     {
+        Gate::authorize('access-ticketing-admin');
+
         return Event::query()
             ->orderBy('title')
             ->get(['id', 'title']);
@@ -81,9 +88,25 @@ new class extends Component
     #[Computed]
     public function speakers()
     {
+        Gate::authorize('access-ticketing-admin');
+
         return Speaker::query()
             ->orderBy('name')
             ->get();
+    }
+
+    private function coverRules(): array
+    {
+        return ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
+    }
+
+    public function updatedCover(): void
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        $this->validateOnly('cover', [
+            'cover' => $this->coverRules(),
+        ]);
     }
 
     public function save()
@@ -97,33 +120,80 @@ new class extends Component
             'description' => ['nullable', 'string'],
             'type' => ['required', 'in:talk,keynote,panel,workshop,fireside,other'],
             'stage' => ['nullable', 'string', 'max:255'],
-            'image_url' => ['nullable', 'url', 'max:255'],
+            'image_url' => ['nullable', 'url:http,https', 'max:255'],
             'recording_url' => ['nullable', 'url', 'max:255'],
             'starts_at' => ['nullable', 'required_with:ends_at', 'date'],
             'ends_at' => ['nullable', 'date', 'after:starts_at'],
             'status' => ['required', 'in:draft,published,cancelled'],
             'speakerIds' => ['array'],
             'speakerIds.*' => ['exists:speakers,id'],
+            'cover' => $this->coverRules(),
         ]);
 
-        DB::transaction(function () use ($validated) {
+        $talk = $this->talk ?? new Talk();
+        $oldImagePath = $talk->getRawOriginal('image_path');
+        $newImagePath = null;
+        $diskName = config('filesystems.media_disk', 'public');
 
-            $data = collect($validated)
-                ->except('speakerIds')
-                ->map(fn ($value) => $value === '' ? null : $value)
-                ->all();
+        if ($this->cover) {
+            if (!$talk->isFillable('image_path')) {
+                $this->addError('cover', 'Talk image storage is not configured in the model.');
 
-            $data['slug'] = $this->generateSlug();
+                return;
+            }
 
-            $talk = $this->talk ?? new Talk();
+            try {
+                $newImagePath = $this->cover->store('talks', $diskName);
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
 
-            $talk->fill($data);
-            $talk->save();
+            if (!$newImagePath) {
+                $this->addError('cover', 'Unable to upload the talk cover.');
 
-            $talk->speakers()->sync($this->speakerIds);
+                return;
+            }
+        }
 
-            $this->talk = $talk;
-        });
+        try {
+            $this->talk = DB::transaction(function () use ($validated, $talk, $newImagePath) {
+                $data = collect($validated)
+                    ->except(['speakerIds', 'cover'])
+                    ->map(fn ($value) => $value === '' ? null : $value)
+                    ->all();
+
+                $data['slug'] = $this->generateSlug();
+
+                if ($newImagePath) {
+                    $data['image_path'] = $newImagePath;
+                }
+
+                $talk->fill($data);
+
+                if (!$talk->save()) {
+                    throw new \RuntimeException('Unable to save the talk.');
+                }
+
+                $talk->speakers()->sync($this->speakerIds);
+
+                return $talk;
+            });
+        } catch (\Throwable $exception) {
+            if ($newImagePath) {
+                $this->deleteCover($newImagePath);
+            }
+
+            throw $exception;
+        }
+
+        if (
+            $newImagePath &&
+            $oldImagePath &&
+            $oldImagePath !== $newImagePath &&
+            str_starts_with($oldImagePath, 'talks/')
+        ) {
+            $this->deleteCover($oldImagePath);
+        }
 
         session()->flash('success', 'Talk saved successfully.');
 
@@ -131,6 +201,17 @@ new class extends Component
             'admin.talks.index',
             navigate: true
         );
+    }
+
+    private function deleteCover(string $path): void
+    {
+        try {
+            if (!Storage::disk(config('filesystems.media_disk', 'public'))->delete($path)) {
+                report(new \RuntimeException('Unable to delete an obsolete talk cover.'));
+            }
+        } catch (\Throwable $exception) {
+            report($exception);
+        }
     }
 
     private function generateSlug(): string

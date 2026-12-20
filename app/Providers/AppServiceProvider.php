@@ -27,6 +27,11 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
+        Gate::define('manage-users', function (User $user) {
+            return $user->hasVerifiedEmail()
+                && $user->hasRole('superadmin');
+        });
+
         Gate::define('access-ticketing-admin', function (User $user) {
             return app()->isLocal() || (
                 $user->email_verified_at !== null
