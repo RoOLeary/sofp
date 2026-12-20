@@ -60,6 +60,12 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/speakers/{speaker}/edit', 'pages::speakers.form')
             ->name('speakers.edit');
 
+        // User Management
+
+        Route::livewire('/users', 'pages::users.index')
+            ->middleware('can:manage-users')
+            ->name('users.index');
+
         // Speaker Categories
 
         Route::livewire(

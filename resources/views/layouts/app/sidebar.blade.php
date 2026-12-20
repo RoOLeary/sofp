@@ -201,6 +201,18 @@
                     Settings
                 </flux:sidebar.item>
 
+                @can('manage-users')
+                <flux:sidebar.item
+                    icon="users"
+                    tooltip="Users"
+                    :href="route('admin.users.index')"
+                    :current="request()->routeIs('admin.users.*')"
+                    wire:navigate
+                >
+                    Users
+                </flux:sidebar.item>
+                @endcan
+
             </flux:sidebar.nav>
 
             <flux:spacer />
