@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 
 class Speaker extends Model
 {
@@ -15,6 +17,7 @@ class Speaker extends Model
         'bio',
         'image_url',
         'social_links',
+        'image_path',
     ];
 
     public function category(): BelongsTo
@@ -42,5 +45,20 @@ class Speaker extends Model
         return [
             'social_links' => 'array',
         ];
+    }
+
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function (?string $value, array $attributes): ?string {
+                if (!empty($attributes['image_path'])) {
+                    return Storage::disk(
+                        config('filesystems.media_disk', 'public')
+                    )->url($attributes['image_path']);
+                }
+
+                return $value;
+            },
+        );
     }
 }

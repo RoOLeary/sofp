@@ -9,9 +9,16 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Illuminate\Support\Facades\Storage;
+use Livewire\WithFileUploads;
 
 return new class extends Component
 {
+    use WithFileUploads;
+
+    public $portrait = null;
+
+    
     public ?Speaker $speaker = null;
 
     public string $activeTab = 'profile';
@@ -76,7 +83,7 @@ return new class extends Component
         $this->name = $speaker->name;
         $this->role = $speaker->role ?? '';
         $this->bio = $speaker->bio ?? '';
-        $this->imageUrl = $speaker->image_url ?? '';
+        $this->imageUrl = $speaker->getRawOriginal('image_url') ?? '';
 
         $this->categoryId = (string) (
             $speaker->speaker_category_id ?? ''
@@ -98,6 +105,18 @@ return new class extends Component
             ->all();
     }
 
+    public function updatedPortrait(): void
+    {
+        $this->validateOnly('portrait', [
+            'portrait' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+        ]);
+    }
+
     public function save()
     {
         Gate::authorize('access-ticketing-admin');
@@ -110,6 +129,13 @@ return new class extends Component
                 'imageUrl' => 'nullable|url:http,https|max:2048',
                 'categoryId' => 'nullable|integer|exists:speaker_categories,id',
 
+                'portrait' => [
+                    'nullable',
+                    'image',
+                    'mimes:jpg,jpeg,png,webp',
+                    'max:5120',
+                ],
+
                 'socialLinks' => 'array:website,linkedin,instagram,bluesky,x,github,youtube',
                 'socialLinks.*' => 'nullable|url:http,https|max:2048',
 
@@ -119,6 +145,7 @@ return new class extends Component
                 'talkIds' => 'array',
                 'talkIds.*' => 'integer|distinct|exists:talks,id',
             ]);
+
         } catch (ValidationException $exception) {
 
             $field = array_key_first($exception->errors());
@@ -133,54 +160,144 @@ return new class extends Component
             throw $exception;
         }
 
-        DB::transaction(function () {
+        // Configure media storage.
 
-            $payload = [
-                'name' => $this->name,
-                'role' => $this->role ?: null,
-                'bio' => $this->bio ?: null,
-                'image_url' => $this->imageUrl ?: null,
+        $diskName = config('filesystems.media_disk', 'public');
+        $disk = Storage::disk($diskName);
 
-                'speaker_category_id' =>
-                    $this->categoryId === ''
-                        ? null
-                        : (int) $this->categoryId,
+        $oldImagePath = $this->speaker?->image_path;
+        $newImagePath = null;
 
-                'social_links' => array_filter(
-                    $this->socialLinks,
-                    fn ($value) => filled($value)
-                ),
-            ];
+        // Upload the new portrait, if supplied.
 
-            if ($this->speaker?->exists) {
+        if ($this->portrait) {
 
-                $this->speaker->update($payload);
+            try {
 
-            } else {
+                $newImagePath = $this->portrait->store(
+                    'speakers',
+                    $diskName
+                );
 
-                $this->speaker = Speaker::create($payload);
+            } catch (\Throwable $exception) {
+
+                report($exception);
 
             }
 
-            // Preserve existing legacy event assignments and titles.
-            $existingAssignments = $this->speaker->events()
-                ->get()
-                ->keyBy('id');
+            if (!$newImagePath) {
 
-            $assignments = [];
+                $this->activeTab = 'profile';
 
-            foreach ($this->eventIds as $eventId) {
-                $assignments[$eventId] = [
-                    'talk_title' => $existingAssignments
-                        ->get($eventId)?->pivot->talk_title,
+                $this->addError(
+                    'portrait',
+                    'Unable to upload the speaker portrait.'
+                );
+
+                return;
+            }
+        }
+
+        // Save speaker and relationships.
+
+        try {
+
+            $this->speaker = DB::transaction(function () use ($newImagePath) {
+
+                $payload = [
+                    'name' => $this->name,
+                    'role' => $this->role ?: null,
+                    'bio' => $this->bio ?: null,
+                    'image_url' => $this->imageUrl ?: null,
+
+                    'speaker_category_id' =>
+                        $this->categoryId === ''
+                            ? null
+                            : (int) $this->categoryId,
+
+                    'social_links' => array_filter(
+                        $this->socialLinks,
+                        fn ($value) => filled($value)
+                    ),
                 ];
+
+                // Only replace the image path if a new image
+                // has been successfully uploaded.
+
+                if ($newImagePath) {
+                    $payload['image_path'] = $newImagePath;
+                }
+
+                $speaker = $this->speaker ?? new Speaker();
+
+                $speaker->fill($payload);
+                $speaker->save();
+
+                // Preserve existing legacy event assignments
+                // and talk titles.
+
+                $existingAssignments = $speaker->events()
+                    ->get()
+                    ->keyBy('id');
+
+                $assignments = [];
+
+                foreach ($this->eventIds as $eventId) {
+
+                    $assignments[$eventId] = [
+                        'talk_title' => $existingAssignments
+                            ->get($eventId)?->pivot->talk_title,
+                    ];
+                }
+
+                $speaker->events()->sync($assignments);
+
+                // Synchronise talk relationships.
+
+                $speaker->talks()->sync($this->talkIds);
+
+                return $speaker;
+            });
+
+        } catch (\Throwable $exception) {
+
+            // Remove the uploaded file if saving failed.
+
+            if ($newImagePath) {
+
+                try {
+
+                    $disk->delete($newImagePath);
+
+                } catch (\Throwable $cleanupException) {
+
+                    report($cleanupException);
+
+                }
             }
 
-            $this->speaker->events()->sync($assignments);
+            throw $exception;
+        }
 
-            // New talk relationships.
-            $this->speaker->talks()->sync($this->talkIds);
-        });
+        // Remove the previous portrait after a successful save.
+
+        if (
+            $newImagePath &&
+            $oldImagePath &&
+            $oldImagePath !== $newImagePath &&
+            str_starts_with($oldImagePath, 'speakers/')
+        ) {
+
+            try {
+
+                $disk->delete($oldImagePath);
+
+            } catch (\Throwable $exception) {
+
+                report($exception);
+
+            }
+        }
 
         session()->flash('success', 'Speaker saved.');
 

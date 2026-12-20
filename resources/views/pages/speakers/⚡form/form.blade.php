@@ -118,38 +118,108 @@
                     Speaker portrait
                 </flux:heading>
 
-                <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
 
-                    @if (filter_var($imageUrl, FILTER_VALIDATE_URL) &&
-                         in_array(parse_url($imageUrl, PHP_URL_SCHEME), ['http', 'https']))
+                    {{-- Portrait preview --}}
 
-                        <img
-                            src="{{ $imageUrl }}"
-                            alt="{{ $name ?: 'Speaker portrait' }}"
-                            class="h-40 w-32 rounded-xl object-cover"
-                        />
+                    <div class="shrink-0">
 
-                    @else
+                        @if ($portrait && !$errors->has('portrait'))
 
-                        <div class="flex h-40 w-32 items-center
-                                    justify-center rounded-xl
-                                    bg-zinc-100 dark:bg-zinc-800">
-
-                            <flux:icon.user
-                                class="size-10 text-zinc-400"
+                            <img
+                                src="{{ $portrait->temporaryUrl() }}"
+                                alt="New portrait preview"
+                                class="h-48 w-36 rounded-xl object-cover"
                             />
 
+                        @elseif ($speaker?->image_path)
+
+                            <img
+                                src="{{ $speaker->image_url }}"
+                                alt="{{ $name }}"
+                                class="h-48 w-36 rounded-xl object-cover"
+                            />
+
+                        @elseif (
+                            filter_var($imageUrl, FILTER_VALIDATE_URL) &&
+                            in_array(parse_url($imageUrl, PHP_URL_SCHEME), ['http', 'https'])
+                        )
+
+                            <img
+                                src="{{ $imageUrl }}"
+                                alt="{{ $name }}"
+                                class="h-48 w-36 rounded-xl object-cover"
+                            />
+
+                        @else
+
+                            <div class="flex h-48 w-36 items-center
+                                        justify-center rounded-xl
+                                        bg-zinc-100 dark:bg-zinc-800">
+
+                                <flux:icon.user
+                                    class="size-12 text-zinc-400"
+                                />
+
+                            </div>
+
+                        @endif
+
+                    </div>
+
+                    {{-- Upload controls --}}
+
+                    <div class="min-w-0 flex-1 space-y-4">
+
+                        <flux:field>
+
+                            <flux:label>Upload portrait</flux:label>
+
+                            <input
+                                type="file"
+                                wire:model="portrait"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="block w-full text-sm text-zinc-500
+                                    file:mr-4 file:rounded-lg
+                                    file:border-0 file:bg-zinc-100
+                                    file:px-4 file:py-2.5
+                                    file:font-medium file:cursor-pointer
+                                    dark:file:bg-zinc-700
+                                    dark:file:text-white"
+                            />
+
+                            <flux:description>
+                                JPG, PNG or WebP. Maximum 5 MB.
+                            </flux:description>
+
+                            <flux:error name="portrait" />
+
+                        </flux:field>
+
+                        <div
+                            wire:loading
+                            wire:target="portrait"
+                            class="text-sm text-zinc-500"
+                        >
+                            Uploading portrait...
                         </div>
 
-                    @endif
+                        @if ($portrait && !$errors->has('portrait'))
 
-                    <div class="flex-1">
+                            <flux:badge color="green" icon="check">
+                                Ready to save
+                            </flux:badge>
+
+                        @endif
+
+                        <flux:separator />
 
                         <flux:input
                             type="url"
-                            label="Image URL"
+                            label="External image URL"
                             wire:model.blur="imageUrl"
                             placeholder="https://..."
+                            description="Used when no portrait has been uploaded."
                         />
 
                     </div>
@@ -410,6 +480,8 @@
                 variant="primary"
                 type="submit"
                 icon="check"
+                wire:loading.attr="disabled"
+                wire:target="portrait,save"
             >
                 Save speaker
             </flux:button>
