@@ -1,0 +1,1927 @@
+[
+  {
+    "id": "evt-004",
+    "festivalId": "cultur27-2027",
+    "title": "Small rooms, big questions",
+    "description": "Small rooms, big questions sits in everyone on day 1 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "pobal-saor",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-01T19:00:00+01:00",
+    "endAt": "2027-03-01T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "conversation",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 21,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-004",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-005",
+    "festivalId": "cultur27-2027",
+    "title": "Walk the harbour",
+    "description": "Walk the harbour sits in outside on day 1 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "trad-bheo",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-01T22:00:00+01:00",
+    "endAt": "2027-03-01T24:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "walking",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-006",
+    "festivalId": "cultur27-2027",
+    "title": "The city we want",
+    "description": "The city we want sits in the city on day 2 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-02T11:00:00+01:00",
+    "endAt": "2027-03-02T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "city",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 80,
+    "bookedCount": 40,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-007",
+    "festivalId": "cultur27-2027",
+    "title": "Say it out loud",
+    "description": "Say it out loud sits in stage on day 2 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "cultur27",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-02T14:00:00+01:00",
+    "endAt": "2027-03-02T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "stage",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-007",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-008",
+    "festivalId": "cultur27-2027",
+    "title": "Live: ideas after dark",
+    "description": "Live: ideas after dark sits in online on day 2 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "gael-pop",
+    "venueId": "online-stage",
+    "startAt": "2027-03-02T17:00:00+01:00",
+    "endAt": "2027-03-02T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "stream",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 18,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-008",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-009",
+    "festivalId": "cultur27-2027",
+    "title": "What we owe each other",
+    "description": "What we owe each other sits in talks on day 2 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "leabhar-linn",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-02T20:00:00+01:00",
+    "endAt": "2027-03-02T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-010",
+    "festivalId": "cultur27-2027",
+    "title": "Designing for the future",
+    "description": "Designing for the future sits in ideas on day 3 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "pobal-saor",
+    "venueId": "cork-library",
+    "startAt": "2027-03-03T10:00:00+01:00",
+    "endAt": "2027-03-03T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "design",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 40,
+    "bookedCount": 16,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-011",
+    "festivalId": "cultur27-2027",
+    "title": "Make it with your hands",
+    "description": "Make it with your hands sits in workshops on day 3 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "trad-bheo",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-03T13:00:00+01:00",
+    "endAt": "2027-03-03T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-011",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-012",
+    "festivalId": "cultur27-2027",
+    "title": "Kids build the city",
+    "description": "Kids build the city sits in everyone on day 3 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-03T16:00:00+01:00",
+    "endAt": "2027-03-03T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "children",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 15,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-012",
+    "status": "scheduled",
+    "audience": "children",
+    "format": "in_person",
+    "featured": true,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-013",
+    "festivalId": "cultur27-2027",
+    "title": "Film and argument",
+    "description": "Film and argument sits in outside on day 3 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "cultur27",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-03T19:00:00+01:00",
+    "endAt": "2027-03-03T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "film",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "cancelled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-014",
+    "festivalId": "cultur27-2027",
+    "title": "Street breakfast",
+    "description": "Street breakfast sits in the city on day 4 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "gael-pop",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-04T11:00:00+01:00",
+    "endAt": "2027-03-04T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "food",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 60,
+    "bookedCount": 48,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-015",
+    "festivalId": "cultur27-2027",
+    "title": "Improv for serious people",
+    "description": "Improv for serious people sits in stage on day 4 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "leabhar-linn",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-04T14:00:00+01:00",
+    "endAt": "2027-03-04T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-015",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-016",
+    "festivalId": "cultur27-2027",
+    "title": "Panel: who gets to decide",
+    "description": "Panel: who gets to decide sits in online on day 4 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "pobal-saor",
+    "venueId": "online-stage",
+    "startAt": "2027-03-04T17:00:00+01:00",
+    "endAt": "2027-03-04T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "panel",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 12,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-016",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-017",
+    "festivalId": "cultur27-2027",
+    "title": "A talk with no slides",
+    "description": "A talk with no slides sits in talks on day 4 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "trad-bheo",
+    "venueId": "cork-library",
+    "startAt": "2027-03-04T20:00:00+01:00",
+    "endAt": "2027-03-04T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-018",
+    "festivalId": "cultur27-2027",
+    "title": "Writing the hard bit",
+    "description": "Writing the hard bit sits in ideas on day 5 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-05T10:00:00+01:00",
+    "endAt": "2027-03-05T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "writing",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 80,
+    "bookedCount": 24,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-019",
+    "festivalId": "cultur27-2027",
+    "title": "Fix the brief",
+    "description": "Fix the brief sits in workshops on day 5 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "cultur27",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-05T13:00:00+01:00",
+    "endAt": "2027-03-05T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-019",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-020",
+    "festivalId": "cultur27-2027",
+    "title": "Teen open studio",
+    "description": "Teen open studio sits in everyone on day 5 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "gael-pop",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-05T16:00:00+01:00",
+    "endAt": "2027-03-05T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "teens",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 24,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-020",
+    "status": "scheduled",
+    "audience": "teens",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-021",
+    "festivalId": "cultur27-2027",
+    "title": "Materials, up close",
+    "description": "Materials, up close sits in outside on day 5 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "leabhar-linn",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-05T19:00:00+01:00",
+    "endAt": "2027-03-05T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "craft",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-022",
+    "festivalId": "cultur27-2027",
+    "title": "Potluck and opinions",
+    "description": "Potluck and opinions sits in the city on day 6 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "pobal-saor",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-06T11:00:00+01:00",
+    "endAt": "2027-03-06T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "food",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 40,
+    "bookedCount": 0,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-023",
+    "festivalId": "cultur27-2027",
+    "title": "Record it once",
+    "description": "Record it once sits in stage on day 6 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "trad-bheo",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-06T14:00:00+01:00",
+    "endAt": "2027-03-06T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "audio",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-023",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": true,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-024",
+    "festivalId": "cultur27-2027",
+    "title": "Online: draw with us",
+    "description": "Online: draw with us sits in online on day 6 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "online-stage",
+    "startAt": "2027-03-06T17:00:00+01:00",
+    "endAt": "2027-03-06T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "children",
+      "workshop",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 21,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-024",
+    "status": "scheduled",
+    "audience": "children",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-025",
+    "festivalId": "cultur27-2027",
+    "title": "Beyond Tomorrow",
+    "description": "Beyond Tomorrow sits in talks on day 6 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "cultur27",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-06T20:00:00+01:00",
+    "endAt": "2027-03-06T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "future",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-026",
+    "festivalId": "cultur27-2027",
+    "title": "Human by Design",
+    "description": "Human by Design sits in workshops on day 6 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "gael-pop",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-06T23:00:00+01:00",
+    "endAt": "2027-03-06T25:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "design",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 60,
+    "bookedCount": 32,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-027",
+    "festivalId": "cultur27-2027",
+    "title": "A Healthier Planet",
+    "description": "A Healthier Planet sits in ideas on day 7 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "leabhar-linn",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-07T10:00:00+01:00",
+    "endAt": "2027-03-07T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "climate",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-027",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-028",
+    "festivalId": "cultur27-2027",
+    "title": "Small rooms, big questions",
+    "description": "Small rooms, big questions sits in everyone on day 7 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "pobal-saor",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-07T13:00:00+01:00",
+    "endAt": "2027-03-07T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "conversation",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 18,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-028",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-029",
+    "festivalId": "cultur27-2027",
+    "title": "Walk the harbour",
+    "description": "Walk the harbour sits in outside on day 7 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "trad-bheo",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-07T16:00:00+01:00",
+    "endAt": "2027-03-07T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "walking",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-030",
+    "festivalId": "cultur27-2027",
+    "title": "The city we want",
+    "description": "The city we want sits in the city on day 7 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-07T19:00:00+01:00",
+    "endAt": "2027-03-07T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "city",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 80,
+    "bookedCount": 8,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-031",
+    "festivalId": "cultur27-2027",
+    "title": "Say it out loud",
+    "description": "Say it out loud sits in stage on day 8 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "cultur27",
+    "venueId": "cork-library",
+    "startAt": "2027-03-08T11:00:00+01:00",
+    "endAt": "2027-03-08T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "stage",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-031",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-032",
+    "festivalId": "cultur27-2027",
+    "title": "Live: ideas after dark",
+    "description": "Live: ideas after dark sits in online on day 8 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "gael-pop",
+    "venueId": "online-stage",
+    "startAt": "2027-03-08T14:00:00+01:00",
+    "endAt": "2027-03-08T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "stream",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 15,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-032",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-033",
+    "festivalId": "cultur27-2027",
+    "title": "What we owe each other",
+    "description": "What we owe each other sits in talks on day 8 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "leabhar-linn",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-08T17:00:00+01:00",
+    "endAt": "2027-03-08T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-034",
+    "festivalId": "cultur27-2027",
+    "title": "Designing for the future",
+    "description": "Designing for the future sits in ideas on day 8 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "pobal-saor",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-08T20:00:00+01:00",
+    "endAt": "2027-03-08T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "design",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 40,
+    "bookedCount": 40,
+    "bookingMode": "reservation",
+    "status": "cancelled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": true,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-035",
+    "festivalId": "cultur27-2027",
+    "title": "Make it with your hands",
+    "description": "Make it with your hands sits in workshops on day 9 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "trad-bheo",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-09T10:00:00+01:00",
+    "endAt": "2027-03-09T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-035",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-036",
+    "festivalId": "cultur27-2027",
+    "title": "Kids build the city",
+    "description": "Kids build the city sits in everyone on day 9 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-09T13:00:00+01:00",
+    "endAt": "2027-03-09T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "children",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 12,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-036",
+    "status": "scheduled",
+    "audience": "children",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-037",
+    "festivalId": "cultur27-2027",
+    "title": "Film and argument",
+    "description": "Film and argument sits in outside on day 9 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "cultur27",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-09T16:00:00+01:00",
+    "endAt": "2027-03-09T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "film",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-038",
+    "festivalId": "cultur27-2027",
+    "title": "Street breakfast",
+    "description": "Street breakfast sits in the city on day 9 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "gael-pop",
+    "venueId": "cork-library",
+    "startAt": "2027-03-09T19:00:00+01:00",
+    "endAt": "2027-03-09T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "food",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 60,
+    "bookedCount": 16,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-039",
+    "festivalId": "cultur27-2027",
+    "title": "Improv for serious people",
+    "description": "Improv for serious people sits in stage on day 10 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "leabhar-linn",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-10T11:00:00+01:00",
+    "endAt": "2027-03-10T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-039",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-040",
+    "festivalId": "cultur27-2027",
+    "title": "Panel: who gets to decide",
+    "description": "Panel: who gets to decide sits in online on day 10 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "pobal-saor",
+    "venueId": "online-stage",
+    "startAt": "2027-03-10T14:00:00+01:00",
+    "endAt": "2027-03-10T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "panel",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 24,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-040",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-041",
+    "festivalId": "cultur27-2027",
+    "title": "A talk with no slides",
+    "description": "A talk with no slides sits in talks on day 10 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "trad-bheo",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-10T17:00:00+01:00",
+    "endAt": "2027-03-10T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-042",
+    "festivalId": "cultur27-2027",
+    "title": "Writing the hard bit",
+    "description": "Writing the hard bit sits in ideas on day 10 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-10T20:00:00+01:00",
+    "endAt": "2027-03-10T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "writing",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 80,
+    "bookedCount": 48,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-043",
+    "festivalId": "cultur27-2027",
+    "title": "Fix the brief",
+    "description": "Fix the brief sits in workshops on day 11 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "cultur27",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-11T10:00:00+01:00",
+    "endAt": "2027-03-11T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-043",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-044",
+    "festivalId": "cultur27-2027",
+    "title": "Teen open studio",
+    "description": "Teen open studio sits in everyone on day 11 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "gael-pop",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-11T13:00:00+01:00",
+    "endAt": "2027-03-11T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "teens",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 21,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-044",
+    "status": "scheduled",
+    "audience": "teens",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-045",
+    "festivalId": "cultur27-2027",
+    "title": "Materials, up close",
+    "description": "Materials, up close sits in outside on day 11 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "leabhar-linn",
+    "venueId": "cork-library",
+    "startAt": "2027-03-11T16:00:00+01:00",
+    "endAt": "2027-03-11T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "craft",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": true,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-046",
+    "festivalId": "cultur27-2027",
+    "title": "Potluck and opinions",
+    "description": "Potluck and opinions sits in the city on day 11 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "pobal-saor",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-11T19:00:00+01:00",
+    "endAt": "2027-03-11T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "food",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 40,
+    "bookedCount": 24,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-047",
+    "festivalId": "cultur27-2027",
+    "title": "Record it once",
+    "description": "Record it once sits in stage on day 11 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "trad-bheo",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-11T22:00:00+01:00",
+    "endAt": "2027-03-11T24:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "audio",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-047",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-048",
+    "festivalId": "cultur27-2027",
+    "title": "Online: draw with us",
+    "description": "Online: draw with us sits in online on day 12 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "online-stage",
+    "startAt": "2027-03-12T11:00:00+01:00",
+    "endAt": "2027-03-12T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "children",
+      "workshop",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 18,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-048",
+    "status": "scheduled",
+    "audience": "children",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-049",
+    "festivalId": "cultur27-2027",
+    "title": "Beyond Tomorrow",
+    "description": "Beyond Tomorrow sits in talks on day 12 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "cultur27",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-12T14:00:00+01:00",
+    "endAt": "2027-03-12T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "future",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-050",
+    "festivalId": "cultur27-2027",
+    "title": "Human by Design",
+    "description": "Human by Design sits in workshops on day 12 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "gael-pop",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-12T17:00:00+01:00",
+    "endAt": "2027-03-12T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "design",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 60,
+    "bookedCount": 0,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-051",
+    "festivalId": "cultur27-2027",
+    "title": "A Healthier Planet",
+    "description": "A Healthier Planet sits in ideas on day 12 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "leabhar-linn",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-12T20:00:00+01:00",
+    "endAt": "2027-03-12T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "climate",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-051",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-052",
+    "festivalId": "cultur27-2027",
+    "title": "Small rooms, big questions",
+    "description": "Small rooms, big questions sits in everyone on day 13 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "pobal-saor",
+    "venueId": "cork-library",
+    "startAt": "2027-03-13T10:00:00+01:00",
+    "endAt": "2027-03-13T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "conversation",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 15,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-052",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-053",
+    "festivalId": "cultur27-2027",
+    "title": "Walk the harbour",
+    "description": "Walk the harbour sits in outside on day 13 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "trad-bheo",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-13T13:00:00+01:00",
+    "endAt": "2027-03-13T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "walking",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-054",
+    "festivalId": "cultur27-2027",
+    "title": "The city we want",
+    "description": "The city we want sits in the city on day 13 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-13T16:00:00+01:00",
+    "endAt": "2027-03-13T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "city",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 80,
+    "bookedCount": 32,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-055",
+    "festivalId": "cultur27-2027",
+    "title": "Say it out loud",
+    "description": "Say it out loud sits in stage on day 13 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "cultur27",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-13T19:00:00+01:00",
+    "endAt": "2027-03-13T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "stage",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-055",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-056",
+    "festivalId": "cultur27-2027",
+    "title": "Live: ideas after dark",
+    "description": "Live: ideas after dark sits in online on day 14 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "gael-pop",
+    "venueId": "online-stage",
+    "startAt": "2027-03-14T11:00:00+01:00",
+    "endAt": "2027-03-14T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "stream",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 12,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-056",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "online",
+    "featured": true,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-057",
+    "festivalId": "cultur27-2027",
+    "title": "What we owe each other",
+    "description": "What we owe each other sits in talks on day 14 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "leabhar-linn",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-14T14:00:00+01:00",
+    "endAt": "2027-03-14T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-058",
+    "festivalId": "cultur27-2027",
+    "title": "Designing for the future",
+    "description": "Designing for the future sits in ideas on day 14 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "pobal-saor",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-14T17:00:00+01:00",
+    "endAt": "2027-03-14T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "design",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 40,
+    "bookedCount": 8,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-059",
+    "festivalId": "cultur27-2027",
+    "title": "Make it with your hands",
+    "description": "Make it with your hands sits in workshops on day 14 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "trad-bheo",
+    "venueId": "cork-library",
+    "startAt": "2027-03-14T20:00:00+01:00",
+    "endAt": "2027-03-14T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-059",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-060",
+    "festivalId": "cultur27-2027",
+    "title": "Kids build the city",
+    "description": "Kids build the city sits in everyone on day 15 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-15T10:00:00+01:00",
+    "endAt": "2027-03-15T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "children",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 24,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-060",
+    "status": "scheduled",
+    "audience": "children",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-061",
+    "festivalId": "cultur27-2027",
+    "title": "Film and argument",
+    "description": "Film and argument sits in outside on day 15 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "cultur27",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-15T13:00:00+01:00",
+    "endAt": "2027-03-15T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "film",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-062",
+    "festivalId": "cultur27-2027",
+    "title": "Street breakfast",
+    "description": "Street breakfast sits in the city on day 15 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "gael-pop",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-15T16:00:00+01:00",
+    "endAt": "2027-03-15T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "food",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 60,
+    "bookedCount": 40,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-063",
+    "festivalId": "cultur27-2027",
+    "title": "Improv for serious people",
+    "description": "Improv for serious people sits in stage on day 15 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "leabhar-linn",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-15T19:00:00+01:00",
+    "endAt": "2027-03-15T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-063",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-064",
+    "festivalId": "cultur27-2027",
+    "title": "Panel: who gets to decide",
+    "description": "Panel: who gets to decide sits in online on day 16 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "pobal-saor",
+    "venueId": "online-stage",
+    "startAt": "2027-03-16T11:00:00+01:00",
+    "endAt": "2027-03-16T13:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "panel",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 21,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-064",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-065",
+    "festivalId": "cultur27-2027",
+    "title": "A talk with no slides",
+    "description": "A talk with no slides sits in talks on day 16 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "music",
+    "organiserId": "trad-bheo",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-16T14:00:00+01:00",
+    "endAt": "2027-03-16T16:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "talk",
+      "music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-066",
+    "festivalId": "cultur27-2027",
+    "title": "Writing the hard bit",
+    "description": "Writing the hard bit sits in ideas on day 16 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "literature",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "cork-library",
+    "startAt": "2027-03-16T17:00:00+01:00",
+    "endAt": "2027-03-16T19:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "writing",
+      "literature"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 80,
+    "bookedCount": 16,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-067",
+    "festivalId": "cultur27-2027",
+    "title": "Fix the brief",
+    "description": "Fix the brief sits in workshops on day 16 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "language",
+    "organiserId": "cultur27",
+    "venueId": "belfast-exchange",
+    "startAt": "2027-03-16T20:00:00+01:00",
+    "endAt": "2027-03-16T22:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "workshop",
+      "language"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-067",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": true,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-068",
+    "festivalId": "cultur27-2027",
+    "title": "Teen open studio",
+    "description": "Teen open studio sits in everyone on day 16 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "family",
+    "organiserId": "gael-pop",
+    "venueId": "kerry-heritage",
+    "startAt": "2027-03-16T23:00:00+01:00",
+    "endAt": "2027-03-16T25:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "teens",
+      "family"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 18,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-068",
+    "status": "scheduled",
+    "audience": "teens",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-069",
+    "festivalId": "cultur27-2027",
+    "title": "Materials, up close",
+    "description": "Materials, up close sits in outside on day 17 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "heritage",
+    "organiserId": "leabhar-linn",
+    "venueId": "limerick-hub",
+    "startAt": "2027-03-17T10:00:00+01:00",
+    "endAt": "2027-03-17T12:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "craft",
+      "heritage"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-070",
+    "festivalId": "cultur27-2027",
+    "title": "Potluck and opinions",
+    "description": "Potluck and opinions sits in the city on day 17 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "community",
+    "organiserId": "pobal-saor",
+    "venueId": "waterford-quay",
+    "startAt": "2027-03-17T13:00:00+01:00",
+    "endAt": "2027-03-17T15:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "food",
+      "community"
+    ],
+    "languages": [
+      "en"
+    ],
+    "capacity": 40,
+    "bookedCount": 40,
+    "bookingMode": "reservation",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-071",
+    "festivalId": "cultur27-2027",
+    "title": "Record it once",
+    "description": "Record it once sits in stage on day 17 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "theatre",
+    "organiserId": "trad-bheo",
+    "venueId": "vicar-street",
+    "startAt": "2027-03-17T16:00:00+01:00",
+    "endAt": "2027-03-17T18:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "audio",
+      "theatre"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 0,
+    "currency": "EUR",
+    "bookingMode": "external",
+    "bookingUrl": "https://example.com/book/evt-071",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-072",
+    "festivalId": "cultur27-2027",
+    "title": "Online: draw with us",
+    "description": "Online: draw with us sits in online on day 17 of Motion.\n\nIdeas worth spreading rarely arrive in a straight line. This session is built for people who like a good argument, a surprising example, and at least one moment where you think: we should try that on Monday.\n\nWe will mix story, evidence, and live questions — no decks for the sake of decks. Come with your phone on silent and your scepticism turned up. There is room for disagreement; there is also room to change your mind.\n\nMotion is a festival of momentum. If you leave with one note scribbled in your pocket and one person you want to follow up with, the hour did its job.",
+    "categoryId": "online",
+    "organiserId": "oige-na-gaeilge",
+    "venueId": "online-stage",
+    "startAt": "2027-03-17T19:00:00+01:00",
+    "endAt": "2027-03-17T21:00:00+01:00",
+    "imageUrl": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+    "tags": [
+      "children",
+      "workshop",
+      "online"
+    ],
+    "languages": [
+      "en"
+    ],
+    "price": 15,
+    "currency": "EUR",
+    "bookingMode": "paid_external",
+    "bookingUrl": "https://example.com/book/evt-072",
+    "status": "scheduled",
+    "audience": "children",
+    "format": "online",
+    "featured": false,
+    "accessibility": "Please contact the venue for specific access requirements."
+  },
+  {
+    "id": "evt-overlap-a",
+    "festivalId": "cultur27-2027",
+    "title": "What we talk about after",
+    "categoryId": "language",
+    "organiserId": "cultur27",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-05T14:00:00+01:00",
+    "endAt": "2027-03-05T16:00:00+01:00",
+    "tags": [
+      "conversation",
+      "overlap"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "reservation",
+    "capacity": 30,
+    "bookedCount": 10,
+    "status": "scheduled",
+    "audience": "adults",
+    "format": "in_person",
+    "description": "Runs at the same time as another session, so you can see a clash."
+  },
+  {
+    "id": "evt-overlap-b",
+    "festivalId": "cultur27-2027",
+    "title": "Hands-on: making it public",
+    "categoryId": "music",
+    "organiserId": "trad-bheo",
+    "venueId": "galway-arts",
+    "startAt": "2027-03-05T15:00:00+01:00",
+    "endAt": "2027-03-05T17:00:00+01:00",
+    "tags": [
+      "workshop",
+      "overlap"
+    ],
+    "languages": [
+      "en"
+    ],
+    "bookingMode": "none",
+    "status": "scheduled",
+    "audience": "all",
+    "format": "in_person",
+    "description": "The other half of that clash."
+  }
+]
