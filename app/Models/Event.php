@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
@@ -41,6 +42,11 @@ class Event extends Model
             'event_category_id'
         );
 
+    }
+
+    public function talks(): HasMany
+    {
+        return $this->hasMany(Talk::class);
     }
 
     public function speakers(): BelongsToMany

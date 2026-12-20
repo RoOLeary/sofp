@@ -14,6 +14,7 @@ class Speaker extends Model
         'role',
         'bio',
         'image_url',
+        'social_links',
     ];
 
     public function category(): BelongsTo
@@ -28,5 +29,18 @@ class Speaker extends Model
         return $this->belongsToMany(Event::class)
             ->withPivot('talk_title')
             ->withTimestamps();
+    }
+
+   public function talks(): BelongsToMany
+    {
+        return $this->belongsToMany(Talk::class, 'talk_speaker')
+            ->withTimestamps();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'social_links' => 'array',
+        ];
     }
 }

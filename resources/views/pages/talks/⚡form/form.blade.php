@@ -1,0 +1,256 @@
+<div class="space-y-6">
+
+    {{-- Header --}}
+
+    <div class="flex items-start justify-between gap-4">
+
+        <div>
+            <flux:heading size="xl">
+                {{ $talk ? 'Edit talk' : 'Create talk' }}
+            </flux:heading>
+
+            <flux:subheading>
+                Manage session content, speakers and scheduling.
+            </flux:subheading>
+        </div>
+
+        <flux:button
+            variant="ghost"
+            icon="arrow-left"
+            :href="route('admin.talks.index')"
+            wire:navigate
+        >
+            Back to talks
+        </flux:button>
+
+    </div>
+
+    <form wire:submit="save" class="space-y-6">
+
+        <div class="grid items-start gap-6 lg:grid-cols-3">
+
+            {{-- Main content --}}
+
+            <div class="space-y-6 lg:col-span-2">
+
+                <div class="space-y-5 rounded-xl border border-zinc-200
+                            p-6 dark:border-zinc-700">
+
+                    <flux:heading size="lg">
+                        Talk details
+                    </flux:heading>
+
+                    <flux:select wire:model="event_id" label="Event">
+                        <flux:select.option value="">
+                            Select event
+                        </flux:select.option>
+
+                        @foreach ($this->events as $event)
+                            <flux:select.option :value="$event->id">
+                                {{ $event->title }}
+                            </flux:select.option>
+                        @endforeach
+                    </flux:select>
+
+                    <flux:input
+                        wire:model="title"
+                        label="Talk title"
+                        placeholder="Enter talk title"
+                    />
+
+                    <flux:textarea
+                        wire:model="excerpt"
+                        label="Short description"
+                        rows="3"
+                        placeholder="A brief introduction to the talk..."
+                    />
+
+                    <flux:textarea
+                        wire:model="description"
+                        label="Full description"
+                        rows="8"
+                        placeholder="Full session information..."
+                    />
+
+                </div>
+
+                {{-- Speakers --}}
+
+                <div class="space-y-4 rounded-xl border border-zinc-200
+                            p-6 dark:border-zinc-700">
+
+                    <flux:heading size="lg">
+                        Speakers
+                    </flux:heading>
+
+                    <flux:subheading>
+                        Assign one or more speakers to this session.
+                    </flux:subheading>
+
+                    <div class="max-h-80 overflow-y-auto">
+
+                        <flux:checkbox.group wire:model="speakerIds">
+
+                            @foreach ($this->speakers as $speaker)
+
+                                <div
+                                    wire:key="speaker-{{ $speaker->id }}"
+                                    class="flex items-center gap-3 py-3"
+                                >
+
+                                    <flux:checkbox :value="(string) $speaker->id" />
+
+                                    @if ($speaker->image_url)
+                                        <img
+                                            src="{{ $speaker->image_url }}"
+                                            alt=""
+                                            class="size-10 rounded-full object-cover"
+                                        />
+                                    @else
+                                        <flux:avatar :name="$speaker->name" />
+                                    @endif
+
+                                    <div>
+                                        <div class="text-sm font-medium">
+                                            {{ $speaker->name }}
+                                        </div>
+
+                                        <div class="text-xs text-zinc-500">
+                                            {{ $speaker->role }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            @endforeach
+
+                        </flux:checkbox.group>
+
+                    </div>
+
+                    <flux:error name="speakerIds" />
+                    <flux:error name="speakerIds.*" />
+
+                </div>
+
+                {{-- Media --}}
+
+                <div class="space-y-4 rounded-xl border border-zinc-200
+                            p-6 dark:border-zinc-700">
+
+                    <flux:heading size="lg">
+                        Media & Resources
+                    </flux:heading>
+
+                    <flux:input
+                        wire:model.live.debounce.500ms="image_url"
+                        label="Cover image URL"
+                        type="url"
+                    />
+
+                    @if (filter_var($image_url, FILTER_VALIDATE_URL))
+                        <img
+                            src="{{ $image_url }}"
+                            alt="Talk cover preview"
+                            class="max-h-56 w-full rounded-lg object-cover"
+                        />
+                    @endif
+
+                    <flux:input
+                        wire:model="recording_url"
+                        label="Recording URL"
+                        type="url"
+                    />
+
+                </div>
+
+            </div>
+
+            {{-- Right column --}}
+
+            <div class="space-y-6">
+
+                {{-- Publication --}}
+
+                <div class="space-y-4 rounded-xl border border-zinc-200
+                            p-6 dark:border-zinc-700">
+
+                    <flux:heading size="lg">
+                        Publication
+                    </flux:heading>
+
+                    <flux:select wire:model="status" label="Status">
+                        <flux:select.option value="draft">Draft</flux:select.option>
+                        <flux:select.option value="published">Published</flux:select.option>
+                        <flux:select.option value="cancelled">Cancelled</flux:select.option>
+                    </flux:select>
+
+                    <flux:select wire:model="type" label="Session type">
+                        <flux:select.option value="talk">Talk</flux:select.option>
+                        <flux:select.option value="keynote">Keynote</flux:select.option>
+                        <flux:select.option value="panel">Panel discussion</flux:select.option>
+                        <flux:select.option value="workshop">Workshop</flux:select.option>
+                        <flux:select.option value="fireside">Fireside chat</flux:select.option>
+                        <flux:select.option value="other">Other</flux:select.option>
+                    </flux:select>
+
+                </div>
+
+                {{-- Schedule --}}
+
+                <div class="space-y-4 rounded-xl border border-zinc-200
+                            p-6 dark:border-zinc-700">
+
+                    <flux:heading size="lg">
+                        Scheduling
+                    </flux:heading>
+
+                    <flux:input
+                        wire:model="stage"
+                        label="Stage / Room"
+                        placeholder="Main stage"
+                    />
+
+                    <flux:input
+                        wire:model="starts_at"
+                        label="Starts at"
+                        type="datetime-local"
+                    />
+
+                    <flux:input
+                        wire:model="ends_at"
+                        label="Ends at"
+                        type="datetime-local"
+                    />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {{-- Actions --}}
+
+        <div class="flex justify-end gap-3">
+
+            <flux:button
+                variant="ghost"
+                :href="route('admin.talks.index')"
+                wire:navigate
+            >
+                Cancel
+            </flux:button>
+
+            <flux:button
+                type="submit"
+                variant="primary"
+                icon="check"
+            >
+                Save talk
+            </flux:button>
+
+        </div>
+
+    </form>
+
+</div>

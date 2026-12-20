@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class TalkResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'eventId' => (string) $this->event_id,
+
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'excerpt' => $this->excerpt,
+            'description' => $this->description,
+
+            'type' => $this->type,
+            'stage' => $this->stage,
+            'status' => $this->status,
+
+            'imageUrl' => $this->image_url,
+            'recordingUrl' => $this->recording_url,
+
+            'startsAt' => $this->starts_at?->toIso8601String(),
+            'endsAt' => $this->ends_at?->toIso8601String(),
+
+            'durationMinutes' => $this->starts_at && $this->ends_at
+                ? (int) $this->starts_at->diffInMinutes($this->ends_at)
+                : null,
+
+            'event' => $this->whenLoaded('event', function () {
+                return [
+                    'id' => (string) $this->event->id,
+                    'title' => $this->event->title,
+                    'slug' => $this->event->slug,
+                ];
+            }),
+
+            'speakers' => $this->whenLoaded('speakers', function () {
+                return $this->speakers->map(fn ($speaker) => [
+                    'id' => (string) $speaker->id,
+                    'slug' => $speaker->slug,
+                    'name' => $speaker->name,
+                    'role' => $speaker->role,
+                    'bio' => $speaker->bio,
+                    'imageUrl' => $speaker->image_url,
+                    'socialLinks' => (object) ($speaker->social_links ?? []),
+                ])->values();
+            }),
+        ];
+    }
+}

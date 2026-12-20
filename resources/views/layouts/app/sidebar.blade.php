@@ -97,6 +97,16 @@
                     Speakers
                 </flux:sidebar.item>
 
+                <flux:sidebar.item
+                    icon="presentation-chart-bar"
+                    tooltip="Talks & Sessions"
+                    :href="route('admin.talks.index')"
+                    :current="request()->routeIs('admin.talks.*')"
+                    wire:navigate
+                >
+                    Talks & Sessions
+                </flux:sidebar.item>
+
                 {{-- Sales & Operations --}}
 
                 <div class="ple-nav-heading">

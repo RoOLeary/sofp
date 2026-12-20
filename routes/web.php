@@ -39,6 +39,20 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/events/{event}', 'pages::events.show')
             ->name('events.show');
 
+        // Talks
+
+        Route::livewire('/talks', 'pages::talks.index')
+            ->name('talks.index');
+
+        Route::livewire('/talks/create', 'pages::talks.form')
+            ->name('talks.create');
+
+        Route::livewire('/talks/{talk}', 'pages::talks.show')
+            ->name('talks.show');
+
+        Route::livewire('/talks/{talk}/edit', 'pages::talks.form')
+            ->name('talks.edit');
+
         // Categories
 
         Route::livewire('/categories', 'pages::categories.index')

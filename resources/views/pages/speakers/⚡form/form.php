@@ -3,14 +3,18 @@
 use App\Models\Event;
 use App\Models\Speaker;
 use App\Models\SpeakerCategory;
+use App\Models\Talk;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 return new class extends Component
 {
     public ?Speaker $speaker = null;
+
+    public string $activeTab = 'profile';
 
     public string $name = '';
     public string $role = '';
@@ -19,7 +23,17 @@ return new class extends Component
     public string $categoryId = '';
 
     public array $eventIds = [];
-    public array $talkTitles = [];
+    public array $talkIds = [];
+
+    public array $socialLinks = [
+        'website' => '',
+        'linkedin' => '',
+        'instagram' => '',
+        'bluesky' => '',
+        'x' => '',
+        'github' => '',
+        'youtube' => '',
+    ];
 
     #[Computed]
     public function categories()
@@ -35,6 +49,18 @@ return new class extends Component
         Gate::authorize('access-ticketing-admin');
 
         return Event::orderBy('starts_at')->get();
+    }
+
+    #[Computed]
+    public function talks()
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        return Talk::query()
+            ->with('event')
+            ->orderBy('starts_at')
+            ->orderBy('title')
+            ->get();
     }
 
     public function mount(?Speaker $speaker = null): void
@@ -56,30 +82,56 @@ return new class extends Component
             $speaker->speaker_category_id ?? ''
         );
 
-        foreach ($speaker->events as $event) {
+        $this->socialLinks = array_replace(
+            $this->socialLinks,
+            $speaker->social_links ?? []
+        );
 
-            $this->eventIds[] = (string) $event->id;
+        $this->eventIds = $speaker->events()
+            ->pluck('events.id')
+            ->map(fn ($id) => (string) $id)
+            ->all();
 
-            $this->talkTitles[$event->id] =
-                $event->pivot->talk_title ?? '';
-        }
+        $this->talkIds = $speaker->talks()
+            ->pluck('talks.id')
+            ->map(fn ($id) => (string) $id)
+            ->all();
     }
 
     public function save()
     {
         Gate::authorize('access-ticketing-admin');
 
-        $this->validate([
-            'name' => 'required|string|max:255',
-            'role' => 'nullable|string|max:255',
-            'bio' => 'nullable|string',
-            'imageUrl' => 'nullable|url:http,https|max:2048',
-            'categoryId' => 'nullable|integer|exists:speaker_categories,id',
-            'eventIds' => 'array',
-            'eventIds.*' => 'integer|distinct|exists:events,id',
-            'talkTitles' => 'array',
-            'talkTitles.*' => 'nullable|string|max:255',
-        ]);
+        try {
+            $this->validate([
+                'name' => 'required|string|max:255',
+                'role' => 'nullable|string|max:255',
+                'bio' => 'nullable|string',
+                'imageUrl' => 'nullable|url:http,https|max:2048',
+                'categoryId' => 'nullable|integer|exists:speaker_categories,id',
+
+                'socialLinks' => 'array:website,linkedin,instagram,bluesky,x,github,youtube',
+                'socialLinks.*' => 'nullable|url:http,https|max:2048',
+
+                'eventIds' => 'array',
+                'eventIds.*' => 'integer|distinct|exists:events,id',
+
+                'talkIds' => 'array',
+                'talkIds.*' => 'integer|distinct|exists:talks,id',
+            ]);
+        } catch (ValidationException $exception) {
+
+            $field = array_key_first($exception->errors());
+
+            $this->activeTab = match (true) {
+                str_starts_with($field, 'socialLinks') => 'social',
+                str_starts_with($field, 'talkIds'),
+                str_starts_with($field, 'eventIds') => 'appearances',
+                default => 'profile',
+            };
+
+            throw $exception;
+        }
 
         DB::transaction(function () {
 
@@ -93,6 +145,11 @@ return new class extends Component
                     $this->categoryId === ''
                         ? null
                         : (int) $this->categoryId,
+
+                'social_links' => array_filter(
+                    $this->socialLinks,
+                    fn ($value) => filled($value)
+                ),
             ];
 
             if ($this->speaker?->exists) {
@@ -105,17 +162,24 @@ return new class extends Component
 
             }
 
+            // Preserve existing legacy event assignments and titles.
+            $existingAssignments = $this->speaker->events()
+                ->get()
+                ->keyBy('id');
+
             $assignments = [];
 
             foreach ($this->eventIds as $eventId) {
-
                 $assignments[$eventId] = [
-                    'talk_title' =>
-                        $this->talkTitles[$eventId] ?? null,
+                    'talk_title' => $existingAssignments
+                        ->get($eventId)?->pivot->talk_title,
                 ];
             }
 
             $this->speaker->events()->sync($assignments);
+
+            // New talk relationships.
+            $this->speaker->talks()->sync($this->talkIds);
         });
 
         session()->flash('success', 'Speaker saved.');

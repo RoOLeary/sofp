@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\EventCategoryController;
 use App\Http\Controllers\Api\V1\TicketTypeController;
 use App\Http\Controllers\Api\V1\SpeakerController;
+use App\Http\Controllers\Api\V1\TalkController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +28,7 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')
     ->name('api.v1.')
     ->group(function () {
+        
 
         // Events
 
@@ -35,6 +37,23 @@ Route::prefix('v1')
 
         Route::get('/events/{event:slug}', [EventController::class, 'show'])
             ->name('events.show');
+
+        // Talks
+
+        Route::get(
+            '/events/{event:id}/talks',
+            [TalkController::class, 'index']
+        );
+
+        Route::get(
+            '/talks/{talk:id}',
+            [TalkController::class, 'show']
+        );
+
+        Route::get(
+            '/speakers/{speaker:id}/talks',
+            [TalkController::class, 'forSpeaker']
+        );
 
         // Event categories
 
@@ -65,5 +84,15 @@ Route::prefix('v1')
             SpeakerController::class,
             'forEvent',
         ])->name('api.events.speakers.index');
+
+        Route::get(
+            '/speakers/{speaker:slug}',
+            [SpeakerController::class, 'show']
+        );
+
+        Route::get(
+            '/speakers/id/{speaker:id}',
+            [SpeakerController::class, 'show']
+        );
 
     });
