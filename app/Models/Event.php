@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 
 class Event extends Model
 {
@@ -27,6 +29,7 @@ class Event extends Model
         'image_url',
         'link',
         'capacity',
+        'image_path',
     ];
 
     protected $casts = [
@@ -59,5 +62,20 @@ class Event extends Model
     public function ticketTypes()
     {
         return $this->hasMany(TicketType::class);
+    }
+
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function (?string $value, array $attributes): ?string {
+                if (!empty($attributes['image_path'])) {
+                    return Storage::disk(
+                        config('filesystems.media_disk', 'public')
+                    )->url($attributes['image_path']);
+                }
+
+                return $value;
+            },
+        );
     }
 }

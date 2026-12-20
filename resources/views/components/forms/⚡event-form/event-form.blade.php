@@ -82,52 +82,133 @@
 
     </div>
 
-     <div class="ple-form-section space-y-6">
+    {{-- Media & links --}}
 
-                <flux:heading size="lg">
-                    Media &amp; links
-                </flux:heading>
+    <div class="ple-form-section space-y-6">
 
-                <flux:input
-                    label="Event image URL"
-                    wire:model.blur="image_url"
-                    type="url"
-                    placeholder="https://example.com/event.jpg"
-                    description="Displayed on event cards and within the mobile application."
+        <flux:heading size="lg">
+            Media &amp; links
+        </flux:heading>
+
+        {{-- Cover preview --}}
+
+        <div class="overflow-hidden rounded-xl border border-zinc-200
+                    dark:border-zinc-700">
+
+            @if ($cover && !$errors->has('cover'))
+
+                <img
+                    src="{{ $cover->temporaryUrl() }}"
+                    alt="New event cover preview"
+                    class="aspect-video w-full object-cover"
                 />
 
-                @if (filter_var($image_url, FILTER_VALIDATE_URL))
-                    <img
-                        src="{{ $image_url }}"
-                        alt="Event image preview"
-                        class="h-48 w-full rounded-xl object-cover"
-                    />
-                @endif
+            @elseif ($event?->image_path)
 
-                <flux:input
-                    label="External website"
-                    wire:model="link"
-                    type="url"
-                    placeholder="https://example.com"
+                <img
+                    src="{{ $event->image_url }}"
+                    alt="{{ $title ?: 'Event cover' }}"
+                    class="aspect-video w-full object-cover"
                 />
 
-            </div>
+            @elseif (
+                filter_var($image_url, FILTER_VALIDATE_URL) &&
+                in_array(parse_url($image_url, PHP_URL_SCHEME), ['http', 'https'])
+            )
 
-            <div class="ple-form-section space-y-6">
-
-                <flux:heading size="lg">
-                    Capacity &amp; admission
-                </flux:heading>
-
-                <flux:input
-                    label="Maximum event capacity"
-                    wire:model="capacity"
-                    type="number"
-                    min="1"
-                    description="Maximum number of attendees across all ticket types. Leave blank for unlimited capacity."
+                <img
+                    src="{{ $image_url }}"
+                    alt="Event image preview"
+                    class="aspect-video w-full object-cover"
                 />
 
-            </div>
+            @else
+
+                <div class="flex aspect-video w-full items-center justify-center
+                            bg-zinc-100 dark:bg-zinc-800">
+                    <flux:icon.photo class="size-12 text-zinc-400" />
+                </div>
+
+            @endif
+
+        </div>
+
+        <flux:field>
+
+            <flux:label>Upload event cover</flux:label>
+
+            <input
+                type="file"
+                wire:model="cover"
+                accept="image/jpeg,image/png,image/webp"
+                class="block w-full text-sm text-zinc-500
+                       file:mr-4 file:cursor-pointer file:rounded-lg
+                       file:border-0 file:bg-zinc-100
+                       file:px-4 file:py-2.5 file:font-medium
+                       dark:file:bg-zinc-700 dark:file:text-white"
+            />
+
+            <flux:description>
+                JPG, PNG or WebP. Maximum 5 MB.
+                A landscape image (16:9) is recommended.
+            </flux:description>
+
+            <flux:error name="cover" />
+
+        </flux:field>
+
+        <div
+            wire:loading
+            wire:target="cover"
+            class="text-sm text-zinc-500"
+        >
+            Uploading cover...
+        </div>
+
+        @if ($cover && !$errors->has('cover'))
+
+            <flux:badge color="green" icon="check">
+                Ready to save
+            </flux:badge>
+
+        @endif
+
+        <flux:separator />
+
+        <flux:input
+            label="External image URL"
+            wire:model.blur="image_url"
+            type="url"
+            placeholder="https://example.com/event.jpg"
+            description="Used when no event cover has been uploaded."
+        />
+
+        <flux:input
+            label="External website"
+            wire:model="link"
+            type="url"
+            placeholder="https://example.com"
+        />
+
+    </div>
+
+    {{-- Capacity & admission --}}
+
+    <div class="ple-form-section space-y-6">
+
+        <flux:heading size="lg">
+            Capacity &amp; admission
+        </flux:heading>
+
+        <flux:input
+            label="Maximum event capacity"
+            wire:model="capacity"
+            type="number"
+            min="1"
+            description="Maximum number of attendees across all ticket types. Leave blank for unlimited capacity."
+        />
+
+    </div>
 
     {{-- Publishing --}}
 
@@ -195,7 +276,6 @@
                 </div>
 
             </label>
-
 
             {{-- Published --}}
 
@@ -265,7 +345,7 @@
             variant="primary"
             icon="check"
             wire:loading.attr="disabled"
-            wire:target="save"
+            wire:target="cover,save"
         >
             <span wire:loading.remove wire:target="save">
                 Save event
