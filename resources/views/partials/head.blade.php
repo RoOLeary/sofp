@@ -5,8 +5,11 @@
     {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
 </title>
 
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link
+    rel="icon"
+    type="image/webp"
+    href="{{ asset('/ple-app-icon.webp') }}"
+>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 @fonts

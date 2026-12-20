@@ -1,35 +1,17 @@
 @props(['sidebar' => false])
 
-@if ($attributes->has('href'))
+@php
+    $tag = $attributes->has('href') ? 'a' : 'span';
+@endphp
 
-    <a {{ $attributes->class(['flex items-baseline gap-2']) }}>
-
-        <span class="text-3xl font-black tracking-[-0.09em]
-                     leading-none text-zinc-900 dark:text-white">
-            PLÉ<span class="text-[#e85b3f]">.</span>
-        </span>
-
-        <span class="text-sm font-semibold tracking-tight
-                     text-zinc-500 dark:text-zinc-400">
-            Tickets
-        </span>
-
-    </a>
-
-@else
-
-    <span {{ $attributes->class(['flex items-baseline gap-2']) }}>
-
-        <span class="text-3xl font-black tracking-[-0.09em]
-                     leading-none text-zinc-900 dark:text-white">
-            PLÉ<span class="text-[#e85b3f]">.</span>
-        </span>
-
-        <span class="text-sm font-semibold tracking-tight
-                     text-zinc-500 dark:text-zinc-400">
-            Tickets
-        </span>
-
-    </span>
-
-@endif
+<{{ $tag }} {{ $attributes->class(['flex items-center shrink-0']) }}>
+    <img
+        src="{{ asset('images/app-logo.png') }}"
+        alt="PLÉ."
+        @class([
+            'object-contain rounded-lg',
+            'h-20 w-20' => $sidebar,
+            'h-10 w-10' => !$sidebar,
+        ])
+    />
+</{{ $tag }}>
