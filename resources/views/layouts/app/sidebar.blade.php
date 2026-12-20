@@ -16,7 +16,7 @@
             bg-zinc-900! dark:bg-zinc-900! text-zinc-200"
         >
 
-            <flux:sidebar.header class="mb-5 pb-4 border-b border-zinc-700">
+            <flux:sidebar.header class="mb-0 pb-3 border-b border-zinc-700">
 
                 <x-app-logo
                     :sidebar="true"
@@ -35,7 +35,7 @@
 
                 {{-- Platform --}}
 
-                <div class="ple-nav-heading">
+                <div class="ple-nav-heading mt-0! pt-0!">
                     Platform
                 </div>
 
