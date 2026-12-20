@@ -77,4 +77,6 @@ return [
         public_path('storage') => storage_path('app/public'),
     ],
 
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
 ];
