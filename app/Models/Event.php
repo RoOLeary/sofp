@@ -71,6 +71,20 @@ class Event extends Model
         return $this->belongsTo(Venue::class, 'venue_id');
     }
 
+    public function selectionLabel(): string
+    {
+        return implode(' · ', [
+            $this->title,
+
+            $this->starts_at?->format('d M Y, H:i')
+                ?? 'Not scheduled',
+
+            $this->venueRecord?->name
+                ?? $this->venue
+                ?? 'No venue assigned',
+        ]);
+    }
+
     protected function imageUrl(): Attribute
     {
         return Attribute::make(

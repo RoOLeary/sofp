@@ -30,7 +30,15 @@ return new class extends Component {
     #[Computed]
     public function customers() { return Customer::orderBy('name')->get(); }
     #[Computed]
-    public function events() { return Event::whereIn('status',['draft','published'])->orderBy('title')->get(); }
+    public function events()
+    {
+        return Event::query()
+            ->with('venueRecord')
+            ->whereIn('status', ['draft', 'published'])
+            ->orderBy('title')
+            ->orderBy('starts_at')
+            ->get();
+    }
     #[Computed]
     public function types()
     {

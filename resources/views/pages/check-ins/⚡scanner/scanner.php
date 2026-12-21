@@ -10,7 +10,15 @@ return new class extends Component {
     public array $result = [];
     public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
     #[Computed]
-    public function events() { return Event::whereIn('status',['draft','published'])->orderBy('title')->get(); }
+    public function events()
+    {
+        return Event::query()
+            ->with('venueRecord')
+            ->whereIn('status', ['draft', 'published'])
+            ->orderBy('title')
+            ->orderBy('starts_at')
+            ->get();
+    }
     public function updatedEventId(): void { $this->result = []; $this->credential = ''; }
     public function redeem(string $credential, string $method = 'camera'): void
     {

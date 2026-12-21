@@ -11,7 +11,14 @@ return new class extends Component {
     public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
     public function updatedEventId(): void { $this->resetPage(); }
     #[Computed]
-    public function events() { return Event::orderBy('title')->get(); }
+    public function events()
+    {
+        return Event::query()
+            ->with('venueRecord')
+            ->orderBy('title')
+            ->orderBy('starts_at')
+            ->get();
+    }
     #[Computed]
     public function checkIns()
     {

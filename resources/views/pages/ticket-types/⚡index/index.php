@@ -38,8 +38,16 @@ new class extends Component
         Gate::authorize('access-ticketing-admin');
 
         return Event::query()
+            ->with('venueRecord')
             ->orderBy('title')
-            ->get(['id', 'title']);
+            ->orderBy('starts_at')
+            ->get([
+                'id',
+                'title',
+                'starts_at',
+                'venue',
+                'venue_id',
+            ]);
     }
 
     #[Computed]

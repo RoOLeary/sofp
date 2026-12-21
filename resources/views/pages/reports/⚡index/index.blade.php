@@ -1,23 +1,250 @@
 <div class="space-y-6" wire:poll.10s>
-    <div><flux:heading size="xl">Reporting</flux:heading><flux:text>Demo sales, inventory and admissions · refreshes every 10 seconds.</flux:text></div>
-    <div class="max-w-sm"><flux:select label="Event" wire:model.live="eventId">
-        <flux:select.option value="">All events</flux:select.option>
-        @foreach($this->events as $event)<flux:select.option value="{{ $event->id }}">{{ $event->title }}</flux:select.option>@endforeach
-    </flux:select></div>
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        @foreach(['Orders'=>$this->summary['orders'],'Tickets issued'=>$this->summary['issued'],'Check-ins'=>$this->summary['check_ins'],'Attendance'=>$this->summary['attendance_percent'].'%','Still valid'=>$this->summary['valid'],'Simulated order value'=>'€'.number_format($this->summary['simulated_total']/100,2)] as $label=>$value)
-            <div class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-700"><flux:text>{{ $label }}</flux:text><div class="mt-2 text-3xl font-semibold">{{ $value }}</div></div>
+
+    {{-- Header --}}
+
+    <div>
+
+        <flux:heading size="xl">
+            Reporting
+        </flux:heading>
+
+        <flux:text>
+            Demo sales, inventory and admissions · refreshes every 10 seconds.
+        </flux:text>
+
+    </div>
+
+    {{-- Event filter --}}
+
+    <div class="max-w-2xl">
+
+        <flux:select
+            label="Event"
+            wire:model.live="eventId"
+        >
+
+            <flux:select.option value="">
+                All events
+            </flux:select.option>
+
+            @foreach ($this->events as $event)
+
+                <flux:select.option value="{{ $event->id }}">
+                    {{ $event->selectionLabel() }}
+                </flux:select.option>
+
+            @endforeach
+
+        </flux:select>
+
+    </div>
+
+    {{-- Reporting statistics --}}
+
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+        @foreach ([
+            'Orders' => [
+                'value' => $this->summary['orders'],
+                'icon' => 'shopping-bag',
+            ],
+
+            'Tickets issued' => [
+                'value' => $this->summary['issued'],
+                'icon' => 'ticket',
+            ],
+
+            'Check-ins' => [
+                'value' => $this->summary['check_ins'],
+                'icon' => 'qr-code',
+            ],
+
+            'Attendance' => [
+                'value' => $this->summary['attendance_percent'] . '%',
+                'icon' => 'chart-bar',
+            ],
+
+            'Still valid' => [
+                'value' => $this->summary['valid'],
+                'icon' => 'check-circle',
+            ],
+
+            'Simulated order value' => [
+                'value' => '€' . number_format(
+                    $this->summary['simulated_total'] / 100,
+                    2
+                ),
+                'icon' => 'currency-euro',
+            ],
+
+        ] as $label => $stat)
+
+            <div class="rounded-xl border border-zinc-200
+                        p-5 dark:border-zinc-700">
+
+                <div class="flex items-start justify-between gap-3">
+
+                    <flux:text>
+                        {{ $label }}
+                    </flux:text>
+
+                    <div class="flex size-10 shrink-0 items-center
+                                justify-center rounded-xl
+                                bg-[#e85b3f]/10 text-[#e85b3f]">
+
+                        <flux:icon
+                            :name="$stat['icon']"
+                            class="size-5"
+                        />
+
+                    </div>
+
+                </div>
+
+                <div class="mt-3 text-3xl font-semibold
+                            tracking-tight">
+
+                    {{ $stat['value'] }}
+
+                </div>
+
+            </div>
+
         @endforeach
+
     </div>
-    <div class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700"><flux:text>Demo totals only. No revenue has been collected. Attendance is redeemed / (valid + redeemed). Remaining type capacity excludes event-wide capacity and future reservation holds.</flux:text></div>
-    <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-zinc-50 dark:bg-zinc-800"><tr><th class="p-4">Event</th><th class="p-4">Ticket type</th><th class="p-4">Type capacity</th><th class="p-4">Issued</th><th class="p-4">Checked in</th><th class="p-4">Remaining type capacity</th></tr></thead>
-            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
-                @forelse($this->ticketTypes as $type)
-                    <tr wire:key="report-type-{{ $type['id'] }}"><td class="p-4">{{ $type['event'] }}</td><td class="p-4 font-medium">{{ $type['name'] }}</td><td class="p-4">{{ $type['capacity'] }}</td><td class="p-4">{{ $type['issued'] }}</td><td class="p-4">{{ $type['redeemed'] }}</td><td class="p-4">{{ $type['remaining'] }}</td></tr>
-                @empty<tr><td colspan="6" class="p-8 text-center text-zinc-500">No ticket types found.</td></tr>@endforelse
-            </tbody>
-        </table>
+
+    {{-- Demo information --}}
+
+    <div class="flex items-start gap-3 rounded-xl
+                border border-amber-200 bg-amber-50 p-4
+                dark:border-amber-900 dark:bg-amber-950">
+
+        <flux:icon.information-circle
+            class="mt-0.5 size-5 shrink-0 text-amber-600"
+        />
+
+        <div class="space-y-2">
+
+            <flux:heading>
+                Demo reporting
+            </flux:heading>
+
+            <flux:text size="sm">
+
+                No revenue has been collected. Attendance is
+                calculated as redeemed / (valid + redeemed).
+
+                Remaining type capacity excludes event-wide capacity
+                and future reservation holds.
+
+            </flux:text>
+
+        </div>
+
     </div>
+
+    {{-- Inventory report --}}
+
+    <div class="overflow-hidden rounded-xl border
+                border-zinc-200 dark:border-zinc-700">
+
+        <div class="border-b border-zinc-200
+                    p-5 dark:border-zinc-700">
+
+            <flux:heading size="lg">
+                Ticket inventory
+            </flux:heading>
+
+            <flux:text size="sm">
+                Issued tickets, admissions and remaining capacity.
+            </flux:text>
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left text-sm">
+
+                <thead class="bg-zinc-50 dark:bg-zinc-800">
+
+                    <tr>
+                        <th class="p-4">Event</th>
+                        <th class="p-4">Ticket type</th>
+                        <th class="p-4">Type capacity</th>
+                        <th class="p-4">Issued</th>
+                        <th class="p-4">Checked in</th>
+                        <th class="p-4">Remaining type capacity</th>
+                    </tr>
+
+                </thead>
+
+                <tbody class="divide-y divide-zinc-200
+                              dark:divide-zinc-700">
+
+                    @forelse ($this->ticketTypes as $type)
+
+                        <tr
+                            wire:key="report-type-{{ $type['id'] }}"
+                            class="hover:bg-zinc-50
+                                   dark:hover:bg-zinc-800"
+                        >
+
+                            <td class="p-4">
+                                {{ $type['event'] }}
+                            </td>
+
+                            <td class="p-4 font-medium">
+                                {{ $type['name'] }}
+                            </td>
+
+                            <td class="p-4">
+                                {{ $type['capacity'] }}
+                            </td>
+
+                            <td class="p-4">
+                                {{ $type['issued'] }}
+                            </td>
+
+                            <td class="p-4">
+                                {{ $type['redeemed'] }}
+                            </td>
+
+                            <td class="p-4">
+
+                                <flux:badge
+                                    :color="$type['remaining'] > 0
+                                        ? 'green'
+                                        : 'red'"
+                                >
+                                    {{ $type['remaining'] }}
+                                </flux:badge>
+
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="p-8 text-center text-zinc-500">
+
+                                No ticket types found.
+
+                            </td>
+
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
 </div>

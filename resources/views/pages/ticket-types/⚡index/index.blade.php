@@ -85,7 +85,7 @@
                     @foreach ($this->events as $event)
 
                         <flux:select.option value="{{ $event->id }}">
-                            {{ $event->title }}
+                            {{ $event->selectionLabel() }}
                         </flux:select.option>
 
                     @endforeach

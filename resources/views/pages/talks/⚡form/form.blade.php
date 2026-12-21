@@ -53,6 +53,7 @@
                         label="Session type"
                         wire:model.live="type"
                     >
+
                         <flux:select.option value="talk">
                             Talk
                         </flux:select.option>
@@ -121,92 +122,86 @@
 
                         </div>
 
-                    </div>
+                </div>
 
-                    <flux:input
-                        wire:model.live.debounce.300ms="eventSearch"
-                        icon="magnifying-glass"
-                        placeholder="Search events..."
-                    />
+                <flux:input
+                    wire:model.live.debounce.300ms="eventSearch"
+                    icon="magnifying-glass"
+                    placeholder="Search events..."
+                />
 
-                    <flux:select
-                        wire:model.live="event_id"
-                        label="Event (optional)"
-                    >
+                <flux:select
+                    wire:model.live="event_id"
+                    label="Event (optional)"
+                >
 
-                        <flux:select.option value="">
-                            No event — unassigned draft
+                    <flux:select.option value="">
+                        No event — unassigned draft
+                    </flux:select.option>
+
+                    @foreach ($this->events as $event)
+
+                        <flux:select.option value="{{ $event->id }}">
+                            {{ $event->selectionLabel() }}
                         </flux:select.option>
 
-                        @foreach ($this->events as $event)
+                    @endforeach
 
-                            <flux:select.option value="{{ $event->id }}">
+                </flux:select>
 
-                                {{ $event->title }}
-                                · {{ $event->starts_at?->format('d M Y, H:i') }}
-                                · {{ $event->venueRecord?->name
-                                    ?? $event->venue
-                                    ?? 'No venue' }}
+                @if ($this->selectedEvent)
 
-                            </flux:select.option>
+                    <div class="rounded-xl border border-green-200
+                                bg-green-50 p-4
+                                dark:border-green-800 dark:bg-green-950">
 
-                        @endforeach
+                        <div class="flex items-center gap-3">
 
-                    </flux:select>
+                            <flux:icon.calendar-days
+                                class="size-5 shrink-0 text-green-600"
+                            />
 
-                    @if ($this->selectedEvent)
+                            <div class="min-w-0 flex-1">
 
-                        <div class="rounded-xl border border-green-200
-                                    bg-green-50 p-4
-                                    dark:border-green-800 dark:bg-green-950">
+                                <flux:heading>
+                                    {{ $this->selectedEvent->title }}
+                                </flux:heading>
 
-                            <div class="flex items-center gap-3">
+                                <flux:text size="sm">
 
-                                <flux:icon.calendar-days
-                                    class="size-5 shrink-0 text-green-600"
-                                />
+                                    {{ $this->selectedEvent->starts_at
+                                        ?->format('d M Y, H:i') }}
 
-                                <div class="min-w-0 flex-1">
+                                    · {{ $this->selectedEvent->venueRecord?->name
+                                        ?? $this->selectedEvent->venue
+                                        ?? 'No venue' }}
 
-                                    <flux:heading>
-                                        {{ $this->selectedEvent->title }}
-                                    </flux:heading>
-
-                                    <flux:text size="sm">
-
-                                        {{ $this->selectedEvent->starts_at
-                                            ?->format('d M Y, H:i') }}
-
-                                        · {{ $this->selectedEvent->venueRecord?->name
-                                            ?? $this->selectedEvent->venue
-                                            ?? 'No venue' }}
-
-                                    </flux:text>
-
-                                </div>
-
-                                <flux:badge color="green">
-                                    Selected
-                                </flux:badge>
+                                </flux:text>
 
                             </div>
 
-                        </div>
-
-                    @else
-
-                        <div class="rounded-lg bg-amber-50 p-4
-                                    dark:bg-amber-950">
-
-                            <flux:text size="sm">
-                                This Talk can be saved as an independent
-                                draft and assigned to an Event later.
-                                Publishing requires an Event.
-                            </flux:text>
+                            <flux:badge color="green">
+                                Selected
+                            </flux:badge>
 
                         </div>
 
-                    @endif
+                    </div>
+
+                @else
+
+                    <div class="rounded-lg bg-amber-50 p-4
+                                dark:bg-amber-950">
+
+                        <flux:text size="sm">
+                            This Talk can be saved as an independent
+                            draft and assigned to an Event later.
+                            Publishing requires an Event.
+                        </flux:text>
+
+                    </div>
+
+                @endif
 
                 </div>
 

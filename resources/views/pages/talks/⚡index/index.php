@@ -39,8 +39,16 @@ new class extends Component
     public function events()
     {
         return Event::query()
+            ->with('venueRecord')
             ->orderBy('title')
-            ->get(['id', 'title']);
+            ->orderBy('starts_at')
+            ->get([
+                'id',
+                'title',
+                'starts_at',
+                'venue',
+                'venue_id',
+            ]);
     }
 
     #[Computed]

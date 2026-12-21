@@ -8,7 +8,14 @@ return new class extends Component {
     public string $eventId = '';
     public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
     #[Computed]
-    public function events() { return Event::orderBy('title')->get(); }
+    public function events()
+    {
+        return Event::query()
+            ->with('venueRecord')
+            ->orderBy('title')
+            ->orderBy('starts_at')
+            ->get();
+    }
     #[Computed]
     public function summary() { return app(ReportingService::class)->overview($this->eventId !== '' ? (int)$this->eventId : null); }
     #[Computed]
