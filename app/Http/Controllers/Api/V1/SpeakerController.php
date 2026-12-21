@@ -18,8 +18,9 @@ class SpeakerController extends Controller
             ->get()
             ->map(fn ($speaker) => $this->formatSpeaker($speaker));
 
-        return Speaker::query()
-            ->publiclyVisible();
+        return response()->json([
+            'data' => $speakers,
+        ]);
     }
 
     /**
@@ -94,9 +95,10 @@ class SpeakerController extends Controller
         };
 
         return Speaker::query()
+            ->publiclyVisible()
 
-            // Only restrict speakers by appearances when
-            // explicitly requesting speakers for an event.
+        // Only restrict speakers by appearances when
+        // explicitly requesting speakers for an event.
 
             ->when($event !== null, function ($query) use (
                 $eventFilter,
@@ -144,7 +146,6 @@ class SpeakerController extends Controller
 
             'eventTitle' => $talk->event?->title ?? '',
 
-            'is_featured' => (bool) $speaker->is_featured,
 
             'title' => $talk->title,
 
@@ -231,6 +232,8 @@ class SpeakerController extends Controller
             'slug' => $speaker->slug,
 
             'name' => $speaker->name,
+
+            'is_featured' => (bool) $speaker->is_featured,
 
             'role' => $speaker->role ?? '',
 
