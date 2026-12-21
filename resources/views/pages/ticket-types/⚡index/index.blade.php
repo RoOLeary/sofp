@@ -174,14 +174,19 @@
                         </td>
 
                         <td class="p-4">
-
-                            <a
-                                href="{{ route('admin.events.show', $ticket->event) }}"
-                                wire:navigate
-                            >
-                                {{ $ticket->event->title }}
-                            </a>
-
+                            @if ($ticket->event)
+                                <a
+                                    href="{{ route('admin.events.show', $ticket->event) }}"
+                                    wire:navigate
+                                    class="hover:underline"
+                                >
+                                    {{ $ticket->event->title }}
+                                </a>
+                            @else
+                                <flux:badge color="zinc">
+                                    Unassigned
+                                </flux:badge>
+                            @endif
                         </td>
 
                         <td class="p-4">

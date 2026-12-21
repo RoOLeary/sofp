@@ -1,10 +1,31 @@
 <div class="space-y-6">
 
-    <div>
-        <flux:heading size="xl">Edit event</flux:heading>
-        <flux:text>{{ $event->title }}</flux:text>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+
+            <flux:heading size="xl">
+                Edit event
+            </flux:heading>
+
+            <flux:text>{{ $event->title }}</flux:text>
+
+        </div>
+
+        <flux:button
+            icon="arrow-left"
+            :href="route('admin.events.show', $event)"
+            wire:navigate
+        >
+            Back to event
+        </flux:button>
+
     </div>
 
     <livewire:forms.event-form :event="$event" />
+
+    <flux:separator />
+
+    <livewire:forms.event-talks :event="$event" />
 
 </div>

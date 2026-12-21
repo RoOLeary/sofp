@@ -16,7 +16,11 @@ class InventoryService
         if (!in_array($event->status, ['draft', 'published'], true) || ($event->ends_at ?? $event->starts_at)->isPast()) {
             $fail('This event cannot accept orders.');
         }
-        if (!$type->is_active || $type->event_id != $event->id) {
+        if (
+            !$type->is_active ||
+            $type->event_id === null ||
+            $type->event_id != $event->id
+        ) {
             $fail('This ticket type is unavailable.');
         }
         if ($type->sales_start_at?->isFuture() || $type->sales_end_at?->isPast()) {

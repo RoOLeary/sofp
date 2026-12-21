@@ -23,8 +23,7 @@ return new class extends Component
         Gate::authorize('access-ticketing-admin');
 
         return Speaker::query()
-            ->with('category')
-            ->withCount('events')
+            ->with(['category', 'talks'])
             ->when($this->search !== '', function ($query) {
 
                 $query->where(function ($query) {

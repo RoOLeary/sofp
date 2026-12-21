@@ -29,6 +29,12 @@ class OrderService
 
         $typeEventId = TicketType::findOrFail($ticketTypeId)->event_id;
 
+        if ($typeEventId === null) {
+            throw ValidationException::withMessages([
+                'ticketTypeId' => 'This ticket type has not been assigned to an event.',
+            ]);
+        }
+
         return DB::transaction(function () use ($customerId, $ticketTypeId, $quantity, $simulatePayment, $requestKey, $typeEventId) {
             // All order writers must lock the parent event first.
             $event = Event::query()->lockForUpdate()->findOrFail($typeEventId);

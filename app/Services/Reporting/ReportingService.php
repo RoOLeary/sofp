@@ -34,16 +34,44 @@ class ReportingService
 
     public function ticketTypes(?int $eventId = null)
     {
-        return TicketType::with('event')->when($eventId !== null, fn ($q) => $q->where('event_id',$eventId))
-            ->orderBy('event_id')->orderBy('name')->get()->map(function ($type) {
-                $issued = Ticket::whereHas('orderItem', fn ($q) => $q->where('ticket_type_id',$type->id))
-                    ->whereHas('orderItem.order', fn ($q) => $q->where('source','manual_demo'));
-                $valid = (clone $issued)->where('status','valid')->count();
-                $redeemed = (clone $issued)->where('status','redeemed')->count();
+        return TicketType::query()
+            ->assigned()
+            ->with('event')
+            ->when(
+                $eventId !== null,
+                fn ($query) => $query->where('event_id', $eventId)
+            )
+            ->orderBy('event_id')
+            ->orderBy('name')
+            ->get()
+            ->map(function ($type) {
+                $issued = Ticket::whereHas(
+                    'orderItem',
+                    fn ($query) => $query->where('ticket_type_id', $type->id)
+                )->whereHas(
+                    'orderItem.order',
+                    fn ($query) => $query->where('source', 'manual_demo')
+                );
+
+                $valid = (clone $issued)
+                    ->where('status', 'valid')
+                    ->count();
+
+                $redeemed = (clone $issued)
+                    ->where('status', 'redeemed')
+                    ->count();
+
                 return [
-                    'id'=>$type->id, 'event'=>$type->event->title, 'name'=>$type->name,
-                    'capacity'=>$type->capacity, 'issued'=>(clone $issued)->count(),
-                    'redeemed'=>$redeemed, 'remaining'=>max(0,$type->capacity-$valid-$redeemed),
+                    'id' => $type->id,
+                    'event' => $type->event->title,
+                    'name' => $type->name,
+                    'capacity' => $type->capacity,
+                    'issued' => (clone $issued)->count(),
+                    'redeemed' => $redeemed,
+                    'remaining' => max(
+                        0,
+                        $type->capacity - $valid - $redeemed
+                    ),
                 ];
             });
     }

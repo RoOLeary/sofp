@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Event;
 use App\Models\Speaker;
 use App\Models\SpeakerCategory;
 use App\Models\Talk;
@@ -32,7 +31,6 @@ return new class extends Component
     public string $imageUrl = '';
     public string $categoryId = '';
 
-    public array $eventIds = [];
     public array $talkIds = [];
 
     public array $socialLinks = [
@@ -53,13 +51,7 @@ return new class extends Component
         return SpeakerCategory::orderBy('name')->get();
     }
 
-    #[Computed]
-    public function events()
-    {
-        Gate::authorize('access-ticketing-admin');
 
-        return Event::orderBy('starts_at')->get();
-    }
 
     #[Computed]
     public function talks()
@@ -98,11 +90,6 @@ return new class extends Component
             $this->socialLinks,
             $speaker->social_links ?? []
         );
-
-        $this->eventIds = $speaker->events()
-            ->pluck('events.id')
-            ->map(fn ($id) => (string) $id)
-            ->all();
 
         $this->talkIds = $speaker->talks()
             ->pluck('talks.id')
@@ -149,9 +136,6 @@ return new class extends Component
                 'socialLinks' => 'array:website,linkedin,instagram,bluesky,x,github,youtube',
                 'socialLinks.*' => 'nullable|url:http,https|max:2048',
 
-                'eventIds' => 'array',
-                'eventIds.*' => 'integer|distinct|exists:events,id',
-
                 'talkIds' => 'array',
                 'talkIds.*' => 'integer|distinct|exists:talks,id',
             ]);
@@ -162,8 +146,7 @@ return new class extends Component
 
             $this->activeTab = match (true) {
                 str_starts_with($field, 'socialLinks') => 'social',
-                str_starts_with($field, 'talkIds'),
-                str_starts_with($field, 'eventIds') => 'appearances',
+                str_starts_with($field, 'talkIds') => 'appearances',
                 default => 'profile',
             };
 
@@ -249,22 +232,7 @@ return new class extends Component
                 // Preserve existing legacy event assignments
                 // and talk titles.
 
-                $existingAssignments = $speaker->events()
-                    ->get()
-                    ->keyBy('id');
-
-                $assignments = [];
-
-                foreach ($this->eventIds as $eventId) {
-
-                    $assignments[$eventId] = [
-                        'talk_title' => $existingAssignments
-                            ->get($eventId)?->pivot->talk_title,
-                    ];
-                }
-
-                $speaker->events()->sync($assignments);
-
+                
                 // Synchronise talk relationships.
 
                 $speaker->talks()->sync($this->talkIds);

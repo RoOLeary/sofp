@@ -191,7 +191,11 @@
                             </td>
 
                             <td class="p-4">
-                                {{ $speaker->events_count }}
+                                {{ $speaker->talks
+                                    ->pluck('event_id')
+                                    ->filter()
+                                    ->unique()
+                                    ->count() }}
                             </td>
 
                             <td class="p-4">
