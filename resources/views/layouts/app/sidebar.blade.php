@@ -21,7 +21,7 @@
                 <x-app-logo
                     :sidebar="true"
                     href="{{ route('dashboard') }}"
-                    class="in-data-flux-sidebar-collapsed-desktop:hidden"
+                    class="in-data-flux-sidebar-collapsed-desktop:hidden w-15 h-10"
                     wire:navigate
                 />
 
