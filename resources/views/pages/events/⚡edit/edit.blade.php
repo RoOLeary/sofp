@@ -8,7 +8,9 @@
                 Edit event
             </flux:heading>
 
-            <flux:text>{{ $event->title }}</flux:text>
+            <flux:text>
+                {{ $event->title }}
+            </flux:text>
 
         </div>
 
@@ -22,9 +24,19 @@
 
     </div>
 
+    {{-- Event details --}}
+
     <livewire:forms.event-form :event="$event" />
 
     <flux:separator />
+
+    {{-- Ticket Types --}}
+
+    <livewire:forms.event-ticket-types :event="$event" />
+
+    <flux:separator />
+
+    {{-- Talks and Sessions --}}
 
     <livewire:forms.event-talks :event="$event" />
 

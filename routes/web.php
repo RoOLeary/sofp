@@ -63,6 +63,12 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/ticket-types', 'pages::ticket-types.index')
             ->name('ticket-types.index');
 
+        Route::livewire('/ticket-types/create', 'pages::ticket-types.form')
+            ->name('ticket-types.create');
+
+        Route::livewire('/ticket-types/{ticketType}/edit', 'pages::ticket-types.form')
+            ->name('ticket-types.edit');
+
         // Speakers
 
         Route::livewire('/speakers', 'pages::speakers.index')

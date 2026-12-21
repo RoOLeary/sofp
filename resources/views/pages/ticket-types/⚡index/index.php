@@ -51,7 +51,7 @@ new class extends Component
         $ticket = TicketType::findOrFail($id);
 
         $this->editingId = $ticket->id;
-        $this->eventId = (string) $ticket->event_id;
+        $this->eventId = (string) ($ticket->event_id ?? '');
         $this->name = $ticket->name;
         $this->description = $ticket->description ?? '';
 
@@ -71,18 +71,21 @@ new class extends Component
             ?->format('Y-m-d\TH:i') ?? '';
 
         $this->isActive = $ticket->is_active;
-
         $this->notice = '';
+
         $this->resetValidation();
     }
 
     public function save(): void
     {
         $this->validate([
-            'eventId' => 'required|integer|exists:events,id',
+            'eventId' => 'nullable|integer|exists:events,id',
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'price' => ['required', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
+            'price' => [
+                'required',
+                'regex:/^\d{1,7}(\.\d{1,2})?$/',
+            ],
             'capacity' => 'required|integer|min:1',
             'maxPerOrder' => 'required|integer|min:1|lte:capacity',
             'salesStart' => 'nullable|date',
@@ -103,6 +106,15 @@ new class extends Component
             return;
         }
 
+        $ticket = $this->editingId !== null
+            ? TicketType::findOrFail($this->editingId)
+            : null;
+
+        // Preserve the existing assignment when editing.
+        $eventId = $ticket
+            ? $ticket->event_id
+            : ($this->eventId === '' ? null : (int) $this->eventId);
+
         [$euros, $cents] = array_pad(
             explode('.', $this->price, 2),
             2,
@@ -114,28 +126,25 @@ new class extends Component
 
         $data = [
             'name' => $this->name,
-            'description' => $this->description,
+            'description' => $this->description ?: null,
             'price' => $priceInCents,
-            'currency' => 'EUR',
+            'currency' => $ticket?->currency ?? 'EUR',
             'capacity' => (int) $this->capacity,
             'max_per_order' => (int) $this->maxPerOrder,
             'sales_start_at' => $this->salesStart ?: null,
             'sales_end_at' => $this->salesEnd ?: null,
-            'is_active' => $this->isActive,
+
+            // Unassigned ticket types cannot be active.
+            'is_active' => $eventId !== null && $this->isActive,
         ];
 
-        if ($this->editingId) {
-
-            TicketType::findOrFail($this->editingId)
-                ->update($data);
-
+        if ($ticket) {
+            $ticket->update($data);
         } else {
-
             TicketType::create([
                 ...$data,
-                'event_id' => (int) $this->eventId,
+                'event_id' => $eventId,
             ]);
-
         }
 
         $this->resetForm();
@@ -147,7 +156,18 @@ new class extends Component
 
     public function toggleActive(int $id): void
     {
+        $this->resetValidation('availability');
+
         $ticket = TicketType::findOrFail($id);
+
+        if ($ticket->event_id === null) {
+            $this->addError(
+                'availability',
+                'Assign this ticket type to an event before activating it.'
+            );
+
+            return;
+        }
 
         $ticket->update([
             'is_active' => !$ticket->is_active,
@@ -162,6 +182,7 @@ new class extends Component
     {
         $this->reset([
             'editingId',
+            'eventId',
             'name',
             'description',
             'price',

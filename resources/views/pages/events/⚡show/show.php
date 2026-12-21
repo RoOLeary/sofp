@@ -10,17 +10,16 @@ new class extends Component
     public Event $event;
 
     public int $talkCount = 0;
+    public int $ticketTypeCount = 0;
 
     public function mount(Event $event): void
     {
         Gate::authorize('access-ticketing-admin');
 
-        $this->event = $event->load([
-            'ticketTypes',
-            'venueRecord',
-        ]);
+        $this->event = $event->load('venueRecord');
 
         $this->refreshTalkCount();
+        $this->refreshTicketTypeCount();
     }
 
     #[On('event-programme-updated')]
@@ -29,5 +28,13 @@ new class extends Component
         Gate::authorize('access-ticketing-admin');
 
         $this->talkCount = $this->event->talks()->count();
+    }
+
+    #[On('event-ticket-types-updated')]
+    public function refreshTicketTypeCount(): void
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        $this->ticketTypeCount = $this->event->ticketTypes()->count();
     }
 };

@@ -8,13 +8,18 @@
     </div>
 
     @if ($notice)
-
         <div class="rounded-lg bg-green-50 p-4 text-sm
                     text-green-700 dark:bg-green-950 dark:text-green-300">
             {{ $notice }}
         </div>
-
     @endif
+
+    @error('availability')
+        <div class="rounded-lg bg-red-50 p-4 text-sm
+                    text-red-700 dark:bg-red-950 dark:text-red-300">
+            {{ $message }}
+        </div>
+    @enderror
 
     <form
         wire:submit="save"
@@ -27,24 +32,27 @@
         </flux:heading>
 
         <flux:select
-            label="Event"
-            wire:model="eventId"
+            label="Event (optional)"
+            wire:model.live="eventId"
             :disabled="$editingId !== null"
         >
-
             <flux:select.option value="">
-                Select an event
+                Unassigned — assign later
             </flux:select.option>
 
             @foreach ($this->events as $event)
-
                 <flux:select.option value="{{ $event->id }}">
                     {{ $event->title }}
                 </flux:select.option>
-
             @endforeach
-
         </flux:select>
+
+        @if ($eventId === '')
+            <flux:text size="sm">
+                This ticket type will remain inactive until
+                it has been assigned to an event.
+            </flux:text>
+        @endif
 
         <flux:input
             label="Ticket name"
@@ -98,7 +106,9 @@
 
         <flux:separator />
 
-        <flux:heading size="lg">Sales period</flux:heading>
+        <flux:heading size="lg">
+            Sales period
+        </flux:heading>
 
         <div class="grid gap-4 md:grid-cols-2">
 
@@ -116,22 +126,26 @@
 
         </div>
 
-        <flux:field variant="inline">
-            <flux:checkbox wire:model="isActive" />
-            <flux:label>Ticket type active</flux:label>
-        </flux:field>
+        @if ($eventId !== '')
+            <flux:field variant="inline">
+                <flux:checkbox wire:model="isActive" />
+                <flux:label>Ticket type active</flux:label>
+            </flux:field>
+        @else
+            <flux:badge color="zinc">
+                Awaiting event assignment
+            </flux:badge>
+        @endif
 
         <div class="flex justify-end gap-3">
 
             @if ($editingId)
-
                 <flux:button
                     type="button"
                     wire:click="resetForm"
                 >
                     Cancel
                 </flux:button>
-
             @endif
 
             <flux:button
@@ -158,22 +172,27 @@
                     <th class="p-4">Price</th>
                     <th class="p-4">Capacity</th>
                     <th class="p-4">Status</th>
-                    <th class="p-4"></th>
+                    <th class="p-4 text-right">Actions</th>
                 </tr>
 
             </thead>
 
-            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
+            <tbody class="divide-y divide-zinc-200
+                          dark:divide-zinc-700">
 
                 @forelse ($this->ticketTypes as $ticket)
 
-                    <tr wire:key="ticket-type-{{ $ticket->id }}">
+                    <tr
+                        wire:key="ticket-type-{{ $ticket->id }}"
+                        class="hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                    >
 
                         <td class="p-4 font-medium">
                             {{ $ticket->name }}
                         </td>
 
                         <td class="p-4">
+
                             @if ($ticket->event)
                                 <a
                                     href="{{ route('admin.events.show', $ticket->event) }}"
@@ -183,10 +202,11 @@
                                     {{ $ticket->event->title }}
                                 </a>
                             @else
-                                <flux:badge color="zinc">
-                                    Unassigned
-                                </flux:badge>
+                                <flux:text size="sm">
+                                    No event assigned
+                                </flux:text>
                             @endif
+
                         </td>
 
                         <td class="p-4">
@@ -203,11 +223,19 @@
 
                         <td class="p-4">
 
-                            <flux:badge
-                                :color="$ticket->is_active ? 'green' : 'zinc'"
-                            >
-                                {{ $ticket->is_active ? 'Active' : 'Inactive' }}
-                            </flux:badge>
+                            @if (!$ticket->event_id)
+                                <flux:badge color="amber">
+                                    Unassigned
+                                </flux:badge>
+                            @elseif ($ticket->is_active)
+                                <flux:badge color="green">
+                                    Active
+                                </flux:badge>
+                            @else
+                                <flux:badge color="zinc">
+                                    Inactive
+                                </flux:badge>
+                            @endif
 
                         </td>
 
@@ -224,16 +252,18 @@
                                     Edit
                                 </flux:button>
 
-                                <flux:button
-                                    size="sm"
-                                    variant="ghost"
-                                    wire:confirm="Change this ticket type's availability?"
-                                    wire:click="toggleActive({{ $ticket->id }})"
-                                >
-                                    {{ $ticket->is_active
-                                        ? 'Deactivate'
-                                        : 'Activate' }}
-                                </flux:button>
+                                @if ($ticket->event_id)
+                                    <flux:button
+                                        size="sm"
+                                        variant="ghost"
+                                        wire:confirm="Change this ticket type's availability?"
+                                        wire:click="toggleActive({{ $ticket->id }})"
+                                    >
+                                        {{ $ticket->is_active
+                                            ? 'Deactivate'
+                                            : 'Activate' }}
+                                    </flux:button>
+                                @endif
 
                             </div>
 
@@ -244,8 +274,10 @@
                 @empty
 
                     <tr>
-                        <td colspan="6"
-                            class="p-12 text-center text-zinc-500">
+                        <td
+                            colspan="6"
+                            class="p-12 text-center text-zinc-500"
+                        >
                             No ticket types have been created.
                         </td>
                     </tr>
