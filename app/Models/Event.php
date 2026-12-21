@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Event extends Model
 {
@@ -30,6 +31,7 @@ class Event extends Model
         'link',
         'capacity',
         'image_path',
+        'venue_id',
     ];
 
     protected $casts = [
@@ -64,6 +66,11 @@ class Event extends Model
         return $this->hasMany(TicketType::class);
     }
 
+    public function venueRecord(): BelongsTo
+    {
+        return $this->belongsTo(Venue::class, 'venue_id');
+    }
+
     protected function imageUrl(): Attribute
     {
         return Attribute::make(
@@ -78,4 +85,5 @@ class Event extends Model
             },
         );
     }
+    
 }

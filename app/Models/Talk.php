@@ -29,6 +29,7 @@ class Talk extends Model
         'status',
         'image_url',
         'image_path',
+        'venue_id',
     ];
 
     protected function casts(): array
@@ -57,6 +58,11 @@ class Talk extends Model
             ->whereHas('event', function ($query) {
                 $query->where('status', 'published');
             });
+    }
+
+    public function venue(): BelongsTo
+    {
+        return $this->belongsTo(Venue::class);
     }
 
     protected function imageUrl(): Attribute
