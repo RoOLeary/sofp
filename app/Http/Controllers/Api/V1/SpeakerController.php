@@ -18,9 +18,8 @@ class SpeakerController extends Controller
             ->get()
             ->map(fn ($speaker) => $this->formatSpeaker($speaker));
 
-        return response()->json([
-            'data' => $speakers,
-        ]);
+        return Speaker::query()
+            ->publiclyVisible();
     }
 
     /**
@@ -74,11 +73,11 @@ class SpeakerController extends Controller
 
     /**
      * Shared query for published speaker appearances.
-     */
+    */
+  
     private function speakerQuery(?Event $event = null)
     {
         $eventFilter = function ($query) use ($event) {
-
             $query->where('events.status', 'published');
 
             if ($event) {
@@ -87,7 +86,6 @@ class SpeakerController extends Controller
         };
 
         $talkFilter = function ($query) use ($event) {
-
             $query->publiclyVisible();
 
             if ($event) {
@@ -97,12 +95,21 @@ class SpeakerController extends Controller
 
         return Speaker::query()
 
-            ->where(function ($query) use ($eventFilter, $talkFilter) {
+            // Only restrict speakers by appearances when
+            // explicitly requesting speakers for an event.
 
-                $query
-                    ->whereHas('events', $eventFilter)
-                    ->orWhereHas('talks', $talkFilter);
-
+            ->when($event !== null, function ($query) use (
+                $eventFilter,
+                $talkFilter
+            ) {
+                $query->where(function ($query) use (
+                    $eventFilter,
+                    $talkFilter
+                ) {
+                    $query
+                        ->whereHas('events', $eventFilter)
+                        ->orWhereHas('talks', $talkFilter);
+                });
             })
 
             ->with([
@@ -111,7 +118,6 @@ class SpeakerController extends Controller
                 'events' => $eventFilter,
 
                 'talks' => function ($query) use ($talkFilter) {
-
                     $talkFilter($query);
 
                     $query
@@ -136,7 +142,9 @@ class SpeakerController extends Controller
 
             'eventId' => (string) $talk->event_id,
 
-            'eventTitle' => $talk->event->title,
+            'eventTitle' => $talk->event?->title ?? '',
+
+            'is_featured' => (bool) $speaker->is_featured,
 
             'title' => $talk->title,
 
@@ -166,7 +174,7 @@ class SpeakerController extends Controller
 
             'eventId' => (string) $talk->event_id,
 
-            'eventTitle' => $talk->event->title,
+            'eventTitle' => $talk->event?->title ?? '',
 
             'talkId' => (string) $talk->id,
 

@@ -107,6 +107,16 @@
                     Talks & Sessions
                 </flux:sidebar.item>
 
+                <flux:sidebar.item
+                    icon="map-pin"
+                    tooltip="Venues"
+                    :href="route('admin.venues.index')"
+                    :current="request()->routeIs('admin.venues.*')"
+                    wire:navigate
+                >
+                    Venues
+                </flux:sidebar.item>
+
                 {{-- Sales & Operations --}}
 
                 <div class="ple-nav-heading">

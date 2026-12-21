@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use App\Models\Venue;
 
 new class extends Component
 {
@@ -19,6 +20,8 @@ new class extends Component
     public $cover = null;
 
     public string $event_id = '';
+    public string $venue_id = '';
+    public string $venueSearch = '';
     public string $title = '';
     public string $excerpt = '';
     public string $description = '';
@@ -54,6 +57,7 @@ new class extends Component
         $this->talk = $talk;
 
         $this->event_id = (string) $talk->event_id;
+        $this->venue_id = (string) ($talk->venue_id ?? '');
         $this->title = $talk->title;
         $this->excerpt = $talk->excerpt ?? '';
         $this->description = $talk->description ?? '';
@@ -95,6 +99,44 @@ new class extends Component
             ->get();
     }
 
+    #[Computed]
+    public function venues()
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        return Venue::query()
+            ->when($this->venueSearch !== '', function ($query) {
+                $query->where(function ($query) {
+                    $query->where(
+                        'name',
+                        'like',
+                        "%{$this->venueSearch}%"
+                    );
+
+                    if ($this->venue_id !== '') {
+                        $query->orWhere('id', $this->venue_id);
+                    }
+                });
+            })
+            ->orderBy('name')
+            ->get();
+    }
+
+    #[Computed]
+    public function eventVenue(): ?Venue
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        if ($this->event_id === '') {
+            return null;
+        }
+
+        return Event::query()
+            ->with('venueRecord')
+            ->find($this->event_id)
+            ?->venueRecord;
+    }
+
     private function coverRules(): array
     {
         return ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
@@ -114,7 +156,17 @@ new class extends Component
         Gate::authorize('access-ticketing-admin');
 
         $validated = $this->validate([
-            'event_id' => ['required', 'exists:events,id'],
+            'event_id' => [
+                'nullable',
+                'required_if:status,published',
+                'integer',
+                'exists:events,id',
+            ],
+            'venue_id' => [
+                'nullable',
+                'integer',
+                'exists:venues,id',
+            ],
             'title' => ['required', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'description' => ['nullable', 'string'],
@@ -227,8 +279,11 @@ new class extends Component
             Talk::query()
                 ->where('event_id', $this->event_id)
                 ->where('slug', $slug)
-                ->when($this->talk, fn ($query) =>
-                    $query->where('id', '!=', $this->talk->id)
+                ->where(
+                    'event_id',
+                    $this->event_id === ''
+                        ? null
+                        : (int) $this->event_id
                 )
                 ->exists()
         ) {

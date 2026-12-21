@@ -19,7 +19,10 @@ class TalkController extends Controller
 
         $talks = $event->talks()
             ->publiclyVisible()
-            ->with(['event', 'speakers'])
+            ->with([
+                'event',
+                'speakers' => fn ($query) => $query->publiclyVisible(),
+            ])
             ->orderBy('starts_at')
             ->orderBy('title')
             ->get();
@@ -34,7 +37,10 @@ class TalkController extends Controller
     {
         $talk = Talk::query()
             ->publiclyVisible()
-            ->with(['event', 'speakers'])
+            ->with([
+                'event',
+                'speakers' => fn ($query) => $query->publiclyVisible(),
+            ])
             ->findOrFail($talk->getKey());
 
         return new TalkResource($talk);
@@ -45,9 +51,13 @@ class TalkController extends Controller
      */
     public function forSpeaker(Speaker $speaker)
     {
+        abort_unless($speaker->status === 'published', 404);
         $talks = $speaker->talks()
             ->publiclyVisible()
-            ->with(['event', 'speakers'])
+            ->with([
+                'event',
+                'speakers' => fn ($query) => $query->publiclyVisible(),
+            ])
             ->orderBy('starts_at')
             ->orderBy('title')
             ->get();

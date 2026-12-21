@@ -109,7 +109,7 @@
                         </td>
 
                         <td class="px-4 py-4">
-                            {{ $talk->event->title }}
+                            {{ $talk->event?->title ?? 'Unassigned' }}
                         </td>
 
                         <td class="px-4 py-4">

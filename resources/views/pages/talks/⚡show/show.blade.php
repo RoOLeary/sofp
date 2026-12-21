@@ -30,7 +30,7 @@
             </flux:heading>
 
             <flux:subheading>
-                {{ $talk->event->title }}
+                {{ $talk->event?->title ?? 'Unassigned' }}
             </flux:subheading>
 
         </div>

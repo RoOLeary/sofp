@@ -40,9 +40,9 @@
                         Talk details
                     </flux:heading>
 
-                    <flux:select wire:model="event_id" label="Event">
+                    <flux:select wire:model.live="event_id" label="Event">
                         <flux:select.option value="">
-                            Select event
+                            No event — unassigned draft
                         </flux:select.option>
 
                         @foreach ($this->events as $event)
@@ -51,6 +51,18 @@
                             </flux:select.option>
                         @endforeach
                     </flux:select>
+
+                    @if ($event_id === '')
+                        <div class="rounded-lg bg-zinc-50
+                                    dark:bg-zinc-800 p-3">
+
+                            <flux:text size="sm">
+                                You can save this talk as a draft and add it
+                                to an event later. Publishing requires an event.
+                            </flux:text>
+
+                        </div>
+                    @endif
 
                     <flux:input
                         wire:model="title"
@@ -282,11 +294,71 @@
                         Scheduling
                     </flux:heading>
 
-                    <flux:input
-                        wire:model="stage"
-                        label="Stage / Room"
-                        placeholder="Main stage"
-                    />
+                    <div class="space-y-4">
+
+                        <flux:input
+                            wire:model.live.debounce.300ms="venueSearch"
+                            icon="magnifying-glass"
+                            placeholder="Search venues..."
+                        />
+
+                        <flux:select
+                            wire:model.live="venue_id"
+                            label="Venue"
+                        >
+
+                            <flux:select.option value="">
+                                Inherit event venue
+                            </flux:select.option>
+
+                            @foreach ($this->venues as $venue)
+
+                                <flux:select.option value="{{ $venue->id }}">
+                                    {{ $venue->name }}
+                                </flux:select.option>
+
+                            @endforeach
+
+                        </flux:select>
+
+                        @if ($venue_id === '')
+
+                            <div class="flex items-start gap-3 rounded-lg
+                                        bg-zinc-50 dark:bg-zinc-800 p-3">
+
+                                <flux:icon.map-pin class="size-5 shrink-0" />
+
+                                <div>
+
+                                    <div class="text-sm font-medium">
+                                        {{ $this->eventVenue?->name ?? 'No inherited venue' }}
+                                    </div>
+
+                                    <flux:text size="sm">
+                                        @if ($this->eventVenue)
+                                            This talk inherits its venue from the parent event.
+                                        @else
+                                            @if ($event_id === '')
+                                                Select a venue now or inherit one when an event is assigned.
+                                            @else
+                                                Select a venue or configure one on the parent event.
+                                            @endif
+                                        @endif
+                                    </flux:text>
+
+                                </div>
+
+                            </div>
+
+                        @endif
+
+                        <flux:input
+                            wire:model="stage"
+                            label="Stage / Room"
+                            placeholder="Main stage"
+                        />
+
+                    </div>
 
                     <flux:input
                         wire:model="starts_at"

@@ -11,7 +11,9 @@ class TalkResource extends JsonResource
     {
         return [
             'id' => (string) $this->id,
-            'eventId' => (string) $this->event_id,
+            'eventId' => $this->event_id !== null
+                ? (string) $this->event_id
+                : null,
 
             'title' => $this->title,
             'slug' => $this->slug,
@@ -33,6 +35,10 @@ class TalkResource extends JsonResource
                 : null,
 
             'event' => $this->whenLoaded('event', function () {
+                if (!$this->event) {
+                    return null;
+                }
+
                 return [
                     'id' => (string) $this->event->id,
                     'title' => $this->event->title,
@@ -41,7 +47,9 @@ class TalkResource extends JsonResource
             }),
 
             'speakers' => $this->whenLoaded('speakers', function () {
-                return $this->speakers->map(fn ($speaker) => [
+                return $this->speakers
+                ->where('status', 'published')
+                ->map(fn ($speaker) => [
                     'id' => (string) $speaker->id,
                     'slug' => $speaker->slug,
                     'name' => $speaker->name,

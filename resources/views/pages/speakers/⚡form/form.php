@@ -12,6 +12,7 @@ use Livewire\Component;
 use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
 
+
 return new class extends Component
 {
     use WithFileUploads;
@@ -22,7 +23,9 @@ return new class extends Component
     public ?Speaker $speaker = null;
 
     public string $activeTab = 'profile';
+    public string $status = 'draft';
 
+    public bool $is_featured = false;
     public string $name = '';
     public string $role = '';
     public string $bio = '';
@@ -79,7 +82,9 @@ return new class extends Component
         }
 
         $this->speaker = $speaker;
+        $this->status = $speaker->status;
 
+        $this->is_featured = (bool) $speaker->is_featured;
         $this->name = $speaker->name;
         $this->role = $speaker->role ?? '';
         $this->bio = $speaker->bio ?? '';
@@ -128,7 +133,12 @@ return new class extends Component
                 'bio' => 'nullable|string',
                 'imageUrl' => 'nullable|url:http,https|max:2048',
                 'categoryId' => 'nullable|integer|exists:speaker_categories,id',
+                'status' => [
+                    'required',
+                    'in:draft,published,private',
+                ],
 
+                'is_featured' => 'boolean',
                 'portrait' => [
                     'nullable',
                     'image',
@@ -209,6 +219,9 @@ return new class extends Component
                     'role' => $this->role ?: null,
                     'bio' => $this->bio ?: null,
                     'image_url' => $this->imageUrl ?: null,
+                    'status' => $this->status,
+
+                    'is_featured' => $this->is_featured,
 
                     'speaker_category_id' =>
                         $this->categoryId === ''

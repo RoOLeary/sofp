@@ -42,12 +42,54 @@
         <div class="border-b border-zinc-200 p-4
                     dark:border-zinc-700">
 
-            <flux:input
-                wire:model.live.debounce.300ms="search"
-                icon="magnifying-glass"
-                placeholder="Search speakers..."
-                class="max-w-sm"
-            />
+            <div class="flex flex-wrap items-center gap-3">
+
+                <flux:input
+                    wire:model.live.debounce.300ms="search"
+                    icon="magnifying-glass"
+                    placeholder="Search speakers..."
+                    class="max-w-sm"
+                />
+
+                <flux:select
+                    wire:model.live="statusFilter"
+                    class="max-w-40"
+                >
+                    <flux:select.option value="">
+                        All statuses
+                    </flux:select.option>
+
+                    <flux:select.option value="published">
+                        Published
+                    </flux:select.option>
+
+                    <flux:select.option value="draft">
+                        Draft
+                    </flux:select.option>
+
+                    <flux:select.option value="private">
+                        Private
+                    </flux:select.option>
+                </flux:select>
+
+                <flux:select
+                    wire:model.live="featuredFilter"
+                    class="max-w-40"
+                >
+                    <flux:select.option value="">
+                        All speakers
+                    </flux:select.option>
+
+                    <flux:select.option value="1">
+                        Featured
+                    </flux:select.option>
+
+                    <flux:select.option value="0">
+                        Not featured
+                    </flux:select.option>
+                </flux:select>
+
+            </div>
 
         </div>
 
@@ -108,6 +150,26 @@
                                             {{ $speaker->role }}
                                         </flux:text>
 
+                                        <div class="mt-2 flex flex-wrap gap-1">
+
+                                            <flux:badge
+                                                size="sm"
+                                                :color="match ($speaker->status) {
+                                                    'published' => 'green',
+                                                    'private' => 'red',
+                                                    default => 'zinc',
+                                                }"
+                                            >
+                                                {{ ucfirst($speaker->status) }}
+                                            </flux:badge>
+
+                                            @if ($speaker->is_featured)
+                                                <flux:badge size="sm" color="amber" icon="star">
+                                                    Featured
+                                                </flux:badge>
+                                            @endif
+
+                                        </div>
                                     </div>
 
                                 </div>

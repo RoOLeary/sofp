@@ -139,6 +139,20 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/scanner', 'pages::check-ins.scanner')
             ->name('scanner');
 
+        // Venues
+
+        Route::livewire('/venues', 'pages::venues.index')
+            ->name('venues.index');
+
+        Route::livewire('/venues/create', 'pages::venues.form')
+            ->name('venues.create');
+
+        Route::livewire('/venues/{venue}/edit', 'pages::venues.form')
+            ->name('venues.edit');
+
+        Route::livewire('/venues/{venue}', 'pages::venues.show')
+            ->name('venues.show');
+
     });
 
 // Protected Demo Ticket API

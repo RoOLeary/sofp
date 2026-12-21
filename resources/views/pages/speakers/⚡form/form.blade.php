@@ -228,6 +228,60 @@
 
             </div>
 
+            {{-- Speaker status and featured flag --}}
+
+            <div class="space-y-5 rounded-xl border border-zinc-200
+            p-6 dark:border-zinc-700">
+
+                <flux:heading size="lg">
+                    Publication
+                </flux:heading>
+
+                <flux:subheading>
+                    Manage speaker visibility and homepage promotion.
+                </flux:subheading>
+
+                <flux:select
+                    wire:model.live="status"
+                    label="Publication status"
+                >
+                    <flux:select.option value="draft">
+                        Draft
+                    </flux:select.option>
+
+                    <flux:select.option value="published">
+                        Published
+                    </flux:select.option>
+
+                    <flux:select.option value="private">
+                        Private
+                    </flux:select.option>
+                </flux:select>
+
+                <flux:separator />
+
+                <flux:switch
+                    wire:model.live="is_featured"
+                    label="Is Featured"
+                    description="Display this speaker in the app homepage carousel."
+                />
+
+                @if ($is_featured && $status !== 'published')
+
+                    <div class="rounded-lg bg-amber-50 p-3
+                                dark:bg-amber-950">
+
+                        <flux:text size="sm">
+                            This speaker is marked as featured,
+                            but will not appear in the app until published.
+                        </flux:text>
+
+                    </div>
+
+                @endif
+
+            </div>
+
         @endif
 
         {{-- Social links --}}
@@ -343,7 +397,7 @@
                                     </div>
 
                                     <flux:text size="sm">
-                                        {{ $talk->event->title }}
+                                        {{ $talk->event?->title ?? 'Unassigned' }}
                                     </flux:text>
 
                                     @if ($talk->starts_at)

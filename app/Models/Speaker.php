@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Builder;
 
 class Speaker extends Model
 {
@@ -18,6 +19,8 @@ class Speaker extends Model
         'image_url',
         'social_links',
         'image_path',
+        'status',
+        'is_featured',
     ];
 
     public function category(): BelongsTo
@@ -44,7 +47,13 @@ class Speaker extends Model
     {
         return [
             'social_links' => 'array',
+            'is_featured' => 'boolean',
         ];
+    }
+
+    public function scopePubliclyVisible(Builder $query): Builder
+    {
+        return $query->where('speakers.status', 'published');
     }
 
     protected function imageUrl(): Attribute

@@ -8,6 +8,9 @@ use Livewire\Component;
 return new class extends Component
 {
     public string $search = '';
+    public string $statusFilter = '';
+
+    public string $featuredFilter = '';
 
     public function mount(): void
     {
@@ -29,6 +32,15 @@ return new class extends Component
                         ->orWhere('role', 'like', "%{$this->search}%");
                 });
 
+            })
+            ->when($this->statusFilter !== '', function ($query) {
+                $query->where('status', $this->statusFilter);
+            })
+            ->when($this->featuredFilter !== '', function ($query) {
+                $query->where(
+                    'is_featured',
+                    $this->featuredFilter === '1'
+                );
             })
             ->orderBy('name')
             ->get();
