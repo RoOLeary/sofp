@@ -1,292 +1,385 @@
 <div class="space-y-6">
 
-    <div>
-        <flux:heading size="xl">Ticket Types</flux:heading>
-        <flux:text>
-            Configure event admission, pricing and availability.
-        </flux:text>
+    {{-- Header --}}
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+
+            <flux:heading size="xl">
+                Ticket Types
+            </flux:heading>
+
+            <flux:text>
+                Manage event admission, pricing and ticket inventory.
+            </flux:text>
+
+        </div>
+
+        <flux:button
+            variant="primary"
+            icon="plus"
+            :href="route('admin.ticket-types.create',
+                $eventId !== '' ? ['event' => $eventId] : [])"
+            wire:navigate
+        >
+            New ticket type
+        </flux:button>
+
     </div>
 
+    {{-- Notifications --}}
+
     @if ($notice)
+
         <div class="rounded-lg bg-green-50 p-4 text-sm
                     text-green-700 dark:bg-green-950 dark:text-green-300">
+
             {{ $notice }}
+
         </div>
+
     @endif
 
     @error('availability')
+
         <div class="rounded-lg bg-red-50 p-4 text-sm
                     text-red-700 dark:bg-red-950 dark:text-red-300">
+
             {{ $message }}
+
         </div>
+
     @enderror
 
-    <form
-        wire:submit="save"
-        class="max-w-3xl space-y-6 rounded-xl border
-               border-zinc-200 p-6 dark:border-zinc-700"
-    >
+    {{-- Overview --}}
 
-        <flux:heading size="lg">
-            {{ $editingId ? 'Edit ticket type' : 'Create ticket type' }}
-        </flux:heading>
-
-        <flux:select
-            label="Event (optional)"
-            wire:model.live="eventId"
-            :disabled="$editingId !== null"
-        >
-            <flux:select.option value="">
-                Unassigned — assign later
-            </flux:select.option>
-
-            @foreach ($this->events as $event)
-                <flux:select.option value="{{ $event->id }}">
-                    {{ $event->title }}
-                </flux:select.option>
-            @endforeach
-        </flux:select>
-
-        @if ($eventId === '')
-            <flux:text size="sm">
-                This ticket type will remain inactive until
-                it has been assigned to an event.
-            </flux:text>
-        @endif
-
-        <flux:input
-            label="Ticket name"
-            wire:model="name"
-            placeholder="General Admission"
-        />
-
-        <flux:textarea
-            label="Description"
-            wire:model="description"
-            rows="3"
-        />
-
-        <flux:separator />
-
-        <flux:heading size="lg">
-            Pricing and inventory
-        </flux:heading>
-
-        <div class="grid gap-4 md:grid-cols-2">
-
-            <flux:input
-                label="Price (EUR)"
-                type="number"
-                min="0"
-                step="0.01"
-                wire:model="price"
-            />
-
-            <flux:input
-                label="Quantity available"
-                type="number"
-                min="1"
-                wire:model="capacity"
-            />
-
-            <flux:input
-                label="Maximum tickets per order"
-                type="number"
-                min="1"
-                wire:model="maxPerOrder"
-            />
-
-            <flux:input
-                label="Currency"
-                value="EUR"
-                disabled
-            />
-
-        </div>
-
-        <flux:separator />
-
-        <flux:heading size="lg">
-            Sales period
-        </flux:heading>
-
-        <div class="grid gap-4 md:grid-cols-2">
-
-            <flux:input
-                label="Sales open (UTC)"
-                type="datetime-local"
-                wire:model="salesStart"
-            />
-
-            <flux:input
-                label="Sales close (UTC)"
-                type="datetime-local"
-                wire:model="salesEnd"
-            />
-
-        </div>
-
-        @if ($eventId !== '')
-            <flux:field variant="inline">
-                <flux:checkbox wire:model="isActive" />
-                <flux:label>Ticket type active</flux:label>
-            </flux:field>
-        @else
-            <flux:badge color="zinc">
-                Awaiting event assignment
-            </flux:badge>
-        @endif
-
-        <div class="flex justify-end gap-3">
-
-            @if ($editingId)
-                <flux:button
-                    type="button"
-                    wire:click="resetForm"
-                >
-                    Cancel
-                </flux:button>
-            @endif
-
-            <flux:button
-                variant="primary"
-                type="submit"
-            >
-                Save ticket type
-            </flux:button>
-
-        </div>
-
-    </form>
-
-    <div class="overflow-x-auto rounded-xl border
+    <div class="overflow-hidden rounded-xl border
                 border-zinc-200 dark:border-zinc-700">
 
-        <table class="w-full text-left text-sm">
+        {{-- Filters --}}
 
-            <thead class="bg-zinc-50 dark:bg-zinc-800">
+        <div class="space-y-4 border-b border-zinc-200
+                    p-4 dark:border-zinc-700">
 
-                <tr>
-                    <th class="p-4">Ticket type</th>
-                    <th class="p-4">Event</th>
-                    <th class="p-4">Price</th>
-                    <th class="p-4">Capacity</th>
-                    <th class="p-4">Status</th>
-                    <th class="p-4 text-right">Actions</th>
-                </tr>
+            <div class="grid items-end gap-3
+                        sm:grid-cols-2
+                        xl:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]">
 
-            </thead>
+                <flux:input
+                    label="Search"
+                    wire:model.live.debounce.300ms="search"
+                    icon="magnifying-glass"
+                    placeholder="Search ticket types or events..."
+                />
 
-            <tbody class="divide-y divide-zinc-200
-                          dark:divide-zinc-700">
+                <flux:select
+                    label="Event"
+                    wire:model.live="eventId"
+                >
 
-                @forelse ($this->ticketTypes as $ticket)
+                    <flux:select.option value="">
+                        All events
+                    </flux:select.option>
 
-                    <tr
-                        wire:key="ticket-type-{{ $ticket->id }}"
-                        class="hover:bg-zinc-50 dark:hover:bg-zinc-800"
-                    >
+                    @foreach ($this->events as $event)
 
-                        <td class="p-4 font-medium">
-                            {{ $ticket->name }}
-                        </td>
+                        <flux:select.option value="{{ $event->id }}">
+                            {{ $event->title }}
+                        </flux:select.option>
 
-                        <td class="p-4">
+                    @endforeach
 
-                            @if ($ticket->event)
-                                <a
-                                    href="{{ route('admin.events.show', $ticket->event) }}"
-                                    wire:navigate
-                                    class="hover:underline"
-                                >
-                                    {{ $ticket->event->title }}
-                                </a>
-                            @else
+                </flux:select>
+
+                <flux:select
+                    label="Status"
+                    wire:model.live="status"
+                >
+
+                    <flux:select.option value="">
+                        All statuses
+                    </flux:select.option>
+
+                    <flux:select.option value="active">
+                        Active
+                    </flux:select.option>
+
+                    <flux:select.option value="inactive">
+                        Inactive
+                    </flux:select.option>
+
+                    <flux:select.option value="unassigned">
+                        Unassigned
+                    </flux:select.option>
+
+                </flux:select>
+
+                <flux:button
+                    variant="ghost"
+                    icon="x-mark"
+                    wire:click="resetFilters"
+                >
+                    Clear filters
+                </flux:button>
+
+            </div>
+
+            <flux:text size="sm">
+
+                {{ $this->ticketTypes->count() }}
+                {{ Str::plural('ticket type', $this->ticketTypes->count()) }}
+                found
+
+            </flux:text>
+
+        </div>
+
+        {{-- Ticket types table --}}
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left text-sm">
+
+                <thead class="bg-zinc-50 dark:bg-zinc-900">
+
+                    <tr>
+
+                        <th class="p-4">Ticket type</th>
+                        <th class="p-4">Event</th>
+                        <th class="p-4">Price</th>
+                        <th class="p-4">Capacity</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4 text-right">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody class="divide-y divide-zinc-200
+                              dark:divide-zinc-700">
+
+                    @forelse ($this->ticketTypes as $ticket)
+
+                        <tr
+                            wire:key="ticket-type-{{ $ticket->id }}"
+                            class="hover:bg-zinc-50
+                                   dark:hover:bg-zinc-800"
+                        >
+
+                            {{-- Ticket name --}}
+
+                            <td class="p-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex size-11 shrink-0
+                                                items-center justify-center
+                                                rounded-xl bg-[#e85b3f]/10
+                                                text-[#e85b3f]">
+
+                                        <flux:icon.ticket class="size-5" />
+
+                                    </div>
+
+                                    <div class="min-w-0">
+
+                                        <a
+                                            href="{{ route('admin.ticket-types.edit', $ticket) }}"
+                                            wire:navigate
+                                            class="font-semibold hover:underline"
+                                        >
+                                            {{ $ticket->name }}
+                                        </a>
+
+                                        @if ($ticket->description)
+
+                                            <flux:text size="sm">
+                                                {{ Str::limit($ticket->description, 55) }}
+                                            </flux:text>
+
+                                        @endif
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            {{-- Event --}}
+
+                            <td class="p-4">
+
+                                @if ($ticket->event)
+
+                                    <a
+                                        href="{{ route('admin.events.show', $ticket->event) }}"
+                                        wire:navigate
+                                        class="hover:underline"
+                                    >
+                                        {{ $ticket->event->title }}
+                                    </a>
+
+                                @else
+
+                                    <flux:text size="sm">
+                                        No event assigned
+                                    </flux:text>
+
+                                @endif
+
+                            </td>
+
+                            {{-- Price --}}
+
+                            <td class="whitespace-nowrap p-4 font-semibold">
+
+                                @if ($ticket->price === 0)
+
+                                    Free
+
+                                @else
+
+                                    {{ $ticket->currency === 'EUR'
+                                        ? '€'
+                                        : $ticket->currency . ' ' }}
+
+                                    {{ number_format($ticket->price / 100, 2) }}
+
+                                @endif
+
+                            </td>
+
+                            {{-- Capacity --}}
+
+                            <td class="p-4">
+
+                                <div class="font-medium">
+                                    {{ number_format($ticket->capacity) }}
+                                </div>
+
                                 <flux:text size="sm">
-                                    No event assigned
+                                    Max {{ $ticket->max_per_order }} per order
                                 </flux:text>
-                            @endif
 
-                        </td>
+                            </td>
 
-                        <td class="p-4">
+                            {{-- Status --}}
 
-                            {{ $ticket->price === 0
-                                ? 'Free'
-                                : '€' . number_format($ticket->price / 100, 2) }}
+                            <td class="p-4">
 
-                        </td>
+                                @if (!$ticket->event_id)
 
-                        <td class="p-4">
-                            {{ $ticket->capacity }}
-                        </td>
+                                    <flux:badge color="amber">
+                                        Unassigned
+                                    </flux:badge>
 
-                        <td class="p-4">
+                                @elseif ($ticket->is_active)
 
-                            @if (!$ticket->event_id)
-                                <flux:badge color="amber">
-                                    Unassigned
-                                </flux:badge>
-                            @elseif ($ticket->is_active)
-                                <flux:badge color="green">
-                                    Active
-                                </flux:badge>
-                            @else
-                                <flux:badge color="zinc">
-                                    Inactive
-                                </flux:badge>
-                            @endif
+                                    <flux:badge color="green">
+                                        Active
+                                    </flux:badge>
 
-                        </td>
+                                @else
 
-                        <td class="p-4">
+                                    <flux:badge color="zinc">
+                                        Inactive
+                                    </flux:badge>
 
-                            <div class="flex justify-end gap-2">
+                                @endif
 
-                                <flux:button
-                                    size="sm"
-                                    variant="ghost"
-                                    icon="pencil-square"
-                                    wire:click="edit({{ $ticket->id }})"
-                                >
-                                    Edit
-                                </flux:button>
+                            </td>
 
-                                @if ($ticket->event_id)
+                            {{-- Actions --}}
+
+                            <td class="p-4">
+
+                                <div class="flex justify-end gap-2">
+
+                                    <flux:button
+                                        size="sm"
+                                        icon="pencil-square"
+                                        :href="route('admin.ticket-types.edit', $ticket)"
+                                        wire:navigate
+                                    >
+                                        Edit
+                                    </flux:button>
+
                                     <flux:button
                                         size="sm"
                                         variant="ghost"
-                                        wire:confirm="Change this ticket type's availability?"
-                                        wire:click="toggleActive({{ $ticket->id }})"
+                                        icon="document-duplicate"
+                                        wire:click="duplicate({{ $ticket->id }})"
+                                        wire:confirm="Create an unassigned copy of this ticket type?"
+                                        aria-label="Duplicate ticket type"
+                                    />
+
+                                    @if ($ticket->event_id)
+
+                                        <flux:button
+                                            size="sm"
+                                            variant="ghost"
+                                            wire:click="toggleActive({{ $ticket->id }})"
+                                            wire:confirm="Change this ticket type's availability?"
+                                        >
+
+                                            {{ $ticket->is_active
+                                                ? 'Deactivate'
+                                                : 'Activate' }}
+
+                                        </flux:button>
+
+                                    @endif
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+
+                            <td colspan="6" class="p-12 text-center">
+
+                                <div class="space-y-3">
+
+                                    <flux:icon.ticket
+                                        class="mx-auto size-10 text-zinc-400"
+                                    />
+
+                                    <flux:heading>
+                                        No ticket types found
+                                    </flux:heading>
+
+                                    <flux:text>
+                                        Create a ticket type or adjust
+                                        your search filters.
+                                    </flux:text>
+
+                                    <flux:button
+                                        size="sm"
+                                        icon="plus"
+                                        :href="route('admin.ticket-types.create')"
+                                        wire:navigate
                                     >
-                                        {{ $ticket->is_active
-                                            ? 'Deactivate'
-                                            : 'Activate' }}
+                                        New ticket type
                                     </flux:button>
-                                @endif
 
-                            </div>
+                                </div>
 
-                        </td>
+                            </td>
 
-                    </tr>
+                        </tr>
 
-                @empty
+                    @endforelse
 
-                    <tr>
-                        <td
-                            colspan="6"
-                            class="p-12 text-center text-zinc-500"
-                        >
-                            No ticket types have been created.
-                        </td>
-                    </tr>
+                </tbody>
 
-                @endforelse
+            </table>
 
-            </tbody>
-
-        </table>
+        </div>
 
     </div>
 

@@ -2,165 +2,121 @@
 
 use App\Models\Event;
 use App\Models\TicketType;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 new class extends Component
 {
-    #[Locked]
-    public ?int $editingId = null;
-
+    public string $search = '';
     public string $eventId = '';
-    public string $name = '';
-    public string $description = '';
-    public string $price = '0.00';
-    public string $capacity = '100';
-    public string $maxPerOrder = '6';
-    public string $salesStart = '';
-    public string $salesEnd = '';
-    public bool $isActive = true;
+    public string $status = '';
     public string $notice = '';
 
     public function mount(): void
     {
+        Gate::authorize('access-ticketing-admin');
+
+        $this->notice = session('success', '');
+
         $eventId = request()->query('event');
 
-        if (is_scalar($eventId) && Event::find($eventId)) {
-            $this->eventId = (string) $eventId;
+        if (
+            is_string($eventId) &&
+            ctype_digit($eventId) &&
+            Event::whereKey($eventId)->exists()
+        ) {
+            $this->eventId = $eventId;
         }
     }
 
     #[Computed]
     public function events()
     {
-        return Event::orderBy('title')->get();
+        Gate::authorize('access-ticketing-admin');
+
+        return Event::query()
+            ->orderBy('title')
+            ->get(['id', 'title']);
     }
 
     #[Computed]
     public function ticketTypes()
     {
+        Gate::authorize('access-ticketing-admin');
+
         return TicketType::query()
             ->with('event')
-            ->latest()
+            ->when(
+                $this->search !== '',
+                function ($query) {
+                    $query->where(function ($query) {
+                        $query
+                            ->where(
+                                'name',
+                                'like',
+                                "%{$this->search}%"
+                            )
+                            ->orWhereHas('event', function ($query) {
+                                $query->where(
+                                    'title',
+                                    'like',
+                                    "%{$this->search}%"
+                                );
+                            });
+                    });
+                }
+            )
+            ->when(
+                $this->eventId !== '',
+                fn ($query) => $query->where(
+                    'event_id',
+                    $this->eventId
+                )
+            )
+            ->when(
+                $this->status === 'unassigned',
+                fn ($query) => $query->unassigned()
+            )
+            ->when(
+                $this->status === 'active',
+                fn ($query) => $query->assigned()->active()
+            )
+            ->when(
+                $this->status === 'inactive',
+                fn ($query) => $query
+                    ->assigned()
+                    ->where('is_active', false)
+            )
+            ->latest('id')
             ->get();
-    }
-
-    public function edit(int $id): void
-    {
-        $ticket = TicketType::findOrFail($id);
-
-        $this->editingId = $ticket->id;
-        $this->eventId = (string) ($ticket->event_id ?? '');
-        $this->name = $ticket->name;
-        $this->description = $ticket->description ?? '';
-
-        $this->price = sprintf(
-            '%d.%02d',
-            intdiv($ticket->price, 100),
-            $ticket->price % 100
-        );
-
-        $this->capacity = (string) $ticket->capacity;
-        $this->maxPerOrder = (string) $ticket->max_per_order;
-
-        $this->salesStart = $ticket->sales_start_at
-            ?->format('Y-m-d\TH:i') ?? '';
-
-        $this->salesEnd = $ticket->sales_end_at
-            ?->format('Y-m-d\TH:i') ?? '';
-
-        $this->isActive = $ticket->is_active;
-        $this->notice = '';
-
-        $this->resetValidation();
-    }
-
-    public function save(): void
-    {
-        $this->validate([
-            'eventId' => 'nullable|integer|exists:events,id',
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'price' => [
-                'required',
-                'regex:/^\d{1,7}(\.\d{1,2})?$/',
-            ],
-            'capacity' => 'required|integer|min:1',
-            'maxPerOrder' => 'required|integer|min:1|lte:capacity',
-            'salesStart' => 'nullable|date',
-            'salesEnd' => 'nullable|date',
-            'isActive' => 'boolean',
-        ]);
-
-        if (
-            $this->salesStart &&
-            $this->salesEnd &&
-            strtotime($this->salesEnd) < strtotime($this->salesStart)
-        ) {
-            $this->addError(
-                'salesEnd',
-                'The sales closing date must follow the opening date.'
-            );
-
-            return;
-        }
-
-        $ticket = $this->editingId !== null
-            ? TicketType::findOrFail($this->editingId)
-            : null;
-
-        // Preserve the existing assignment when editing.
-        $eventId = $ticket
-            ? $ticket->event_id
-            : ($this->eventId === '' ? null : (int) $this->eventId);
-
-        [$euros, $cents] = array_pad(
-            explode('.', $this->price, 2),
-            2,
-            '0'
-        );
-
-        $priceInCents = ((int) $euros * 100)
-            + (int) str_pad($cents, 2, '0', STR_PAD_RIGHT);
-
-        $data = [
-            'name' => $this->name,
-            'description' => $this->description ?: null,
-            'price' => $priceInCents,
-            'currency' => $ticket?->currency ?? 'EUR',
-            'capacity' => (int) $this->capacity,
-            'max_per_order' => (int) $this->maxPerOrder,
-            'sales_start_at' => $this->salesStart ?: null,
-            'sales_end_at' => $this->salesEnd ?: null,
-
-            // Unassigned ticket types cannot be active.
-            'is_active' => $eventId !== null && $this->isActive,
-        ];
-
-        if ($ticket) {
-            $ticket->update($data);
-        } else {
-            TicketType::create([
-                ...$data,
-                'event_id' => $eventId,
-            ]);
-        }
-
-        $this->resetForm();
-
-        unset($this->ticketTypes);
-
-        $this->notice = 'Ticket type saved successfully.';
     }
 
     public function toggleActive(int $id): void
     {
+        Gate::authorize('access-ticketing-admin');
+
         $this->resetValidation('availability');
 
-        $ticket = TicketType::findOrFail($id);
+        $updated = DB::transaction(function () use ($id) {
+            $ticket = TicketType::query()
+                ->lockForUpdate()
+                ->findOrFail($id);
 
-        if ($ticket->event_id === null) {
+            if ($ticket->event_id === null) {
+                return false;
+            }
+
+            $ticket->update([
+                'is_active' => !$ticket->is_active,
+            ]);
+
+            return true;
+        }, 3);
+
+        if (!$updated) {
             $this->addError(
                 'availability',
                 'Assign this ticket type to an event before activating it.'
@@ -169,31 +125,45 @@ new class extends Component
             return;
         }
 
-        $ticket->update([
-            'is_active' => !$ticket->is_active,
-        ]);
-
         unset($this->ticketTypes);
 
         $this->notice = 'Ticket availability updated.';
     }
 
-    public function resetForm(): void
+    public function duplicate(int $id)
     {
-        $this->reset([
-            'editingId',
-            'eventId',
-            'name',
-            'description',
-            'price',
-            'capacity',
-            'maxPerOrder',
-            'salesStart',
-            'salesEnd',
-            'isActive',
-            'notice',
+        Gate::authorize('access-ticketing-admin');
+
+        $original = TicketType::findOrFail($id);
+
+        $copy = TicketType::create([
+            'event_id' => null,
+            'name' => Str::limit($original->name, 248, '') . ' (copy)',
+            'description' => $original->description,
+            'price' => $original->price,
+            'currency' => $original->currency,
+            'capacity' => $original->capacity,
+            'max_per_order' => $original->max_per_order,
+            'sales_start_at' => null,
+            'sales_end_at' => null,
+            'is_active' => false,
         ]);
 
-        $this->resetValidation();
+        return $this->redirectRoute(
+            'admin.ticket-types.edit',
+            ['ticketType' => $copy->id],
+            navigate: true
+        );
+    }
+
+    public function resetFilters(): void
+    {
+        $this->reset([
+            'search',
+            'eventId',
+            'status',
+        ]);
+
+        unset($this->ticketTypes);
     }
 };
