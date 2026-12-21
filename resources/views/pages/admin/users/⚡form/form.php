@@ -1,8 +1,10 @@
 <?php
 
+
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -18,25 +20,23 @@ new class extends Component
     public ?User $staff = null;
     public $avatar = null;
     public bool $removeAvatar = false;
+    public bool $verifyManually = false;
 
     public string $name = '';
     public string $email = '';
     public string $password = '';
     public string $password_confirmation = '';
+
     public array $roleNames = [];
 
     public function mount(?User $user = null): void
     {
         Gate::authorize('manage-users');
-
         if (!$user?->exists) {
             return;
         }
-
         $this->staff = $user;
-
         $this->authorizeTarget();
-
         $this->name = $user->name;
         $this->email = $user->email;
         $this->roleNames = $user->getRoleNames()->values()->all();
@@ -53,7 +53,6 @@ new class extends Component
     public function roles()
     {
         Gate::authorize('manage-users');
-
         return Role::query()
             ->where('guard_name', 'web')
             ->where('name', '!=', 'superadmin')
@@ -64,7 +63,6 @@ new class extends Component
     private function authorizeTarget(): void
     {
         Gate::authorize('manage-users');
-
         // This form cannot change another superadmin's account.
         if (
             $this->staff?->exists
@@ -83,13 +81,10 @@ new class extends Component
     public function updatedAvatar(): void
     {
         $this->authorizeTarget();
-
         $this->resetErrorBag('avatar');
-
         $this->validateOnly('avatar', [
             'avatar' => $this->avatarRules(),
         ]);
-
         if ($this->avatar) {
             $this->removeAvatar = false;
         }
@@ -98,7 +93,6 @@ new class extends Component
     public function markAvatarForRemoval(): void
     {
         $this->authorizeTarget();
-
         $this->reset('avatar');
         $this->resetErrorBag('avatar');
         $this->removeAvatar = true;
@@ -107,7 +101,6 @@ new class extends Component
     public function cancelAvatarRemoval(): void
     {
         $this->authorizeTarget();
-
         $this->removeAvatar = false;
     }
 
@@ -117,19 +110,14 @@ new class extends Component
         if ($this->staff?->exists) {
             $this->staff->refresh();
         }
-
         $this->authorizeTarget();
-
         $editingSelf = $this->editingSelf;
         $creating = !$this->staff?->exists;
-
         $this->name = trim($this->name);
-
         // Self-service email changes are intentionally disabled here.
         $this->email = $editingSelf
             ? $this->staff->email
             : strtolower(trim($this->email));
-
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => [
@@ -144,8 +132,8 @@ new class extends Component
             ],
             'avatar' => $this->avatarRules(),
             'removeAvatar' => ['boolean'],
+            'verifyManually' => ['boolean'],
         ];
-
         if (!$editingSelf) {
             $rules['roleNames'] = ['required', 'array', 'min:1'];
             $rules['roleNames.*'] = [
@@ -156,73 +144,73 @@ new class extends Component
                 Rule::exists('roles', 'name')->where('guard_name', 'web'),
             ];
         }
-
         $validated = $this->validate($rules);
 
+        // Only a verified superadmin (manage-users) may approve another account.
+        if ($validated['verifyManually']) {
+            Gate::authorize('manage-users');
+            abort_if($editingSelf, 403);
+        }
+        $actorId = auth()->id();
         $staff = $this->staff ?? new User();
         $oldAvatarPath = $staff->getRawOriginal('avatar_path');
         $newAvatarPath = null;
         $diskName = config('filesystems.media_disk', 'public');
-
         if (($this->avatar || $this->removeAvatar) && !$staff->isFillable('avatar_path')) {
             $this->addError('avatar', 'Avatar storage is not configured in the User model.');
-
             return;
         }
-
         if ($this->avatar && !$this->removeAvatar) {
             try {
                 $newAvatarPath = $this->avatar->store('avatars', $diskName);
             } catch (\Throwable $exception) {
                 report($exception);
             }
-
             if (!$newAvatarPath) {
                 $this->addError('avatar', 'Unable to upload the avatar.');
-
                 return;
             }
         }
-
         try {
-            $this->staff = DB::transaction(function () use ($validated, $staff, $editingSelf, $newAvatarPath) {
+            [$this->staff, $manuallyVerified] = DB::transaction(function () use ($validated, $staff, $editingSelf, $newAvatarPath) {
                 $staff->name = $validated['name'];
-
                 // Changing an address must not transfer its verified status.
                 if (!$editingSelf && $staff->email !== $validated['email']) {
                     $staff->email = $validated['email'];
                     $staff->email_verified_at = null;
                 }
-
                 // User model's hashed password cast handles hashing.
                 if (filled($validated['password'])) {
                     $staff->password = $validated['password'];
                 }
-
                 if ($newAvatarPath) {
                     $staff->avatar_path = $newAvatarPath;
                 } elseif ($this->removeAvatar) {
                     $staff->avatar_path = null;
                 }
-
                 if (!$staff->save()) {
                     throw new \RuntimeException('Unable to save the user.');
                 }
-
                 if (!$editingSelf) {
                     $staff->syncRoles($validated['roleNames']);
                 }
+                // Verify the email address actually saved by this transaction.
+                $manuallyVerified = false;
+                if ($validated['verifyManually'] && !$staff->hasVerifiedEmail()) {
+                    if (!$staff->markEmailAsVerified()) {
+                        throw new \RuntimeException('Unable to verify the user.');
+                    }
+                    $manuallyVerified = true;
+                }
 
-                return $staff;
+                return [$staff, $manuallyVerified];
             });
         } catch (\Throwable $exception) {
             if ($newAvatarPath) {
                 $this->deleteStoredAvatar($newAvatarPath);
             }
-
             throw $exception;
         }
-
         if (
             $oldAvatarPath
             && ($newAvatarPath || $this->removeAvatar)
@@ -231,11 +219,20 @@ new class extends Component
         ) {
             $this->deleteStoredAvatar($oldAvatarPath);
         }
+        if ($manuallyVerified) {
+            Log::notice('Staff email manually verified by superadmin.', [
+                'actor_user_id' => $actorId,
+                'target_user_id' => $this->staff->id,
+                'verified_at' => $this->staff->email_verified_at?->toIso8601String(),
+            ]);
+        }
 
-        $this->reset('password', 'password_confirmation', 'avatar', 'removeAvatar');
-
-        session()->flash('success', $creating ? 'User created.' : 'User saved.');
-
+        $this->reset('password', 'password_confirmation', 'avatar', 'removeAvatar', 'verifyManually');
+        $message = $creating ? 'User created.' : 'User saved.';
+        if ($manuallyVerified) {
+            $message .= ' Email manually verified.';
+        }
+        session()->flash('success', $message);
         return $this->redirectRoute('admin.users.index', navigate: true);
     }
 
