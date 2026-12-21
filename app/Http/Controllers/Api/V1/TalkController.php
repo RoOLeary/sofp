@@ -7,61 +7,101 @@ use App\Http\Resources\TalkResource;
 use App\Models\Event;
 use App\Models\Speaker;
 use App\Models\Talk;
+use Illuminate\Database\Eloquent\Builder;
 
 class TalkController extends Controller
 {
     /**
-     * All published talks for an event.
+     * All publicly visible Talks.
      */
-    public function index(Event $event)
+    public function catalogue()
     {
-        abort_unless($event->status === 'published', 404);
-
-        $talks = $event->talks()
-            ->publiclyVisible()
-            ->with([
-                'event',
-                'speakers' => fn ($query) => $query->publiclyVisible(),
-            ])
-            ->orderBy('starts_at')
-            ->orderBy('title')
+        $talks = $this->publicTalksQuery()
             ->get();
 
         return TalkResource::collection($talks);
     }
 
     /**
-     * Individual talk details.
+     * Published Talks for a specific Event.
+     */
+    public function index(Event $event)
+    {
+        abort_unless(
+            $event->status === 'published',
+            404
+        );
+
+        $talks = $this->publicTalksQuery()
+
+            ->where('talks.event_id', $event->id)
+
+            ->get();
+
+        return TalkResource::collection($talks);
+    }
+
+    /**
+     * Individual Talk details.
      */
     public function show(Talk $talk)
     {
-        $talk = Talk::query()
-            ->publiclyVisible()
-            ->with([
-                'event',
-                'speakers' => fn ($query) => $query->publiclyVisible(),
-            ])
+        $talk = $this->publicTalksQuery()
+
             ->findOrFail($talk->getKey());
 
         return new TalkResource($talk);
     }
 
     /**
-     * Published talks associated with a speaker.
+     * Published Talks associated with a Speaker.
      */
     public function forSpeaker(Speaker $speaker)
     {
-        abort_unless($speaker->status === 'published', 404);
-        $talks = $speaker->talks()
-            ->publiclyVisible()
-            ->with([
-                'event',
-                'speakers' => fn ($query) => $query->publiclyVisible(),
-            ])
-            ->orderBy('starts_at')
-            ->orderBy('title')
+        abort_unless(
+            $speaker->status === 'published',
+            404
+        );
+
+        $talks = $this->publicTalksQuery()
+
+            ->whereHas(
+                'speakers',
+                fn ($query) => $query->whereKey($speaker->id)
+            )
+
             ->get();
 
         return TalkResource::collection($talks);
+    }
+
+    /**
+     * Shared query for publicly visible Talks.
+     */
+    private function publicTalksQuery(): Builder
+    {
+        return Talk::query()
+
+            ->publiclyVisible()
+
+            ->with([
+                'event.venueRecord',
+
+                'venue',
+
+                'speakers' => fn ($query) =>
+                    $query->publiclyVisible(),
+            ])
+
+            ->orderByRaw(
+                'CASE WHEN talks.starts_at IS NULL
+                THEN 1 ELSE 0 END'
+            )
+
+            ->orderBy('talks.starts_at')
+
+            ->orderBy('talks.title')
+
+            ->orderBy('talks.id');
     }
 }

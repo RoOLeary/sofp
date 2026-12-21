@@ -26,15 +26,26 @@ class EventCategoryController extends Controller
     public function events(EventCategory $category)
     {
         $events = $category->events()
+
             ->with([
                 'category',
+
+                'venueRecord',
+
                 'ticketTypes' => fn ($query) =>
                     $query->where('is_active', true),
             ])
-            ->when(!app()->isLocal(), fn ($query) =>
-                $query->where('status', 'published')
+
+            ->when(
+                !app()->isLocal(),
+                fn ($query) => $query->where(
+                    'status',
+                    'published'
+                )
             )
+
             ->orderBy('starts_at')
+            ->orderBy('title')
             ->get();
 
         return EventResource::collection($events);

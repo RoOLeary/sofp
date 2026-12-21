@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\EventCategoryController;
 use App\Http\Controllers\Api\V1\TicketTypeController;
 use App\Http\Controllers\Api\V1\SpeakerController;
 use App\Http\Controllers\Api\V1\TalkController;
+use App\Http\Controllers\Api\V1\VenueController;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,7 +39,25 @@ Route::prefix('v1')
         Route::get('/events/{event:slug}', [EventController::class, 'show'])
             ->name('events.show');
 
-        // Talks
+        // Venues
+
+        Route::get('/venues', [VenueController::class, 'index'])
+            ->name('venues.index');
+
+        Route::get('/venues/id/{venue:id}', [VenueController::class, 'show'])
+            ->whereNumber('venue')
+            ->name('venues.show-by-id');
+
+        Route::get('/venues/{venue:slug}/events', [VenueController::class, 'events'])
+            ->name('venues.events');
+
+        Route::get('/venues/{venue:slug}', [VenueController::class, 'show'])
+            ->name('venues.show');
+
+       // Talks
+
+        Route::get('/talks', [TalkController::class, 'catalogue'])
+            ->name('talks.index');
 
         Route::get(
             '/events/{event:id}/talks',
