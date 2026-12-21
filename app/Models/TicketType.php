@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Services\Ticketing\InventoryService;
 
 class TicketType extends Model
 {
@@ -57,5 +58,46 @@ class TicketType extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+    
+    public function scopeWithInventory(Builder $query): Builder
+    {
+        return $query
+            ->with('event')
+            ->addSelect([
+
+                'inventory_type_used' => InventoryService::countedTickets()
+                    ->selectRaw('COUNT(*)')
+                    ->join(
+                        'order_items',
+                        'order_items.id',
+                        '=',
+                        'tickets.order_item_id'
+                    )
+                    ->whereColumn(
+                        'order_items.ticket_type_id',
+                        'ticket_types.id'
+                    ),
+
+                'inventory_event_used' => InventoryService::countedTickets()
+                    ->selectRaw('COUNT(*)')
+                    ->join(
+                        'order_items',
+                        'order_items.id',
+                        '=',
+                        'tickets.order_item_id'
+                    )
+                    ->join(
+                        'orders',
+                        'orders.id',
+                        '=',
+                        'order_items.order_id'
+                    )
+                    ->whereColumn(
+                        'orders.event_id',
+                        'ticket_types.event_id'
+                    ),
+
+            ]);
     }
 }

@@ -105,13 +105,13 @@ Route::prefix('v1')
         ])->name('api.events.speakers.index');
 
         Route::get(
-            '/speakers/{speaker:slug}',
-            [SpeakerController::class, 'show']
-        );
-
-        Route::get(
             '/speakers/id/{speaker:id}',
             [SpeakerController::class, 'show']
-        );
+        )->whereNumber('speaker');
+
+        Route::get(
+            '/speakers/{speaker:id}',
+            [SpeakerController::class, 'show']
+        )->whereNumber('speaker');
 
     });

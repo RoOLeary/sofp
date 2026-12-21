@@ -16,7 +16,8 @@ class TicketTypeController extends Controller
         );
 
         $ticketTypes = $event->ticketTypes()
-            ->where('is_active', true)
+            ->active()
+            ->withInventory()
             ->orderBy('price')
             ->get();
 
@@ -31,7 +32,8 @@ class TicketTypeController extends Controller
         );
 
         $ticket = $event->ticketTypes()
-            ->where('is_active', true)
+            ->active()
+            ->withInventory()
             ->findOrFail($ticketType);
 
         return new TicketTypeResource($ticket);

@@ -21,7 +21,7 @@ class EventController extends Controller
                 'venueRecord',
 
                 'ticketTypes' => fn ($query) =>
-                    $query->where('is_active', true),
+                    $query->active()->withInventory(),
             ])
 
             ->when(
@@ -57,7 +57,7 @@ class EventController extends Controller
             'venueRecord',
 
             'ticketTypes' => fn ($query) =>
-                $query->where('is_active', true),
+                $query->active()->withInventory(),
 
             'talks' => function ($query) {
 

@@ -32,8 +32,8 @@ class EventCategoryController extends Controller
 
                 'venueRecord',
 
-                'ticketTypes' => fn ($query) =>
-                    $query->where('is_active', true),
+               'ticketTypes' => fn ($query) =>
+                    $query->active()->withInventory(),
             ])
 
             ->when(

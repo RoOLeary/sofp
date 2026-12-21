@@ -121,7 +121,7 @@ class VenueController extends Controller
                 'venueRecord',
 
                 'ticketTypes' => fn ($query) =>
-                    $query->where('is_active', true),
+                    $query->active()->withInventory(),
             ])
 
             ->orderBy('starts_at')
