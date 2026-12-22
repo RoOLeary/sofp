@@ -140,3 +140,11 @@ Route::post(
 )
     ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
     ->name('api.v1.orders.store');
+
+// Authenticated attendee tickets.
+Route::get(
+    '/v1/me/tickets',
+    [\App\Http\Controllers\Api\V1\MyTicketsController::class, 'index']
+)
+    ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
+    ->name('api.v1.me.tickets.index');
