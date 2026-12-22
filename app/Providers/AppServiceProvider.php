@@ -30,12 +30,17 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-staff-users', function (User $user) {
             return $user->hasVerifiedEmail()
                 && $user->hasRole('super-admin')
-                && $user->hasPermissionTo('manage-users');
+                && $user->can('manage-users');
         });
 
         Gate::define('access-ticketing-admin', function (User $user) {
             return $user->hasVerifiedEmail()
-                && $user->hasPermissionTo('access-admin');
+                && $user->can('access-admin');
+        });
+
+        Gate::define('delete-ticketing-records', function (User $user) {
+            return $user->hasRole('super-admin')
+                && Gate::forUser($user)->allows('access-ticketing-admin');
         });
 
         Gate::define('access-ticketing-demo', function (User $user) {

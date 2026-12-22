@@ -1,4 +1,10 @@
 <div class="space-y-6">
+    @if (session('staff_deleted'))
+        <div role="status" class="rounded-lg bg-green-50 p-4 text-green-700">
+            {{ session('staff_deleted') }}
+        </div>
+    @endif
+
 
     <div class="flex items-center justify-between">
 
@@ -148,6 +154,19 @@
                                 />
 
                             @endif
+                            @if (!$user->hasRole('super-admin')
+                                && (string) $user->id !== (string) auth()->id())
+                                <flux:button
+                                    variant="ghost"
+                                    size="sm"
+                                    icon="trash"
+                                    class="text-red-600"
+                                    wire:click="deleteUser({{ $user->id }})"
+                                    wire:confirm="Permanently delete this staff account?"
+                                    aria-label="Delete user"
+                                />
+                            @endif
+
 
                         </td>
 

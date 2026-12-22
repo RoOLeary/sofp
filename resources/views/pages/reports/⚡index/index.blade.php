@@ -9,7 +9,7 @@
         </flux:heading>
 
         <flux:text>
-            Demo sales, inventory and admissions · refreshes every 10 seconds.
+            Live registrations, inventory and admissions · refreshes every 10 seconds.
         </flux:text>
 
     </div>
@@ -69,12 +69,9 @@
                 'icon' => 'check-circle',
             ],
 
-            'Simulated order value' => [
-                'value' => '€' . number_format(
-                    $this->summary['simulated_total'] / 100,
-                    2
-                ),
-                'icon' => 'currency-euro',
+            'Customers' => [
+                'value' => $this->summary['customers'],
+                'icon' => 'users',
             ],
 
         ] as $label => $stat)
@@ -127,16 +124,14 @@
         <div class="space-y-2">
 
             <flux:heading>
-                Demo reporting
+                Live registration reporting
             </flux:heading>
 
             <flux:text size="sm">
 
-                No revenue has been collected. Attendance is
-                calculated as redeemed / (valid + redeemed).
-
-                Remaining type capacity excludes event-wide capacity
-                and future reservation holds.
+                Paid ticket reporting will be enabled with Stripe.
+                Attendance is calculated as redeemed / (valid + redeemed).
+                Remaining capacity reflects ticketing inventory.
 
             </flux:text>
 
@@ -174,7 +169,7 @@
                         <th class="p-4">Type capacity</th>
                         <th class="p-4">Issued</th>
                         <th class="p-4">Checked in</th>
-                        <th class="p-4">Remaining type capacity</th>
+                        <th class="p-4">Remaining capacity</th>
                     </tr>
 
                 </thead>

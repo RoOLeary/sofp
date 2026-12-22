@@ -10,4 +10,39 @@
             </div>
         @empty<flux:text>No orders yet.</flux:text>@endforelse
     </div>
+
+    @can('delete-ticketing-records')
+        <div class="rounded-xl border border-red-200 p-6 space-y-3 dark:border-red-900">
+            <flux:heading size="lg">Delete customer</flux:heading>
+
+            @if ($this->orders->isEmpty())
+                <flux:text>
+                    Permanently remove this Laravel customer record.
+                </flux:text>
+
+                <flux:button
+                    variant="danger"
+                    icon="trash"
+                    wire:click="deleteRecord"
+                    wire:confirm="Permanently delete this customer?"
+                >
+                    Delete customer
+                </flux:button>
+            @else
+                <flux:text>
+                    This customer has associated orders.
+                    Remove those orders before deleting the customer.
+                </flux:text>
+
+                <flux:button variant="danger" disabled>
+                    Delete customer
+                </flux:button>
+            @endif
+
+            @error('delete')
+                <p class="text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+    @endcan
+
 </div>

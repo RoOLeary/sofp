@@ -22,6 +22,34 @@ new class extends Component
         $this->resetPage();
     }
 
+    public function deleteUser(int $id): void
+    {
+        Gate::authorize('manage-staff-users');
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($id) {
+            $user = User::query()->lockForUpdate()->findOrFail($id);
+
+            abort_if(
+                (string) $user->id === (string) auth()->id()
+                    || $user->hasRole('super-admin'),
+                403,
+                'This account cannot be deleted.'
+            );
+
+            $user->delete();
+        });
+
+        \Illuminate\Support\Facades\Log::notice(
+            'Staff user deleted',
+            ['actor_id' => auth()->id(), 'deleted_user_id' => $id]
+        );
+
+        unset($this->users);
+        $this->resetPage();
+
+        session()->flash('staff_deleted', 'Staff account deleted.');
+    }
+
     #[Computed]
     public function users()
     {

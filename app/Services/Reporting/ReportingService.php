@@ -12,16 +12,21 @@ class ReportingService
     public function overview(?int $eventId = null): array
     {
         $orders = Order::query()->when($eventId !== null, fn ($q) => $q->where('event_id', $eventId))
-            ->where('source','manual_demo')->where('status','confirmed');
+            ->where('source','mobile')->where('status','confirmed');
         $tickets = Ticket::query()->whereHas('orderItem.order', fn ($q) =>
-            $q->where('source','manual_demo')->when($eventId !== null, fn ($q) => $q->where('event_id',$eventId)));
-        $checkIns = CheckIn::query()->when($eventId !== null, fn ($q) => $q->where('event_id',$eventId));
+            $q->where('source','mobile')->when($eventId !== null, fn ($q) => $q->where('event_id',$eventId)));
+        $checkIns = CheckIn::query()
+            ->when($eventId !== null, fn ($q) => $q->where('event_id', $eventId))
+            ->whereHas('ticket.orderItem.order', fn ($q) =>
+                $q->where('source', 'mobile')
+            );
         $issued = (clone $tickets)->count();
         $redeemed = (clone $tickets)->where('status','redeemed')->count();
 
         return [
             'events' => Event::query()->when($eventId !== null, fn ($q) => $q->whereKey($eventId))->count(),
             'orders' => (clone $orders)->count(),
+            'customers' => (clone $orders)->distinct()->count('customer_id'),
             'issued' => $issued,
             'valid' => (clone $tickets)->where('status','valid')->count(),
             'redeemed' => $redeemed,
@@ -50,7 +55,7 @@ class ReportingService
                     fn ($query) => $query->where('ticket_type_id', $type->id)
                 )->whereHas(
                     'orderItem.order',
-                    fn ($query) => $query->where('source', 'manual_demo')
+                    fn ($query) => $query->where('source', 'mobile')
                 );
 
                 $valid = (clone $issued)
@@ -70,7 +75,8 @@ class ReportingService
                     'redeemed' => $redeemed,
                     'remaining' => max(
                         0,
-                        $type->capacity - $valid - $redeemed
+                        app(\App\Services\Ticketing\InventoryService::class)
+                            ->availability($type)['remaining_capacity']
                     ),
                 ];
             });
