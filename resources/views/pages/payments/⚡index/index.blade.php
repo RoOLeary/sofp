@@ -2,7 +2,7 @@
 
     {{-- Page Header --}}
 
-    <div class="ple-page-header">
+    <div class="flex flex-wrap items-center justify-between gap-4">
 
         <div>
             <flux:heading size="xl">Payments</flux:heading>
@@ -22,49 +22,49 @@
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-        <div class="ple-stat">
+        <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
-            <div class="ple-stat-label">
+            <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                 Simulated payments (EUR)
             </div>
 
-            <div class="ple-stat-value mt-3">
+            <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
                 {{ $this->summary['transactions'] }}
             </div>
 
         </div>
 
-        <div class="ple-stat">
+        <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
-            <div class="ple-stat-label">
+            <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                 Simulated volume
             </div>
 
-            <div class="ple-stat-value mt-3">
+            <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
                 €{{ number_format($this->summary['volume'] / 100, 2) }}
             </div>
 
         </div>
 
-        <div class="ple-stat">
+        <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
-            <div class="ple-stat-label">
+            <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                 Actual revenue
             </div>
 
-            <div class="ple-stat-value mt-3">
+            <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
                 —
             </div>
 
         </div>
 
-        <div class="ple-stat">
+        <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
-            <div class="ple-stat-label">
+            <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                 Refunds
             </div>
 
-            <div class="ple-stat-value mt-3">
+            <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
                 —
             </div>
 
@@ -74,7 +74,7 @@
 
     {{-- Gateway Status --}}
 
-    <div class="ple-panel">
+    <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
         <div class="flex items-start gap-4">
 
@@ -121,32 +121,32 @@
 
     {{-- Transactions Table --}}
 
-    <div class="ple-table">
+    <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
 
         <table class="w-full text-left text-sm">
 
-            <thead>
+            <thead class="bg-zinc-50 dark:bg-zinc-800">
 
                 <tr>
-                    <th>Order</th>
-                    <th>Customer</th>
-                    <th>Event</th>
-                    <th>Date</th>
-                    <th>Amount</th>
-                    <th>Provider</th>
-                    <th>Status</th>
-                    <th></th>
+                    <th class="p-4">Order</th>
+                    <th class="p-4">Customer</th>
+                    <th class="p-4">Event</th>
+                    <th class="p-4">Date</th>
+                    <th class="p-4">Amount</th>
+                    <th class="p-4">Provider</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4"></th>
                 </tr>
 
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
 
                 @forelse ($this->payments as $payment)
 
                     <tr wire:key="payment-{{ $payment->id }}">
 
-                        <td class="font-medium">
+                        <td class="p-4 font-medium">
 
                             <a
                                 href="{{ route('admin.orders.show', $payment) }}"
@@ -157,19 +157,19 @@
 
                         </td>
 
-                        <td>
+                        <td class="p-4">
                             {{ $payment->buyer_name }}
                         </td>
 
-                        <td>
+                        <td class="p-4">
                             {{ $payment->event->title }}
                         </td>
 
-                        <td>
+                        <td class="p-4">
                             {{ $payment->created_at->format('d M Y, H:i') }}
                         </td>
 
-                        <td class="font-semibold tabular-nums">
+                        <td class="p-4 font-semibold tabular-nums">
 
                             {{ $payment->currency }}
 
@@ -177,7 +177,7 @@
 
                         </td>
 
-                        <td>
+                        <td class="p-4">
 
                             <flux:badge color="zinc">
                                 Demo
@@ -185,7 +185,7 @@
 
                         </td>
 
-                        <td>
+                        <td class="p-4">
 
                             <flux:badge color="amber">
                                 Simulated
@@ -193,7 +193,7 @@
 
                         </td>
 
-                        <td class="text-right">
+                        <td class="p-4 text-right">
 
                             <flux:button
                                 size="sm"
@@ -214,7 +214,7 @@
                     <tr>
 
                         <td colspan="8"
-                            class="p-12 text-center text-zinc-500">
+                            class="p-12 text-center text-zinc-500 dark:text-zinc-400">
 
                             No simulated payments found.
 

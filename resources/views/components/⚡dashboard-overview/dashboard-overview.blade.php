@@ -72,16 +72,16 @@
             <a
                 href="{{ route($route) }}"
                 wire:navigate
-                class="ple-stat"
+                class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm transition hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500"
             >
 
                 <div class="flex items-center justify-between">
 
-                    <div class="ple-stat-label">
+                    <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                         {{ $label }}
                     </div>
 
-                    <div class="ple-stat-icon">
+                    <div class="flex size-10 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
 
                         <flux:icon :name="$icon" class="size-5" />
 
@@ -89,7 +89,7 @@
 
                 </div>
 
-                <div class="ple-stat-value mt-3">
+                <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
                     {{ number_format($value) }}
                 </div>
 
@@ -110,22 +110,22 @@
         <a
             href="{{ route('admin.reports.index') }}"
             wire:navigate
-            class="ple-stat"
+            class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm transition hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500"
         >
 
             <div class="flex items-center justify-between">
 
-                <div class="ple-stat-label">
+                <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                     Simulated order value
                 </div>
 
-                <div class="ple-stat-icon">
+                <div class="flex size-10 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                     <flux:icon.credit-card class="size-5" />
                 </div>
 
             </div>
 
-            <div class="ple-stat-value mt-3">
+            <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
 
                 €{{ number_format(
                     $this->summary['simulated_total'] / 100,
@@ -143,22 +143,22 @@
         <a
             href="{{ route('admin.reports.index') }}"
             wire:navigate
-            class="ple-stat"
+            class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm transition hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500"
         >
 
             <div class="flex items-center justify-between">
 
-                <div class="ple-stat-label">
+                <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
                     Attendance
                 </div>
 
-                <div class="ple-stat-icon">
+                <div class="flex size-10 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                     <flux:icon.users class="size-5" />
                 </div>
 
             </div>
 
-            <div class="ple-stat-value mt-3">
+            <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
                 {{ $this->summary['attendance_percent'] }}%
             </div>
 
@@ -194,9 +194,9 @@
 
         {{-- Upcoming Events --}}
 
-        <div class="ple-panel">
+        <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
-            <div class="ple-panel-header">
+            <div class="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
 
                 <flux:heading size="lg">
                     Upcoming events
@@ -218,7 +218,7 @@
 
                         <div class="flex items-center gap-3">
 
-                            <div class="ple-list-icon">
+                            <div class="flex size-[42px] shrink-0 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
 
                                 <flux:icon.calendar class="size-5" />
 
@@ -264,7 +264,7 @@
 
             </div>
 
-            <div class="ple-panel-footer">
+            <div class="flex justify-end border-t border-zinc-200 pt-4 dark:border-zinc-700">
 
                 <flux:button
                     variant="ghost"
@@ -281,9 +281,9 @@
 
         {{-- Recent Orders --}}
 
-        <div class="ple-panel">
+        <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
-            <div class="ple-panel-header">
+            <div class="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
 
                 <flux:heading size="lg">
                     Recent orders
@@ -305,7 +305,7 @@
 
                         <div class="flex items-center gap-3">
 
-                            <div class="ple-list-icon">
+                            <div class="flex size-[42px] shrink-0 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
 
                                 <flux:icon.shopping-cart class="size-5" />
 
@@ -321,7 +321,7 @@
                                     {{ $order->event->title }}
                                 </flux:text>
 
-                                <div class="mt-1 text-xs text-zinc-400">
+                                <div class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                                     {{ $order->created_at->format('d M Y, H:i') }}
                                 </div>
 
@@ -368,7 +368,7 @@
 
             </div>
 
-            <div class="ple-panel-footer">
+            <div class="flex justify-end border-t border-zinc-200 pt-4 dark:border-zinc-700">
 
                 <flux:button
                     variant="ghost"
