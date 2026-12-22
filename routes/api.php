@@ -115,3 +115,12 @@ Route::prefix('v1')
         )->whereNumber('speaker');
 
     });
+// Authenticated PLÉ attendee endpoints.
+\Illuminate\Support\Facades\Route::middleware(
+    \App\Http\Middleware\VerifySupabaseToken::class
+)->prefix('v1')->group(function () {
+    \Illuminate\Support\Facades\Route::get(
+        '/me',
+        \App\Http\Controllers\Api\V1\MeController::class
+    );
+});
