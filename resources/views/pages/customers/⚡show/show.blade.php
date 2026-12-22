@@ -17,7 +17,7 @@
 
             @if ($this->orders->isEmpty())
                 <flux:text>
-                    Permanently remove this Laravel customer record.
+                    Permanently remove this customer record.
                 </flux:text>
 
                 <flux:button
