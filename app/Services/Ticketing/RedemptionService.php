@@ -6,16 +6,13 @@ use App\Models\Event;
 use App\Models\Ticket;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
-use LogicException;
 
 class RedemptionService
 {
-    /** Local POC only. Returns a result without leaking a credential. */
+    /** Redeems eligible tickets without exposing the credential. */
     public function redeem(int $eventId, string $credential, int $operatorId, string $method = 'manual'): array
     {
-        if (!app()->environment('local', 'testing')) {
-            throw new LogicException('Demo redemption is restricted to local/test environments.');
-        }
+
         if (!in_array($method, ['camera','manual'], true)) {
             throw new InvalidArgumentException('Invalid redemption method.');
         }
@@ -30,7 +27,7 @@ class RedemptionService
             // Same event-first lock convention as OrderService.
             $event = Event::query()->lockForUpdate()->findOrFail($eventId);
             if (!in_array($event->status, ['draft', 'published'], true)) {
-                return ['ok' => false, 'code' => 'event_closed', 'message' => 'This event is not open for demo check-in.'];
+                return ['ok' => false, 'code' => 'event_closed', 'message' => 'This event is not open for check-in.'];
             }
             $ticket = Ticket::query()->where($isToken ? 'qr_token' : 'reference', $credential)
                 ->whereHas('orderItem.order', fn ($query) => $query->where('event_id', $eventId))
@@ -43,9 +40,26 @@ class RedemptionService
                 return ['ok' => false, 'code' => 'already_redeemed', 'message' => 'Ticket has already been checked in.'];
             }
             $order = $ticket->orderItem->order;
-            if ($ticket->status !== 'valid' || $order->status !== 'confirmed'
-                || $order->source !== 'manual_demo'
-                || !in_array($order->payment_status, ['not_required', 'simulated'], true)) {
+            // Genuine free orders created through the mobile API.
+            $isLiveOrder =
+                $order->source === 'mobile'
+                && $order->payment_status === 'not_required'
+                && (int) $order->total === 0
+                && $event->status === 'published';
+
+            // Demo orders remain restricted to local/test environments.
+            $isDemoOrder =
+                app()->environment('local', 'testing')
+                && $order->source === 'manual_demo'
+                && in_array(
+                    $order->payment_status,
+                    ['not_required', 'simulated'],
+                    true
+                );
+
+            if ($ticket->status !== 'valid'
+                || $order->status !== 'confirmed'
+                || (!$isLiveOrder && !$isDemoOrder)) {
                 return ['ok' => false, 'code' => 'invalid', 'message' => 'Ticket is not eligible for admission.'];
             }
 
