@@ -27,6 +27,11 @@ class VerifySupabaseToken
         $key = config('supabase.publishable_key');
 
         if (!$url || !$key || !str_starts_with($url, 'https://')) {
+            logger()->warning('[Supabase Auth] Invalid configuration', [
+                'url_configured' => !empty($url),
+                'key_configured' => !empty($key),
+                'https' => str_starts_with($url, 'https://'),
+            ]);
             return response()->json([
                 'message' => 'Authentication service unavailable.',
             ], 503);
@@ -41,6 +46,7 @@ class VerifySupabaseToken
                 ->timeout(8)
                 ->get("{$url}/auth/v1/user");
         } catch (ConnectionException $exception) {
+            logger()->warning('[Supabase Auth] Connection failed');
             return response()->json([
                 'message' => 'Authentication service unavailable.',
             ], 503);
@@ -53,6 +59,9 @@ class VerifySupabaseToken
         }
 
         if (!$response->successful()) {
+            logger()->warning('[Supabase Auth] Upstream failure', [
+                'status' => $response->status(),
+            ]);
             return response()->json([
                 'message' => 'Authentication service unavailable.',
             ], 503);
