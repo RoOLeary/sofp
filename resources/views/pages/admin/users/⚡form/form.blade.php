@@ -127,7 +127,7 @@
                 </div>
             @endif
 
-            @can('manage-users')
+            @can('manage-staff-users')
                 @unless ($this->editingSelf)
                     <div class="space-y-2 rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
                         <flux:checkbox

@@ -27,20 +27,15 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
-        Gate::define('manage-users', function (User $user) {
+        Gate::define('manage-staff-users', function (User $user) {
             return $user->hasVerifiedEmail()
-                && $user->hasRole('superadmin');
+                && $user->hasRole('super-admin')
+                && $user->hasPermissionTo('manage-users');
         });
 
         Gate::define('access-ticketing-admin', function (User $user) {
-            return app()->isLocal() || (
-                $user->email_verified_at !== null
-                && in_array(
-                    strtolower($user->email),
-                    config('ticketing.admin_emails', []),
-                    true
-                )
-            );
+            return $user->hasVerifiedEmail()
+                && $user->hasPermissionTo('access-admin');
         });
 
         Gate::define('access-ticketing-demo', function (User $user) {

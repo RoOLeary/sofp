@@ -14,12 +14,12 @@ new class extends Component
 
     public function mount(): void
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
     }
 
     public function updatedSearch(): void
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
 
         $this->resetPage();
     }
@@ -27,7 +27,7 @@ new class extends Component
     #[Computed]
     public function users()
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
 
         $search = trim($this->search);
 

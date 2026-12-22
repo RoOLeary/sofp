@@ -83,7 +83,7 @@ Route::view('/dashboard', 'dashboard')
    
         // Users
 
-        Route::middleware('can:manage-users')->group(function () {
+        Route::middleware('can:manage-staff-users')->group(function () {
 
             Route::livewire('/users', 'pages::admin.users.index')
                 ->name('users.index');

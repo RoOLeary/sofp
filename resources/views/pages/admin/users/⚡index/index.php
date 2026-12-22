@@ -14,7 +14,7 @@ new class extends Component
 
     public function mount(): void
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
     }
 
     public function updatedSearch(): void
@@ -25,7 +25,7 @@ new class extends Component
     #[Computed]
     public function users()
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
 
         return User::query()
             ->with('roles')

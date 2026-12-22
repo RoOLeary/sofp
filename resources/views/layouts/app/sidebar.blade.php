@@ -221,7 +221,7 @@
                     Settings
                 </flux:sidebar.item>
 
-                @can('manage-users')
+                @can('manage-staff-users')
                 <flux:sidebar.item
                     icon="users"
                     tooltip="Users"

@@ -31,7 +31,7 @@ new class extends Component
 
     public function mount(?User $user = null): void
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
         if (!$user?->exists) {
             return;
         }
@@ -52,21 +52,21 @@ new class extends Component
     #[Computed]
     public function roles()
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
         return Role::query()
             ->where('guard_name', 'web')
-            ->where('name', '!=', 'superadmin')
+            ->where('name', '!=', 'super-admin')
             ->orderBy('name')
             ->get(['id', 'name']);
     }
 
     private function authorizeTarget(): void
     {
-        Gate::authorize('manage-users');
+        Gate::authorize('manage-staff-users');
         // This form cannot change another superadmin's account.
         if (
             $this->staff?->exists
-            && $this->staff->hasRole('superadmin')
+            && $this->staff->hasRole('super-admin')
             && (string) $this->staff->getKey() !== (string) auth()->id()
         ) {
             abort(403);
@@ -140,7 +140,7 @@ new class extends Component
                 'required',
                 'string',
                 'distinct',
-                Rule::notIn(['superadmin']),
+                Rule::notIn(['super-admin']),
                 Rule::exists('roles', 'name')->where('guard_name', 'web'),
             ];
         }
@@ -148,7 +148,7 @@ new class extends Component
 
         // Only a verified superadmin (manage-users) may approve another account.
         if ($validated['verifyManually']) {
-            Gate::authorize('manage-users');
+            Gate::authorize('manage-staff-users');
             abort_if($editingSelf, 403);
         }
         $actorId = auth()->id();

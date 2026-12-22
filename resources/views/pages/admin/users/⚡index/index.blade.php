@@ -49,7 +49,7 @@
                 @forelse ($this->users as $user)
 
                     @php
-                        $editable = !$user->hasRole('superadmin')
+                        $editable = !$user->hasRole('super-admin')
                             || (string) $user->id === (string) auth()->id();
                     @endphp
 
