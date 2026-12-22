@@ -86,4 +86,115 @@ class OrderService
             return $order;
         }, 3);
     }
+
+    public function createFreeAppOrder(
+        Customer $customer,
+        int $eventId,
+        int $ticketTypeId,
+        int $quantity,
+        string $buyerName,
+        string $buyerEmail,
+        string $requestKey,
+    ): Order {
+        $scopedKey = 'ple:' . hash(
+            'sha256',
+            $customer->id . ':' . strtolower($requestKey)
+        );
+
+        return DB::transaction(function () use (
+            $customer,
+            $eventId,
+            $ticketTypeId,
+            $quantity,
+            $buyerName,
+            $buyerEmail,
+            $scopedKey
+        ) {
+            // Preserve the existing event-first locking convention.
+            $event = Event::query()
+                ->lockForUpdate()
+                ->findOrFail($eventId);
+
+            // Serialise order creation for this customer.
+            $customer = Customer::query()
+                ->lockForUpdate()
+                ->findOrFail($customer->id);
+
+            $existing = Order::query()
+                ->where('request_key', $scopedKey)
+                ->lockForUpdate()
+                ->first();
+
+            if ($existing) {
+                $items = $existing->items()->get();
+                $item = $items->first();
+
+                if (
+                    (int) $existing->customer_id !== $customer->id ||
+                    (int) $existing->event_id !== $eventId ||
+                    $existing->source !== 'mobile' ||
+                    $existing->buyer_name !== $buyerName ||
+                    $existing->buyer_email !== $buyerEmail ||
+                    $items->count() !== 1 ||
+                    (int) $item->ticket_type_id !== $ticketTypeId ||
+                    (int) $item->quantity !== $quantity
+                ) {
+                    abort(409, 'This request key has already been used.');
+                }
+
+                return $existing;
+            }
+
+            if ($event->status !== 'published') {
+                throw ValidationException::withMessages([
+                    'event_id' => 'This event is not open for registration.',
+                ]);
+            }
+
+            $type = TicketType::query()
+                ->where('event_id', $event->id)
+                ->lockForUpdate()
+                ->findOrFail($ticketTypeId);
+
+            if ($type->price !== 0) {
+                throw ValidationException::withMessages([
+                    'ticket_type_id' => 'Paid registrations are not yet supported.',
+                ]);
+            }
+
+            $this->inventory->assertAvailable(
+                $event,
+                $type,
+                $quantity
+            );
+
+            $order = Order::create([
+                'customer_id' => $customer->id,
+                'event_id' => $event->id,
+                'reference' => 'ORD-' . Str::ulid(),
+                'request_key' => $scopedKey,
+                'buyer_name' => $buyerName,
+                'buyer_email' => $buyerEmail,
+                'status' => 'confirmed',
+                'payment_status' => 'not_required',
+                'source' => 'mobile',
+                'total' => 0,
+                'currency' => $type->currency,
+                'confirmed_at' => now(),
+            ]);
+
+            $order->items()->create([
+                'ticket_type_id' => $type->id,
+                'ticket_name' => $type->name,
+                'quantity' => $quantity,
+                'unit_price' => 0,
+                'total' => 0,
+            ]);
+
+            $this->issuer->issue($order);
+
+            return $order;
+        }, 3);
+    }
+
 }

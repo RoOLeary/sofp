@@ -124,3 +124,19 @@ Route::prefix('v1')
         \App\Http\Controllers\Api\V1\MeController::class
     );
 });
+
+// Authenticated mobile order creation.
+Route::post(
+    '/v1/orders',
+    [\App\Http\Controllers\Api\V1\OrderController::class, 'store']
+)
+    ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
+    ->name('api.v1.orders.store');
+
+// Authenticated mobile order creation.
+Route::post(
+    '/v1/orders',
+    [\App\Http\Controllers\Api\V1\OrderController::class, 'store']
+)
+    ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
+    ->name('api.v1.orders.store');
