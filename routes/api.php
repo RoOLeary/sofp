@@ -148,3 +148,24 @@ Route::get(
 )
     ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
     ->name('api.v1.me.tickets.index');
+
+
+// Authenticated mobile event check-in.
+
+Route::middleware([
+    \App\Http\Middleware\VerifySupabaseToken::class,
+    \App\Http\Middleware\RequireSupabaseScannerRole::class,
+    'throttle:120,1',
+])->prefix('v1/check-ins')->group(function () {
+
+    Route::get('/events', [
+        \App\Http\Controllers\Api\V1\ScannerController::class,
+        'events',
+    ])->name('api.v1.check-ins.events');
+
+    Route::post('/redeem', [
+        \App\Http\Controllers\Api\V1\ScannerController::class,
+        'redeem',
+    ])->name('api.v1.check-ins.redeem');
+
+});

@@ -12,6 +12,33 @@ class RedemptionService
     /** Redeems eligible tickets without exposing the credential. */
     public function redeem(int $eventId, string $credential, int $operatorId, string $method = 'manual'): array
     {
+        return $this->redeemForOperator(
+            $eventId, $credential, $operatorId, null, $method
+        );
+    }
+
+    public function redeemForMobile(
+        int $eventId,
+        string $credential,
+        string $supabaseOperatorId,
+        string $method = 'camera'
+    ): array {
+        if (!\Illuminate\Support\Str::isUuid($supabaseOperatorId)) {
+            throw new InvalidArgumentException('Invalid operator identity.');
+        }
+
+        return $this->redeemForOperator(
+            $eventId, $credential, null, $supabaseOperatorId, $method
+        );
+    }
+
+    private function redeemForOperator(
+        int $eventId,
+        string $credential,
+        ?int $operatorId,
+        ?string $supabaseOperatorId,
+        string $method
+    ): array {
 
         if (!in_array($method, ['camera','manual'], true)) {
             throw new InvalidArgumentException('Invalid redemption method.');
@@ -23,10 +50,11 @@ class RedemptionService
             return ['ok' => false, 'code' => 'invalid', 'message' => 'Invalid ticket credential.'];
         }
 
-        return DB::transaction(function () use ($eventId, $credential, $operatorId, $method, $isToken) {
+        return DB::transaction(function () use ($eventId, $credential, $operatorId, $supabaseOperatorId, $method, $isToken) {
             // Same event-first lock convention as OrderService.
             $event = Event::query()->lockForUpdate()->findOrFail($eventId);
-            if (!in_array($event->status, ['draft', 'published'], true)) {
+            if (!in_array($event->status, ['draft', 'published'], true)
+                || ($supabaseOperatorId !== null && $event->status !== 'published')) {
                 return ['ok' => false, 'code' => 'event_closed', 'message' => 'This event is not open for check-in.'];
             }
             $ticket = Ticket::query()->where($isToken ? 'qr_token' : 'reference', $credential)
@@ -49,7 +77,8 @@ class RedemptionService
 
             // Demo orders remain restricted to local/test environments.
             $isDemoOrder =
-                app()->environment('local', 'testing')
+                $supabaseOperatorId === null
+                && app()->environment('local', 'testing')
                 && $order->source === 'manual_demo'
                 && in_array(
                     $order->payment_status,
@@ -72,6 +101,7 @@ class RedemptionService
             }
             CheckIn::create([
                 'ticket_id'=>$ticket->id, 'event_id'=>$eventId, 'user_id'=>$operatorId,
+                'supabase_operator_id'=>$supabaseOperatorId,
                 'method'=>$method, 'checked_in_at'=>$time,
             ]);
 
