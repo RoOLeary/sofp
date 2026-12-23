@@ -233,6 +233,20 @@
                 </flux:sidebar.item>
                 @endcan
 
+                @if (auth()->user()?->hasRole('super-admin'))
+                    @can('access-audit-log')
+                        <flux:sidebar.item
+                            icon="clipboard-document-list"
+                            tooltip="Audit log"
+                            :href="route('admin.audit-logs.index')"
+                            :current="request()->routeIs('admin.audit-logs.*')"
+                            wire:navigate
+                        >
+                            Audit log
+                        </flux:sidebar.item>
+                    @endcan
+                @endif
+
             </flux:sidebar.nav>
 
             <flux:spacer />

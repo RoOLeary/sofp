@@ -137,6 +137,12 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/reports', 'pages::reports.index')
             ->name('reports.index');
 
+        // Audit log — super-admin only
+
+        Route::livewire('/audit-logs', 'pages::audit-logs.index')
+            ->middleware('can:access-audit-log')
+            ->name('audit-logs.index');
+
         // Check-ins
 
         Route::livewire('/check-ins', 'pages::check-ins.index')
