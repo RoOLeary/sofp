@@ -55,7 +55,7 @@ new class extends Component
             $staffId = (int) $user->id;
 
             if (!$user->delete()) {
-                throw new \\RuntimeException(
+                throw new \RuntimeException(
                     'Unable to delete staff account.'
                 );
             }
