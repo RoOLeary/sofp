@@ -5,6 +5,8 @@ namespace App\Services\Ticketing;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\Ticket;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -129,7 +131,22 @@ class CancellationService
                     'status' => 'cancelled',
                     'cancelled_at' => $time,
                 ]);
+
+                app(AuditService::class)
+                    ->recordOrderCancelled(
+                        AuditActor::supabase($userId),
+                        $order,
+                    );
             }
+
+            // Record cancellation inside the existing transaction.
+
+            app(AuditService::class)->recordTicket(
+                AuditActor::supabase($userId),
+                'ticket.cancelled',
+                (int) $ticket->id,
+                (int) $eventId,
+            );
 
             $ticket->refresh();
 

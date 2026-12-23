@@ -4,6 +4,9 @@ namespace App\Services\Ticketing;
 use App\Models\CheckIn;
 use App\Models\Event;
 use App\Models\Ticket;
+use App\Models\User;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -104,6 +107,22 @@ class RedemptionService
                 'supabase_operator_id'=>$supabaseOperatorId,
                 'method'=>$method, 'checked_in_at'=>$time,
             ]);
+
+            // Record genuine admission within the same transaction.
+
+            $actor = $supabaseOperatorId !== null
+                ? AuditActor::supabase($supabaseOperatorId)
+                : AuditActor::staff(
+                    User::query()->findOrFail($operatorId)
+                );
+
+            app(AuditService::class)->recordTicket(
+                $actor,
+                'ticket.redeemed',
+                (int) $ticket->id,
+                $eventId,
+                $method,
+            );
 
             return ['ok'=>true, 'code'=>'accepted', 'message'=>'Admission accepted.',
                 'attendee'=>$ticket->attendee_name, 'reference'=>$ticket->reference,

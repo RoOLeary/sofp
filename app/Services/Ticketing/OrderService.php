@@ -5,6 +5,9 @@ use App\Models\Customer;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\TicketType;
+use App\Models\User;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -81,7 +84,16 @@ class OrderService
                 'total' => $total,
             ]);
 
-            $this->issuer->issue($order);
+            $operator = auth()->user();
+
+            abort_unless($operator instanceof User, 403);
+
+            $actor = AuditActor::staff($operator);
+
+            app(AuditService::class)
+                ->recordOrderCreated($actor, $order);
+
+            $this->issuer->issue($order, $actor);
 
             return $order;
         }, 3);
@@ -191,7 +203,14 @@ class OrderService
                 'total' => 0,
             ]);
 
-            $this->issuer->issue($order);
+            $actor = AuditActor::supabase(
+                (string) $customer->supabase_user_id
+            );
+
+            app(AuditService::class)
+                ->recordOrderCreated($actor, $order);
+
+            $this->issuer->issue($order, $actor);
 
             return $order;
         }, 3);
