@@ -30,6 +30,8 @@
 
         <div class="flex flex-wrap gap-2">
 
+            <x-api-inspector :record="$event" />
+
             <flux:button
                 icon="arrow-path"
                 wire:click="$refresh"

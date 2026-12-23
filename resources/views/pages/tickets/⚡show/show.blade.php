@@ -1,7 +1,12 @@
 <div class="space-y-6">
-    <div><flux:button variant="ghost" :href="route('admin.tickets.index')" wire:navigate>Back to tickets</flux:button>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <flux:button variant="ghost" :href="route('admin.tickets.index')" wire:navigate>Back to tickets</flux:button>
         <flux:heading size="xl">{{ $ticket->reference }}</flux:heading>
-        <flux:text>{{ $ticket->orderItem->order->event->title }}</flux:text></div>
+        <flux:text>{{ $ticket->orderItem->order->event->title }}</flux:text>
+        </div>
+        <x-api-inspector :record="$ticket" />
+    </div>
     <div class="max-w-2xl rounded-xl border border-zinc-200 p-6 dark:border-zinc-700 space-y-4">
         <flux:badge :color="$ticket->status === 'valid' ? 'green' : 'zinc'">{{ $ticket->status }}</flux:badge>
         <flux:heading size="lg">{{ $ticket->attendee_name }}</flux:heading>

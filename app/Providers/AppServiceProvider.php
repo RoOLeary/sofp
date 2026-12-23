@@ -43,6 +43,12 @@ class AppServiceProvider extends ServiceProvider
                 && Gate::forUser($user)->allows('access-ticketing-admin');
         });
 
+        Gate::define('inspect-api', function (User $user) {
+            return $user->hasVerifiedEmail()
+                && $user->hasRole('super-admin')
+                && Gate::forUser($user)->allows('access-ticketing-admin');
+        });
+
         Gate::define('access-audit-log', function (User $user) {
             return $user->hasVerifiedEmail()
                 && $user->hasRole('super-admin')
