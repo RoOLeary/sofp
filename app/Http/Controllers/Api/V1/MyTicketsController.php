@@ -4,12 +4,30 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ticket;
+use App\Services\Ticketing\CancellationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class MyTicketsController extends Controller
 {
+    public function cancel(
+        Request $request,
+        int $ticket,
+        CancellationService $service
+    ): JsonResponse {
+        $userId = $request->attributes->get('supabase_user_id');
+
+        abort_unless(
+            is_string($userId) && Str::isUuid($userId),
+            401
+        );
+
+        return response()->json([
+            'data' => $service->cancelTicket($userId, $ticket),
+        ])->header('Cache-Control', 'no-store');
+    }
+
     public function index(Request $request): JsonResponse
     {
         $userId = $request->attributes->get('supabase_user_id');
@@ -47,6 +65,11 @@ class MyTicketsController extends Controller
                     'ticket_type' => $item->ticket_name,
                     'attendee_name' => $ticket->attendee_name,
                     'status' => $ticket->status,
+                    'order_status' => $order->status,
+                    'can_cancel' => CancellationService::canCancel(
+                        $ticket, $order
+                    ),
+                    'cancelled_at' => $ticket->cancelled_at?->toIso8601String(),
 
                     'qr_token' => (
                         $ticket->status === 'valid' &&

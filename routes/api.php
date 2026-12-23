@@ -169,3 +169,14 @@ Route::middleware([
     ])->name('api.v1.check-ins.redeem');
 
 });
+
+
+// Authenticated attendee ticket cancellation.
+
+Route::post(
+    '/v1/me/tickets/{ticket}/cancel',
+    [\App\Http\Controllers\Api\V1\MyTicketsController::class, 'cancel']
+)
+    ->whereNumber('ticket')
+    ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
+    ->name('api.v1.me.tickets.cancel');
