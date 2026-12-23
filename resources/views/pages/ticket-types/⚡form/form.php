@@ -22,10 +22,7 @@ new class extends Component
     public string $price = '0.00';
     public string $taxRate = '0.00';
 
-    public string $discountCode = '';
-    public string $discountType = 'percentage';
-    public string $discountValue = '';
-    public string $discountExpiry = '';
+    public array $newDiscounts = [];
     public string $capacity = '100';
     public string $maxPerOrder = '6';
     public string $salesStart = '';
@@ -158,11 +155,52 @@ new class extends Component
         unset($this->discounts);
     }
 
+    public function addDiscount(): void
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        if (count($this->newDiscounts) >= 20) {
+            $this->addError('newDiscounts', 'A maximum of 20 new codes may be added at once.');
+            return;
+        }
+
+        $this->newDiscounts[] = [
+            'key' => (string) \Illuminate\Support\Str::uuid(),
+            'code' => '',
+            'type' => 'percentage',
+            'value' => '',
+            'expires_at' => '',
+        ];
+    }
+
+    public function removeDiscount(int $index): void
+    {
+        Gate::authorize('access-ticketing-admin');
+
+        if (!array_key_exists($index, $this->newDiscounts)) {
+            return;
+        }
+
+        unset($this->newDiscounts[$index]);
+        $this->newDiscounts = array_values($this->newDiscounts);
+
+        // The indices have shifted, so stale row-level errors must be cleared.
+        foreach (array_keys($this->getErrorBag()->messages()) as $field) {
+            if ($field === 'newDiscounts' || str_starts_with($field, 'newDiscounts.')) {
+                $this->resetValidation($field);
+            }
+        }
+    }
+
     public function save()
     {
         Gate::authorize('access-ticketing-admin');
 
-        $this->discountCode = strtoupper(trim($this->discountCode));
+        foreach ($this->newDiscounts as $index => $row) {
+            if (is_array($row) && is_string($row['code'] ?? null)) {
+                $this->newDiscounts[$index]['code'] = strtoupper(trim($row['code']));
+            }
+        }
 
         $this->validate([
             'eventId' => 'nullable|integer|exists:events,id',
@@ -173,10 +211,13 @@ new class extends Component
                 'regex:/^\d{1,7}(\.\d{1,2})?$/',
             ],
             'taxRate' => ['required', 'numeric', 'min:0', 'max:100', 'regex:/^\d{1,3}(\.\d{1,2})?$/'],
-            'discountCode' => ['nullable', 'required_with:discountValue,discountExpiry', 'max:64', 'regex:/^[A-Z0-9_-]+$/'],
-            'discountType' => 'required|in:percentage,fixed',
-            'discountValue' => ['nullable', 'required_with:discountCode', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
-            'discountExpiry' => 'nullable|date',
+            'newDiscounts' => 'array|list|max:20',
+            'newDiscounts.*' => 'required|array:key,code,type,value,expires_at',
+            'newDiscounts.*.key' => 'required|uuid|distinct',
+            'newDiscounts.*.code' => ['required', 'string', 'max:64', 'regex:/^[A-Z0-9_-]+$/', 'distinct:strict'],
+            'newDiscounts.*.type' => 'required|in:percentage,fixed',
+            'newDiscounts.*.value' => ['required', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
+            'newDiscounts.*.expires_at' => 'nullable|date',
             'capacity' => 'required|integer|min:1',
             'maxPerOrder' => 'required|integer|min:1|lte:capacity',
             'salesStart' => 'nullable|date',
@@ -206,28 +247,32 @@ new class extends Component
         $priceInCents = ((int) $euros * 100)
             + (int) str_pad($cents, 2, '0', STR_PAD_RIGHT);
 
-        $discountAmount = null;
+        $newCodes = [];
 
-        if ($this->discountCode !== '') {
+        foreach ($this->newDiscounts as $index => $row) {
             [$whole, $fraction] = array_pad(
-                explode('.', $this->discountValue, 2),
-                2,
-                '0'
+                explode('.', (string) $row['value'], 2), 2, '0'
             );
 
-            $discountAmount = ((int) $whole * 100)
+            // Percentage values use basis points; fixed values use minor units.
+            $amount = ((int) $whole * 100)
                 + (int) str_pad($fraction, 2, '0', STR_PAD_RIGHT);
 
-            if (
-                $discountAmount < 1 ||
-                ($this->discountType === 'percentage' && $discountAmount > 10000)
-            ) {
-                $this->addError('discountValue', 'Enter a valid discount amount.');
+            if ($amount < 1 || ($row['type'] === 'percentage' && $amount > 10000)) {
+                $this->addError("newDiscounts.{$index}.value", 'Enter a valid discount amount.');
                 return;
             }
+
+            $newCodes[$index] = [
+                'code' => $row['code'],
+                'type' => $row['type'],
+                'value' => $amount,
+                'is_active' => true,
+                'expires_at' => ($row['expires_at'] ?? null) ?: null,
+            ];
         }
 
-        DB::transaction(function () use ($priceInCents, $discountAmount) {
+        DB::transaction(function () use ($priceInCents, $newCodes) {
 
             $ticket = $this->editingId !== null
                 ? TicketType::query()
@@ -261,20 +306,14 @@ new class extends Component
 
             $ticket->save();
 
-            if ($this->discountCode !== '' && $discountAmount !== null) {
-                if ($ticket->discountCodes()->where('code', $this->discountCode)->exists()) {
+            foreach ($newCodes as $index => $data) {
+                if ($ticket->discountCodes()->where('code', $data['code'])->exists()) {
                     throw \Illuminate\Validation\ValidationException::withMessages([
-                        'discountCode' => 'This discount code already exists for this ticket type.',
+                        "newDiscounts.{$index}.code" => 'This discount code already exists for this ticket type.',
                     ]);
                 }
 
-                $ticket->discountCodes()->create([
-                    'code' => $this->discountCode,
-                    'type' => $this->discountType,
-                    'value' => $discountAmount,
-                    'is_active' => true,
-                    'expires_at' => $this->discountExpiry ?: null,
-                ]);
+                $ticket->discountCodes()->create($data);
             }
 
         }, 3);

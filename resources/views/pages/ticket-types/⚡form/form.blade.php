@@ -167,7 +167,7 @@
 
                     <flux:text size="sm">
                         Optional promotional codes for this ticket type.
-                        Leave blank to save without adding a code.
+                        Add up to 20 new codes, or leave this section empty.
                     </flux:text>
 
                     @foreach ($this->discounts as $discount)
@@ -207,41 +207,41 @@
                         </div>
                     @endforeach
 
-                    <div class="grid gap-4 sm:grid-cols-2">
+                    @foreach ($newDiscounts as $index => $row)
+                        <div wire:key="draft-discount-{{ $row['key'] }}"
+                             class="space-y-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+                            <div class="flex items-center justify-between gap-3">
+                                <flux:heading size="sm">New discount code</flux:heading>
+                                <flux:button type="button" size="sm" variant="ghost"
+                                    icon="trash" aria-label="Remove new discount"
+                                    wire:click="removeDiscount({{ $index }})" />
+                            </div>
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <flux:input label="Code"
+                                    wire:model="newDiscounts.{{ $index }}.code"
+                                    placeholder="EARLYBIRD20" />
+                                <flux:select label="Discount type"
+                                    wire:model.live="newDiscounts.{{ $index }}.type">
+                                    <flux:select.option value="percentage">Percentage</flux:select.option>
+                                    <flux:select.option value="fixed">Fixed amount</flux:select.option>
+                                </flux:select>
+                                <flux:input
+                                    :label="$row['type'] === 'percentage' ? 'Discount (%)' : 'Discount (' . $currency . ')'"
+                                    type="number" min="0.01" step="0.01"
+                                    :max="$row['type'] === 'percentage' ? 100 : 9999999.99"
+                                    wire:model="newDiscounts.{{ $index }}.value" />
+                                <flux:input label="Expires (UTC, optional)" type="datetime-local"
+                                    wire:model="newDiscounts.{{ $index }}.expires_at" />
+                            </div>
+                        </div>
+                    @endforeach
 
-                        <flux:input
-                            label="New discount code"
-                            wire:model="discountCode"
-                            placeholder="EARLYBIRD20"
-                        />
+                    <flux:error name="newDiscounts" />
 
-                        <flux:select
-                            label="Discount type"
-                            wire:model.live="discountType"
-                        >
-                            <flux:select.option value="percentage">
-                                Percentage
-                            </flux:select.option>
-                            <flux:select.option value="fixed">
-                                Fixed amount
-                            </flux:select.option>
-                        </flux:select>
-
-                        <flux:input
-                            :label="$discountType === 'percentage' ? 'Discount (%)' : 'Discount (' . $currency . ')'"
-                            type="number"
-                            min="0.01"
-                            step="0.01"
-                            wire:model="discountValue"
-                        />
-
-                        <flux:input
-                            label="Expires (UTC, optional)"
-                            type="datetime-local"
-                            wire:model="discountExpiry"
-                        />
-
-                    </div>
+                    <flux:button type="button" icon="plus" wire:click="addDiscount"
+                        :disabled="count($newDiscounts) >= 20">
+                        Add discount code
+                    </flux:button>
 
                 </div>
 
@@ -335,12 +335,13 @@
                         {{-- Branded header --}}
 
                         <div class="flex items-center justify-between
-                                    bg-[#e85b3f] px-6 py-5">
+                                    bg-[#e52420] px-6 py-2">
 
-                            <div class="text-4xl font-black
-                                        tracking-tighter">
-                                PLÉ.
-                            </div>
+                            <img
+                                src="{{ asset('images/app-logo.png') }}"
+                                alt="Plé"
+                                class="size-16 object-contain"
+                            />
 
                             <flux:icon.ticket class="size-8" />
 
