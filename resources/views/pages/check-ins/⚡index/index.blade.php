@@ -129,7 +129,9 @@
                         <td class="p-4">
 
                             {{ $checkIn->operator?->name
-                                ?? 'Former staff member' }}
+                                ?? ($checkIn->supabase_operator_id
+                                    ? 'Event Staff'
+                                    : 'Former staff member') }}
 
                         </td>
 
