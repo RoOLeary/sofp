@@ -2,7 +2,7 @@
 
     {{-- Page Header --}}
 
-    <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="ple-page-header">
 
         <div>
             <flux:heading size="xl">Payments</flux:heading>

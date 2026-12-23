@@ -18,6 +18,7 @@ class TicketType extends Model
         'name',
         'description',
         'price',
+        'tax_rate',
         'currency',
         'capacity',
         'max_per_order',
@@ -28,6 +29,7 @@ class TicketType extends Model
 
     protected $casts = [
         'price' => 'integer',
+        'tax_rate' => 'decimal:2',
         'capacity' => 'integer',
         'max_per_order' => 'integer',
         'is_active' => 'boolean',
@@ -38,6 +40,11 @@ class TicketType extends Model
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
+    }
+
+    public function discountCodes(): HasMany
+    {
+        return $this->hasMany(TicketTypeDiscount::class);
     }
 
     public function orderItems(): HasMany

@@ -127,6 +127,15 @@
                         />
 
                         <flux:input
+                            label="Tax rate (%)"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            wire:model.live.debounce.300ms="taxRate"
+                        />
+
+                        <flux:input
                             label="Ticket capacity"
                             type="number"
                             min="1"
@@ -145,6 +154,94 @@
                     <flux:text size="sm">
                         Set the price to zero for free admission.
                     </flux:text>
+
+                </div>
+
+                {{-- Discount codes --}}
+
+                <div class="ple-form-section space-y-5">
+
+                    <flux:heading size="lg">
+                        Discount codes
+                    </flux:heading>
+
+                    <flux:text size="sm">
+                        Optional promotional codes for this ticket type.
+                        Leave blank to save without adding a code.
+                    </flux:text>
+
+                    @foreach ($this->discounts as $discount)
+                        <div
+                            wire:key="discount-{{ $discount->id }}"
+                            class="flex flex-wrap items-center justify-between gap-3
+                                   rounded-lg border border-zinc-200 p-4
+                                   dark:border-zinc-700"
+                        >
+                            <div>
+                                <div class="font-semibold">
+                                    {{ $discount->code }}
+                                </div>
+
+                                <flux:text size="sm">
+                                    {{ $discount->type === 'percentage'
+                                        ? number_format($discount->value / 100, 2) . '%'
+                                        : $currency . ' ' . number_format($discount->value / 100, 2) }}
+                                    discount
+                                </flux:text>
+
+                                @if ($discount->expires_at)
+                                    <flux:text size="sm">
+                                        Expires {{ $discount->expires_at->format('d M Y, H:i') }} UTC
+                                    </flux:text>
+                                @endif
+                            </div>
+
+                            <flux:button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                wire:click="setDiscountActive({{ $discount->id }}, {{ $discount->is_active ? 'false' : 'true' }})"
+                            >
+                                {{ $discount->is_active ? 'Deactivate' : 'Activate' }}
+                            </flux:button>
+                        </div>
+                    @endforeach
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+
+                        <flux:input
+                            label="New discount code"
+                            wire:model="discountCode"
+                            placeholder="EARLYBIRD20"
+                        />
+
+                        <flux:select
+                            label="Discount type"
+                            wire:model.live="discountType"
+                        >
+                            <flux:select.option value="percentage">
+                                Percentage
+                            </flux:select.option>
+                            <flux:select.option value="fixed">
+                                Fixed amount
+                            </flux:select.option>
+                        </flux:select>
+
+                        <flux:input
+                            :label="$discountType === 'percentage' ? 'Discount (%)' : 'Discount (' . $currency . ')'"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            wire:model="discountValue"
+                        />
+
+                        <flux:input
+                            label="Expires (UTC, optional)"
+                            type="datetime-local"
+                            wire:model="discountExpiry"
+                        />
+
+                    </div>
 
                 </div>
 
@@ -303,6 +400,10 @@
 
                             </div>
 
+                        </div>
+
+                        <div class="px-6 pb-4 text-sm text-zinc-400">
+                            Tax rate: {{ $taxRate ?: '0' }}%
                         </div>
 
                         {{-- Perforated divider --}}
