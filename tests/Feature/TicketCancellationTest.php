@@ -2,7 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\AuditLog;
+use App\Models\User;
 use App\Models\Customer;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
+use App\Services\Ticketing\RecordDeletionService;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Gate;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
 use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Order;
@@ -434,4 +444,484 @@ class TicketCancellationTest extends TestCase
             $f['tickets']->first()->fresh()->status
         );
     }
+
+    private function auditStaff(
+        bool $superAdmin = true,
+        bool $verified = true,
+    ): User {
+        $user = User::factory()->create([
+            'email_verified_at' => $verified ? now() : null,
+        ]);
+
+        $role = Role::findOrCreate(
+            $superAdmin ? 'super-admin' : 'admin',
+            'web'
+        );
+
+        $permission = Permission::findOrCreate(
+            'access-admin',
+            'web'
+        );
+
+        $user->assignRole($role);
+        $user->givePermissionTo($permission);
+
+        return $user;
+    }
+
+    private function auditCount(string $action): int
+    {
+        return AuditLog::query()
+            ->where('action', $action)
+            ->count();
+    }
+
+    private function rejectAuditWrites(string $action): void
+    {
+        // Test database only. Never install this in production.
+        $this->assertTrue(app()->environment('testing'));
+
+        $this->assertSame(
+            'ticket_cancellation_test',
+            DB::getDefaultConnection()
+        );
+
+        $this->assertSame(
+            ':memory:',
+            DB::connection()->getDatabaseName()
+        );
+
+        $this->assertContains($action, [
+            'ticket.redeemed',
+            'order.cancelled',
+            'order.deleted',
+        ]);
+
+        DB::unprepared("
+            CREATE TRIGGER reject_test_audit_write
+            BEFORE INSERT ON audit_logs
+            WHEN NEW.action = '{$action}'
+            BEGIN
+                SELECT RAISE(ABORT, 'Forced audit write failure');
+            END;
+        ");
+    }
+
+    public function test_cancellation_audit_is_idempotent(): void
+    {
+        $f = $this->fixture();
+
+        $this->authenticate($f['userId']);
+
+        $ticket = $f['tickets']->first();
+
+        $this->cancel($ticket)->assertOk();
+
+        $this->cancel($ticket)
+            ->assertOk()
+            ->assertJsonPath('data.already_cancelled', true);
+
+        $this->assertSame(
+            1,
+            $this->auditCount('ticket.cancelled')
+        );
+
+        $this->assertSame(
+            1,
+            $this->auditCount('order.cancelled')
+        );
+
+        $entry = AuditLog::where(
+            'action', 'ticket.cancelled'
+        )->firstOrFail();
+
+        $this->assertSame(
+            $f['userId'],
+            $entry->actor_id
+        );
+
+        $this->assertSame(
+            (string) $ticket->id,
+            $entry->subject_id
+        );
+
+        $this->assertStringNotContainsString(
+            $ticket->qr_token,
+            $entry->toJson()
+        );
+
+        $this->assertStringNotContainsString(
+            $f['customer']->email,
+            $entry->toJson()
+        );
+    }
+
+    public function test_unauthorised_cancellation_creates_no_audit(): void
+    {
+        $f = $this->fixture();
+
+        $this->authenticate((string) Str::uuid());
+
+        $this->cancel($f['tickets']->first())
+            ->assertNotFound();
+
+        $this->assertSame(
+            0,
+            $this->auditCount('ticket.cancelled')
+        );
+
+        $this->assertSame(
+            0,
+            $this->auditCount('order.cancelled')
+        );
+
+        $this->assertSame(
+            'valid',
+            $f['tickets']->first()->fresh()->status
+        );
+    }
+
+    public function test_redemption_audit_is_not_duplicated(): void
+    {
+        $f = $this->fixture();
+
+        $ticket = $f['tickets']->first();
+        $operator = (string) Str::uuid();
+
+        $service = app(RedemptionService::class);
+
+        $first = $service->redeemForMobile(
+            $f['event']->id,
+            $ticket->qr_token,
+            $operator,
+            'camera'
+        );
+
+        $second = $service->redeemForMobile(
+            $f['event']->id,
+            $ticket->qr_token,
+            $operator,
+            'camera'
+        );
+
+        $this->assertTrue($first['ok']);
+        $this->assertFalse($second['ok']);
+        $this->assertSame(
+            'already_redeemed',
+            $second['code']
+        );
+
+        $this->assertDatabaseCount('check_ins', 1);
+
+        $this->assertSame(
+            1,
+            $this->auditCount('ticket.redeemed')
+        );
+
+        $entry = AuditLog::where(
+            'action', 'ticket.redeemed'
+        )->firstOrFail();
+
+        $this->assertSame($operator, $entry->actor_id);
+
+        $this->assertStringNotContainsString(
+            $ticket->qr_token,
+            $entry->toJson()
+        );
+    }
+
+    public function test_audit_failure_rolls_back_redemption(): void
+    {
+        $f = $this->fixture();
+
+        $ticket = $f['tickets']->first();
+
+        $this->rejectAuditWrites('ticket.redeemed');
+
+        try {
+            app(RedemptionService::class)->redeemForMobile(
+                $f['event']->id,
+                $ticket->qr_token,
+                (string) Str::uuid(),
+                'camera'
+            );
+
+            $this->fail('Expected audit write failure.');
+        } catch (QueryException $exception) {
+            $this->assertStringContainsString(
+                'Forced audit write failure',
+                $exception->getMessage()
+            );
+        }
+
+        $ticket->refresh();
+
+        $this->assertSame('valid', $ticket->status);
+        $this->assertNull($ticket->redeemed_at);
+        $this->assertDatabaseCount('check_ins', 0);
+
+        $this->assertSame(
+            0,
+            $this->auditCount('ticket.redeemed')
+        );
+    }
+
+    public function test_failed_order_audit_rolls_back_cancellation(): void
+    {
+        $f = $this->fixture();
+
+        $this->authenticate($f['userId']);
+
+        $this->rejectAuditWrites('order.cancelled');
+
+        $this->withoutExceptionHandling();
+
+        try {
+            $this->cancel($f['tickets']->first());
+
+            $this->fail('Expected audit write failure.');
+        } catch (QueryException $exception) {
+            $this->assertStringContainsString(
+                'Forced audit write failure',
+                $exception->getMessage()
+            );
+        }
+
+        $ticket = $f['tickets']->first()->fresh();
+        $order = $f['order']->fresh();
+
+        $this->assertSame('valid', $ticket->status);
+        $this->assertNull($ticket->cancelled_at);
+
+        $this->assertSame('confirmed', $order->status);
+        $this->assertNull($order->cancelled_at);
+
+        $this->assertSame(
+            0,
+            $this->auditCount('ticket.cancelled')
+        );
+
+        $this->assertSame(
+            0,
+            $this->auditCount('order.cancelled')
+        );
+    }
+
+    public function test_audit_history_survives_record_deletion(): void
+    {
+        $f = $this->fixture();
+
+        $ticket = $f['tickets']->first();
+
+        $result = app(RedemptionService::class)->redeemForMobile(
+            $f['event']->id,
+            $ticket->qr_token,
+            (string) Str::uuid(),
+            'camera'
+        );
+
+        $this->assertTrue($result['ok']);
+
+        $staff = $this->auditStaff();
+
+        $this->actingAs($staff);
+
+        $service = app(RecordDeletionService::class);
+
+        $service->deleteOrder($f['order']->id);
+        $service->deleteCustomer($f['customer']->id);
+
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseCount('order_items', 0);
+        $this->assertDatabaseCount('tickets', 0);
+        $this->assertDatabaseCount('check_ins', 0);
+        $this->assertDatabaseCount('customers', 0);
+
+        $this->assertSame(
+            1,
+            $this->auditCount('ticket.redeemed')
+        );
+
+        $this->assertSame(
+            1,
+            $this->auditCount('order.deleted')
+        );
+
+        $this->assertSame(
+            1,
+            $this->auditCount('customer.deleted')
+        );
+
+        $entry = AuditLog::where(
+            'action', 'order.deleted'
+        )->firstOrFail();
+
+        $this->assertSame(
+            (string) $staff->id,
+            $entry->actor_id
+        );
+
+        $this->assertSame(
+            1,
+            $entry->metadata['deleted_tickets']
+        );
+
+        $this->assertSame(
+            1,
+            $entry->metadata['deleted_check_ins']
+        );
+
+        $this->assertStringNotContainsString(
+            $ticket->qr_token,
+            $entry->toJson()
+        );
+    }
+
+    public function test_audit_failure_rolls_back_order_deletion(): void
+    {
+        $f = $this->fixture();
+
+        $this->actingAs($this->auditStaff());
+
+        $this->rejectAuditWrites('order.deleted');
+
+        try {
+            app(RecordDeletionService::class)
+                ->deleteOrder($f['order']->id);
+
+            $this->fail('Expected audit write failure.');
+        } catch (QueryException $exception) {
+            $this->assertStringContainsString(
+                'Forced audit write failure',
+                $exception->getMessage()
+            );
+        }
+
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertDatabaseCount('order_items', 1);
+        $this->assertDatabaseCount('tickets', 1);
+        $this->assertDatabaseCount('customers', 1);
+
+        $this->assertSame(
+            0,
+            $this->auditCount('order.deleted')
+        );
+    }
+
+    public function test_regular_admin_cannot_delete_order(): void
+    {
+        $f = $this->fixture();
+
+        $this->actingAs($this->auditStaff(false));
+
+        try {
+            app(RecordDeletionService::class)
+                ->deleteOrder($f['order']->id);
+
+            $this->fail('Expected authorisation failure.');
+        } catch (AuthorizationException $exception) {
+            $this->assertDatabaseCount('orders', 1);
+            $this->assertDatabaseCount('tickets', 1);
+
+            $this->assertSame(
+                0,
+                $this->auditCount('order.deleted')
+            );
+        }
+    }
+
+    public function test_audit_dashboard_requires_verified_super_admin(): void
+    {
+        $normalAdmin = $this->auditStaff(false);
+        $superAdmin = $this->auditStaff();
+        $unverifiedAdmin = $this->auditStaff(true, false);
+
+        $this->assertFalse(
+            Gate::forUser($normalAdmin)
+                ->allows('access-audit-log')
+        );
+
+        $this->assertFalse(
+            Gate::forUser($unverifiedAdmin)
+                ->allows('access-audit-log')
+        );
+
+        $this->assertTrue(
+            Gate::forUser($superAdmin)
+                ->allows('access-audit-log')
+        );
+
+        $this->actingAs($normalAdmin)
+            ->get('/admin/audit-logs')
+            ->assertForbidden();
+
+        $this->withoutVite();
+
+        $this->actingAs($superAdmin)
+            ->get('/admin/audit-logs')
+            ->assertOk();
+    }
+
+    public function test_staff_role_changes_are_audited(): void
+    {
+        $operator = $this->auditStaff();
+        $staff = $this->auditStaff(false);
+
+        $actor = AuditActor::staff($operator);
+
+        $previousRoles = $staff->getRoleNames()->all();
+
+        $role = Role::findOrCreate('check-in', 'web');
+
+        $staff->syncRoles([$role]);
+
+        app(AuditService::class)->recordStaffSaved(
+            $actor,
+            $staff,
+            false,
+            $previousRoles,
+            true,
+            ['password', 'email'],
+            false,
+        );
+
+        $entry = AuditLog::where(
+            'action', 'staff.role_changed'
+        )->firstOrFail();
+
+        $this->assertSame(
+            'administration',
+            $entry->category
+        );
+
+        $this->assertSame(
+            ['admin'],
+            $entry->old_values['roles']
+        );
+
+        $this->assertSame(
+            ['check-in'],
+            $entry->new_values['roles']
+        );
+
+        $updated = AuditLog::where(
+            'action', 'staff.updated'
+        )->firstOrFail();
+
+        $this->assertSame(
+            ['password', 'email'],
+            $updated->metadata['changed_fields']
+        );
+
+        $this->assertStringNotContainsString(
+            $staff->email,
+            $updated->toJson()
+        );
+
+        $this->assertStringNotContainsString(
+            $staff->password,
+            $updated->toJson()
+        );
+    }
+
 }

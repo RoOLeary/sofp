@@ -28,6 +28,8 @@ class ReportingService
             'orders' => (clone $orders)->count(),
             'customers' => (clone $orders)->distinct()->count('customer_id'),
             'issued' => $issued,
+            'cancelled' => (clone $tickets)
+                ->where('status', 'cancelled')->count(),
             'valid' => (clone $tickets)->where('status','valid')->count(),
             'redeemed' => $redeemed,
             'check_ins' => $checkIns->count(),
