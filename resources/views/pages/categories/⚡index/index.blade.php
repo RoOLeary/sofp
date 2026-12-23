@@ -21,8 +21,7 @@
 
     <form
         wire:submit="save"
-        class="max-w-3xl space-y-4 rounded-xl border
-               border-zinc-200 p-6 dark:border-zinc-700"
+        class="space-y-4 p-5 rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
     >
 
         <flux:heading size="lg">
@@ -73,17 +72,20 @@
 
     </form>
 
-    <div class="overflow-x-auto rounded-xl border
-                border-zinc-200 dark:border-zinc-700">
+    <section class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+        <div class="border-b border-zinc-200 p-4 dark:border-zinc-700">
+            <flux:heading size="lg">Categories</flux:heading>
+        </div>
+        <div class="overflow-x-auto">
 
         <table class="w-full text-left text-sm">
 
-            <thead class="bg-zinc-50 dark:bg-zinc-800">
+            <thead class="bg-zinc-50 dark:bg-zinc-900">
                 <tr>
                     <th class="p-4">Name</th>
                     <th class="p-4">Slug</th>
                     <th class="p-4">Events</th>
-                    <th class="p-4"></th>
+                    <th class="p-4 text-right">Actions</th>
                 </tr>
             </thead>
 
@@ -91,18 +93,28 @@
 
                 @forelse ($this->categories as $category)
 
-                    <tr wire:key="category-{{ $category->id }}">
+                    <tr wire:key="category-{{ $category->id }}" class="transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/60">
 
                         <td class="p-4 font-medium">
-                            {{ $category->name }}
+                            <div class="flex items-center gap-3">
+                                <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#e85b3f]/10 text-[#e85b3f]">
+                                    <flux:icon.tag class="size-5" />
+                                </div>
+                                <div>
+                                    <div>{{ $category->name }}</div>
+                                    @if ($category->description)
+                                        <flux:text size="sm" class="max-w-xs line-clamp-2">{{ $category->description }}</flux:text>
+                                    @endif
+                                </div>
+                            </div>
                         </td>
 
                         <td class="p-4">
-                            {{ $category->slug }}
+                            <code class="rounded bg-zinc-100 px-2 py-1 text-xs dark:bg-zinc-800">{{ $category->slug }}</code>
                         </td>
 
                         <td class="p-4">
-                            {{ $category->events_count }}
+                            <flux:badge size="sm">{{ $category->events_count }}</flux:badge>
                         </td>
 
                         <td class="p-4">
@@ -122,6 +134,7 @@
                                     size="sm"
                                     variant="ghost"
                                     icon="trash"
+                                    aria-label="Delete category"
                                     wire:confirm="Delete this category?"
                                     wire:click="delete({{ $category->id }})"
                                 />
@@ -137,6 +150,7 @@
                     <tr>
                         <td colspan="4"
                             class="p-12 text-center text-zinc-500">
+                            <flux:icon.tag class="mx-auto mb-2 size-8 text-zinc-400" />
                             No categories have been created.
                         </td>
                     </tr>
@@ -147,6 +161,7 @@
 
         </table>
 
-    </div>
+        </div>
+    </section>
 
 </div>

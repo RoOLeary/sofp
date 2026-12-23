@@ -53,20 +53,19 @@
 
     {{-- Event identity --}}
 
-    <section class="overflow-hidden rounded-xl border
-                    border-zinc-200 dark:border-zinc-700">
+    <section class="rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900 overflow-hidden {{ $event->image_url ? 'grid lg:grid-cols-[minmax(0,320px)_1fr]' : '' }}">
 
         @if ($event->image_url)
 
             <img
                 src="{{ $event->image_url }}"
                 alt="{{ $event->title }}"
-                class="h-52 w-full object-cover md:h-64"
+                class="h-48 w-full object-cover lg:h-full lg:max-h-96"
             />
 
         @endif
 
-        <div class="space-y-4 p-6">
+        <div class="min-w-0 space-y-4 p-5 sm:p-6">
 
             <div class="flex flex-wrap items-center gap-3">
 
@@ -153,7 +152,7 @@
             </flux:text>
         </div>
 
-        <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
 
             @foreach ([
                 'Confirmed orders' => [
@@ -178,10 +177,9 @@
                 ],
             ] as $label => $metric)
 
-                <div class="rounded-xl border border-zinc-200
-                            p-5 dark:border-zinc-700">
+                <div class="ple-stat min-w-0 p-4 sm:p-5">
 
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
 
                         <flux:text size="sm">
                             {{ $label }}
@@ -194,8 +192,7 @@
 
                     </div>
 
-                    <div class="mt-3 text-3xl font-semibold
-                                tabular-nums">
+                    <div class="mt-3 text-3xl font-semibold tabular-nums">
 
                         {{ number_format($metric['value']) }}
 
@@ -213,7 +210,7 @@
 
     <div class="grid gap-4 lg:grid-cols-2">
 
-        <section class="ple-form-section space-y-4">
+        <section class="ple-panel p-5 space-y-4">
 
             <div class="flex items-center justify-between gap-3">
 
@@ -273,7 +270,7 @@
 
         </section>
 
-        <section class="ple-form-section space-y-4">
+        <section class="ple-panel p-5 space-y-4">
 
             <div class="flex items-center justify-between gap-3">
 
@@ -330,7 +327,7 @@
 
     {{-- Ticket inventory --}}
 
-    <section class="ple-form-section space-y-5">
+    <section class="ple-panel p-5 space-y-5">
 
         <div class="flex flex-wrap items-center justify-between gap-3">
 
@@ -352,10 +349,10 @@
 
         </div>
 
+        <div class="grid gap-3 xl:grid-cols-2">
         @forelse ($data['ticketTypes'] as $type)
 
-            <div class="rounded-xl border border-zinc-200
-                        p-4 dark:border-zinc-700">
+            <div class="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
 
                 <div class="flex flex-wrap items-center
                             justify-between gap-3">
@@ -391,7 +388,7 @@
 
                 </div>
 
-                <div class="mt-4 grid grid-cols-3 gap-3
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3
                             border-t border-zinc-200 pt-4
                             dark:border-zinc-700">
 
@@ -422,7 +419,7 @@
 
         @empty
 
-            <div class="rounded-xl border border-dashed
+            <div class="col-span-full rounded-xl border border-dashed
                         border-zinc-300 p-8 text-center
                         dark:border-zinc-700">
 
@@ -435,6 +432,7 @@
             </div>
 
         @endforelse
+        </div>
 
         <flux:text size="sm">
             Remaining capacity respects both ticket-type and
@@ -446,7 +444,7 @@
 
     {{-- Programme --}}
 
-    <section class="ple-form-section space-y-5">
+    <section class="ple-panel p-5 space-y-5">
 
         <flux:heading size="lg">
             Programme
@@ -454,10 +452,9 @@
 
         <div class="grid grid-cols-2 gap-4">
 
-            <div class="rounded-xl border border-zinc-200
-                        p-4 dark:border-zinc-700">
+            <div class="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
 
-                <flux:text>Talks & sessions</flux:text>
+                <div class="flex items-center justify-between gap-2"><flux:text>Talks & sessions</flux:text><flux:icon.calendar-days class="size-5 text-zinc-400" /></div>
 
                 <div class="mt-2 text-3xl font-semibold">
                     {{ $data['talkCount'] }}
@@ -465,10 +462,9 @@
 
             </div>
 
-            <div class="rounded-xl border border-zinc-200
-                        p-4 dark:border-zinc-700">
+            <div class="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
 
-                <flux:text>Speakers</flux:text>
+                <div class="flex items-center justify-between gap-2"><flux:text>Speakers</flux:text><flux:icon.users class="size-5 text-zinc-400" /></div>
 
                 <div class="mt-2 text-3xl font-semibold">
                     {{ $data['speakerCount'] }}
@@ -527,14 +523,14 @@
 
             <flux:separator />
 
-            <div class="flex flex-wrap gap-4">
+            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
 
                 @foreach ($data['speakers'] as $speaker)
 
                     <a
                         href="{{ route('admin.speakers.edit', $speaker) }}"
                         wire:navigate
-                        class="flex items-center gap-2"
+                        class="flex min-w-0 items-center gap-3 rounded-lg border border-zinc-200 p-3 transition hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
                     >
 
                         @if ($speaker->image_url)
@@ -554,7 +550,7 @@
 
                         @endif
 
-                        <span class="text-sm font-medium">
+                        <span class="min-w-0 break-words text-sm font-medium">
                             {{ $speaker->name }}
                         </span>
 

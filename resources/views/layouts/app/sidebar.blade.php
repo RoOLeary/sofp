@@ -21,9 +21,24 @@
                 <x-app-logo
                     :sidebar="true"
                     href="{{ route('dashboard') }}"
-                    class="in-data-flux-sidebar-collapsed-desktop:hidden w-15 h-10"
+                    class="w-15 h-10
+    in-data-flux-sidebar-collapsed-desktop:w-10
+    in-data-flux-sidebar-collapsed-desktop:h-auto
+    shrink-0"
                     wire:navigate
                 />
+
+                <a
+                href="{{ route('dashboard') }}"
+                wire:navigate
+                aria-label="Plé dashboard" data-ple-collapsed-brand
+                class="hidden
+                    in-data-flux-sidebar-collapsed-desktop:flex
+                    size-10 shrink-0 items-center justify-center
+                    text-2xl font-black tracking-tighter text-[#e85b3f]"
+            >
+                P.
+            </a>
 
                 <flux:sidebar.collapse
                     class="in-data-flux-sidebar-on-desktop:not-in-data-flux-sidebar-collapsed-desktop:-mr-2"

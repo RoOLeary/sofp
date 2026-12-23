@@ -2,30 +2,157 @@
 
     {{-- Header --}}
 
-    <div>
-
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
         <flux:heading size="xl">
             Orders
         </flux:heading>
 
         <flux:text>
-            Local manual registrations and simulated purchases.
+            Review orders, customers and issued tickets.
         </flux:text>
-
+        </div>
+        <a href="#manual-order" class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800">
+            <flux:icon.plus class="size-4" />
+            Create manual order
+        </a>
     </div>
+
+    {{-- Orders table --}}
+
+    <section class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 p-4 dark:border-zinc-700">
+            <flux:heading size="lg">Order history</flux:heading>
+            <flux:text size="sm">{{ number_format($this->orders->count()) }} on this page</flux:text>
+        </div>
+        <div class="overflow-x-auto">
+
+        <table class="w-full text-left text-sm">
+
+            <thead class="bg-zinc-50 dark:bg-zinc-900">
+
+                <tr>
+                    <th class="p-4">Reference</th>
+                    <th class="p-4">Customer</th>
+                    <th class="p-4">Event</th>
+                    <th class="p-4">Tickets</th>
+                    <th class="p-4">Total</th>
+                    <th class="p-4">Payment</th>
+                    <th class="p-4 text-right">Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody class="divide-y divide-zinc-200
+                          dark:divide-zinc-700">
+
+                @forelse ($this->orders as $order)
+
+                    <tr
+                        wire:key="order-{{ $order->id }}"
+                        class="hover:bg-zinc-50
+                               dark:hover:bg-zinc-800"
+                    >
+
+                        <td class="p-4 font-medium">
+
+                            <a
+                                wire:navigate
+                                class="hover:underline"
+                                href="{{ route('admin.orders.show', $order) }}"
+                            >
+                                {{ $order->reference }}
+                            </a>
+                            <flux:text size="sm">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</flux:text>
+
+                        </td>
+
+                        <td class="p-4">
+                            <div class="font-medium">{{ $order->buyer_name }}</div>
+                            <flux:text size="sm">{{ $order->buyer_email }}</flux:text>
+                        </td>
+
+                        <td class="p-4">
+                            {{ $order->event->title }}
+                        </td>
+
+                        <td class="p-4">
+                            {{ $order->tickets_count }}
+                        </td>
+
+                        <td class="whitespace-nowrap p-4 font-medium">
+
+                            {{ $order->currency }}
+                            {{ number_format($order->total / 100, 2) }}
+
+                        </td>
+
+                        <td class="p-4">
+
+                            <flux:badge
+                                :color="match ($order->payment_status) {
+                                    'simulated' => 'amber',
+                                    'paid' => 'green',
+                                    'failed' => 'red',
+                                    default => 'zinc',
+                                }"
+                            >
+
+                                {{ ucfirst(str_replace(
+                                    '_',
+                                    ' ',
+                                    $order->payment_status
+                                )) }}
+
+                            </flux:badge>
+
+                        </td>
+                        <td class="p-4 text-right">
+                            <flux:button size="sm" icon="chevron-right" :href="route('admin.orders.show', $order)" wire:navigate>View</flux:button>
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="p-8 text-center text-zinc-500">
+
+                            <flux:icon.shopping-bag class="mx-auto mb-2 size-8 text-zinc-400" />
+                            No orders yet.
+
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+        </div>
+        <div class="border-t border-zinc-200 p-4 dark:border-zinc-700">
+            {{ $this->orders->links() }}
+        </div>
+    </section>
 
     {{-- Manual order creation --}}
 
     <form
         wire:submit="save"
-        class="max-w-3xl space-y-5 rounded-xl border
-               border-zinc-200 p-6 dark:border-zinc-700"
+        id="manual-order"
+        class="scroll-mt-6 space-y-5 p-6 rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
     >
 
         <flux:heading size="lg">
             Create manual order
         </flux:heading>
+        <flux:text size="sm">Manual registrations. Simulated payments do not collect money.</flux:text>
 
+        <div class="grid gap-4 lg:grid-cols-2">
         {{-- Customer --}}
 
         <flux:select
@@ -103,6 +230,8 @@
             wire:model.live.debounce.300ms="quantity"
         />
 
+        </div>
+
         {{-- Estimated order value --}}
 
         @if ($this->selectedType)
@@ -169,112 +298,5 @@
         </flux:button>
 
     </form>
-
-    {{-- Orders table --}}
-
-    <div class="overflow-x-auto rounded-xl border
-                border-zinc-200 dark:border-zinc-700">
-
-        <table class="w-full text-left text-sm">
-
-            <thead class="bg-zinc-50 dark:bg-zinc-800">
-
-                <tr>
-                    <th class="p-4">Reference</th>
-                    <th class="p-4">Customer</th>
-                    <th class="p-4">Event</th>
-                    <th class="p-4">Tickets</th>
-                    <th class="p-4">Total</th>
-                    <th class="p-4">Payment</th>
-                </tr>
-
-            </thead>
-
-            <tbody class="divide-y divide-zinc-200
-                          dark:divide-zinc-700">
-
-                @forelse ($this->orders as $order)
-
-                    <tr
-                        wire:key="order-{{ $order->id }}"
-                        class="hover:bg-zinc-50
-                               dark:hover:bg-zinc-800"
-                    >
-
-                        <td class="p-4 font-medium">
-
-                            <a
-                                wire:navigate
-                                class="hover:underline"
-                                href="{{ route('admin.orders.show', $order) }}"
-                            >
-                                {{ $order->reference }}
-                            </a>
-
-                        </td>
-
-                        <td class="p-4">
-                            {{ $order->buyer_name }}
-                        </td>
-
-                        <td class="p-4">
-                            {{ $order->event->title }}
-                        </td>
-
-                        <td class="p-4">
-                            {{ $order->tickets_count }}
-                        </td>
-
-                        <td class="whitespace-nowrap p-4 font-medium">
-
-                            {{ $order->currency }}
-                            {{ number_format($order->total / 100, 2) }}
-
-                        </td>
-
-                        <td class="p-4">
-
-                            <flux:badge
-                                :color="$order->payment_status === 'simulated'
-                                    ? 'amber'
-                                    : 'zinc'"
-                            >
-
-                                {{ ucfirst(str_replace(
-                                    '_',
-                                    ' ',
-                                    $order->payment_status
-                                )) }}
-
-                            </flux:badge>
-
-                        </td>
-
-                    </tr>
-
-                @empty
-
-                    <tr>
-
-                        <td colspan="6"
-                            class="p-8 text-center text-zinc-500">
-
-                            No orders yet.
-
-                        </td>
-
-                    </tr>
-
-                @endforelse
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    {{-- Pagination --}}
-
-    {{ $this->orders->links() }}
 
 </div>
