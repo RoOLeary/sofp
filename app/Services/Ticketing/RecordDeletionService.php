@@ -8,6 +8,10 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Ticket;
 use App\Models\CheckIn;
+use App\Models\User;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
+use RuntimeException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
@@ -40,9 +44,14 @@ class RecordDeletionService
     {
         Gate::authorize('delete-ticketing-records');
 
+        $operator = auth()->user();
+        abort_unless($operator instanceof User, 403);
+
+        $actor = AuditActor::staff($operator);
+
         $eventId = Order::findOrFail($orderId)->event_id;
 
-        $deleted = DB::transaction(function () use ($orderId, $eventId) {
+        $deleted = DB::transaction(function () use ($orderId, $eventId, $actor) {
             // Maintain the existing event-first locking convention.
             Event::query()->lockForUpdate()->findOrFail($eventId);
 
@@ -88,14 +97,31 @@ class RecordDeletionService
                 (clone $items)->select('id')
             );
 
-            CheckIn::whereIn(
+            $deletedCheckIns = CheckIn::whereIn(
                 'ticket_id',
                 (clone $tickets)->select('id')
             )->delete();
 
-            $tickets->delete();
-            $items->delete();
-            $order->delete();
+            $deletedTickets = $tickets->delete();
+            $deletedItems = $items->delete();
+
+            if ($order->delete() !== true) {
+                throw new RuntimeException(
+                    'Order deletion failed.'
+                );
+            }
+
+            $counts = [
+                'items' => $deletedItems,
+                'tickets' => $deletedTickets,
+                'check_ins' => $deletedCheckIns,
+            ];
+
+            app(AuditService::class)->recordOrderDeleted(
+                $actor,
+                $order,
+                $counts,
+            );
 
             return $counts;
         }, 3);
@@ -111,7 +137,12 @@ class RecordDeletionService
     {
         Gate::authorize('delete-ticketing-records');
 
-        DB::transaction(function () use ($customerId) {
+        $operator = auth()->user();
+        abort_unless($operator instanceof User, 403);
+
+        $actor = AuditActor::staff($operator);
+
+        DB::transaction(function () use ($customerId, $actor) {
             $customer = Customer::query()
                 ->lockForUpdate()
                 ->findOrFail($customerId);
@@ -122,7 +153,16 @@ class RecordDeletionService
                 ]);
             }
 
-            $customer->delete();
+            if ($customer->delete() !== true) {
+                throw new RuntimeException(
+                    'Customer deletion failed.'
+                );
+            }
+
+            app(AuditService::class)->recordCustomerDeleted(
+                $actor,
+                $customer,
+            );
         }, 3);
 
         Log::notice('Customer permanently deleted', [

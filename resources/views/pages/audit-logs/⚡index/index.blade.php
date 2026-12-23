@@ -195,6 +195,7 @@
                                     {{ $entry->actor_name ?? match ($entry->actor_type) {
                                         'supabase_user' => 'App user',
                                         'laravel_staff' => 'Staff member',
+                                        'anonymous' => 'Unauthenticated',
                                         default => 'System',
                                     } }}
                                 </div>

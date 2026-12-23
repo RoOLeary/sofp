@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -36,7 +38,33 @@ new class extends Component
                 'This account cannot be deleted.'
             );
 
-            $user->delete();
+            $operator = User::query()->findOrFail(auth()->id());
+
+            abort_unless(
+                $operator->hasVerifiedEmail()
+                && $operator->hasRole('super-admin')
+                && Gate::forUser($operator)->allows('manage-staff-users'),
+                403
+            );
+
+            $actor = AuditActor::staff($operator);
+
+            $formerRoles = $user->getRoleNames()
+                ->sort()->values()->all();
+
+            $staffId = (int) $user->id;
+
+            if (!$user->delete()) {
+                throw new \\RuntimeException(
+                    'Unable to delete staff account.'
+                );
+            }
+
+            app(AuditService::class)->recordStaffDeleted(
+                $actor,
+                $staffId,
+                $formerRoles,
+            );
         });
 
         \Illuminate\Support\Facades\Log::notice(

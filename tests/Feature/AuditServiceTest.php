@@ -215,4 +215,78 @@ class AuditServiceTest extends TestCase
 
         $this->assertSame($requestId, $entry->request_id);
     }
+
+    public function test_records_authentication_events(): void
+    {
+        config(['fortify.guard' => 'web']);
+
+        $user = new User();
+
+        $user->forceFill([
+            'id' => 42,
+            'name' => 'Test Staff Member',
+        ]);
+
+        event(new \Illuminate\Auth\Events\Login(
+            'web', $user, false
+        ));
+
+        event(new \Illuminate\Auth\Events\Logout(
+            'web', $user
+        ));
+
+        $this->assertSame(
+            ['auth.login', 'auth.logout'],
+            AuditLog::orderBy('id')->pluck('action')->all()
+        );
+
+        $this->assertSame(
+            '42',
+            AuditLog::first()->actor_id
+        );
+    }
+
+    public function test_failed_login_does_not_store_credentials(): void
+    {
+        config(['fortify.guard' => 'web']);
+
+        event(new \Illuminate\Auth\Events\Failed(
+            'web',
+            null,
+            [
+                'email' => 'test@example.test',
+                'password' => 'synthetic-test-password',
+            ]
+        ));
+
+        $entry = AuditLog::firstOrFail();
+
+        $this->assertSame('auth.login_failed', $entry->action);
+        $this->assertSame('failure', $entry->outcome);
+        $this->assertSame('anonymous', $entry->actor_type);
+        $this->assertNull($entry->actor_id);
+        $this->assertNull($entry->metadata);
+
+        $this->assertStringNotContainsString(
+            'synthetic-test-password',
+            $entry->toJson()
+        );
+
+        $this->assertStringNotContainsString(
+            'test@example.test',
+            $entry->toJson()
+        );
+    }
+
+    public function test_ignores_other_authentication_guards(): void
+    {
+        config(['fortify.guard' => 'web']);
+
+        event(new \Illuminate\Auth\Events\Failed(
+            'other-guard', null, []
+        ));
+
+        $this->assertSame(0, AuditLog::count());
+    }
+
 }

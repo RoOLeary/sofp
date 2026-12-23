@@ -2,6 +2,8 @@
 
 
 use App\Models\User;
+use App\Services\Audit\AuditActor;
+use App\Services\Audit\AuditService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
@@ -172,7 +174,38 @@ new class extends Component
             }
         }
         try {
-            [$this->staff, $manuallyVerified] = DB::transaction(function () use ($validated, $staff, $editingSelf, $newAvatarPath) {
+            [$this->staff, $manuallyVerified] = DB::transaction(function () use ($validated, $staff, $editingSelf, $newAvatarPath, $creating) {
+
+                $operator = User::query()->findOrFail(auth()->id());
+
+                abort_unless(
+                    $operator->hasVerifiedEmail()
+                    && $operator->hasRole('super-admin')
+                    && Gate::forUser($operator)->allows('manage-staff-users'),
+                    403
+                );
+
+                if ($staff->exists) {
+                    $staff = User::query()
+                        ->lockForUpdate()
+                        ->findOrFail($staff->id);
+
+                    abort_if(
+                        $staff->hasRole('super-admin')
+                        && (string) $staff->id !== (string) $operator->id,
+                        403
+                    );
+                }
+
+                $actor = AuditActor::staff($operator);
+
+                $previousRoles = $staff->exists
+                    ? $staff->getRoleNames()->sort()->values()->all()
+                    : [];
+
+                $previouslyVerified = $staff->exists
+                    && $staff->hasVerifiedEmail();
+
                 $staff->name = $validated['name'];
                 // Changing an address must not transfer its verified status.
                 if (!$editingSelf && $staff->email !== $validated['email']) {
@@ -188,6 +221,21 @@ new class extends Component
                 } elseif ($this->removeAvatar) {
                     $staff->avatar_path = null;
                 }
+                // Record field names only, never raw credentials or values.
+
+                $changedFields = [];
+
+                foreach ([
+                    'name' => 'name',
+                    'email' => 'email',
+                    'password' => 'password',
+                    'avatar_path' => 'avatar',
+                ] as $attribute => $label) {
+                    if ($staff->isDirty($attribute)) {
+                        $changedFields[] = $label;
+                    }
+                }
+
                 if (!$staff->save()) {
                     throw new \RuntimeException('Unable to save the user.');
                 }
@@ -202,6 +250,16 @@ new class extends Component
                     }
                     $manuallyVerified = true;
                 }
+
+                app(AuditService::class)->recordStaffSaved(
+                    $actor,
+                    $staff,
+                    $creating,
+                    $previousRoles,
+                    $previouslyVerified,
+                    $changedFields,
+                    $manuallyVerified,
+                );
 
                 return [$staff, $manuallyVerified];
             });
