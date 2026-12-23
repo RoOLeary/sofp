@@ -16,7 +16,9 @@
 
     {{-- Event filter --}}
 
-    <div class="max-w-2xl">
+    <div class="flex flex-wrap items-end gap-4">
+
+        <div class="w-full max-w-2xl flex-1">
 
         <flux:select
             label="Event"
@@ -36,6 +38,30 @@
             @endforeach
 
         </flux:select>
+
+        </div>
+
+        <form
+            method="POST"
+            action="{{ route('admin.reports.export') }}"
+        >
+            @csrf
+
+            <input
+                type="hidden"
+                name="event_id"
+                value="{{ $eventId }}"
+            >
+
+            <flux:button
+                type="submit"
+                icon="arrow-down-tray"
+                wire:loading.attr="disabled"
+            >
+                Download CSV
+            </flux:button>
+
+        </form>
 
     </div>
 

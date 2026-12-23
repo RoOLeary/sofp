@@ -137,6 +137,16 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/reports', 'pages::reports.index')
             ->name('reports.index');
 
+        Route::post(
+            '/reports/export',
+            \App\Http\Controllers\ReportExportController::class
+        )
+            ->middleware([
+                'can:access-ticketing-demo',
+                'throttle:10,1',
+            ])
+            ->name('reports.export');
+
         // Audit log — super-admin only
 
         Route::livewire('/audit-logs', 'pages::audit-logs.index')

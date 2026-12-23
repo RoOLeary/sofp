@@ -70,6 +70,7 @@ class ReportingService
 
                 return [
                     'id' => $type->id,
+                    'event_id' => $type->event_id,
                     'event' => $type->event->title,
                     'name' => $type->name,
                     'capacity' => $type->capacity,

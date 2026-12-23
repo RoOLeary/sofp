@@ -414,6 +414,52 @@ class AuditService
         return $entry;
     }
 
+    public function recordReportingExport(
+        AuditActor $actor,
+        ?int $eventId,
+        int $rows,
+    ): AuditLog {
+        if ($actor->type !== 'laravel_staff') {
+            throw new InvalidArgumentException(
+                'Staff identity required.'
+            );
+        }
+
+        $entry = new AuditLog();
+
+        $entry->forceFill([
+            'category' => 'administration',
+            'action' => 'report.export_requested',
+
+            'actor_type' => $actor->type,
+            'actor_id' => $actor->id,
+            'actor_name' => $actor->name,
+
+            'subject_type' => $eventId !== null
+                ? 'event'
+                : 'report',
+
+            'subject_id' => $eventId !== null
+                ? (string) $eventId
+                : null,
+
+            'event_id' => $eventId,
+
+            'source' => 'back_office',
+            'outcome' => 'success',
+
+            'metadata' => [
+                'matched_rows' => $rows,
+            ],
+
+            'created_at' => now('UTC'),
+        ]);
+
+        $entry->saveOrFail();
+
+        return $entry;
+    }
+
     private function recordLifecycle(
         AuditActor $actor,
         string $action,

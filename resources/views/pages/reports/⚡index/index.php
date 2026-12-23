@@ -6,7 +6,12 @@ use Livewire\Component;
 
 return new class extends Component {
     public string $eventId = '';
-    public function mount(): void { abort_unless(\Illuminate\Support\Facades\Gate::allows('access-ticketing-demo'),403); }
+    public function boot(): void
+    {
+        \Illuminate\Support\Facades\Gate::authorize(
+            'access-ticketing-demo'
+        );
+    }
     #[Computed]
     public function events()
     {
