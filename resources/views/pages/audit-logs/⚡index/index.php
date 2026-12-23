@@ -2,6 +2,7 @@
 
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\Audit\AuditLogQuery;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Computed;
@@ -122,41 +123,16 @@ return new class extends Component {
             'dateTo' => 'nullable|date_format:Y-m-d',
         ]);
 
-        $search = mb_substr(trim($this->search), 0, 100);
-
-        return AuditLog::query()
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('actor_name', 'like', "%{$search}%")
-                        ->orWhere('actor_id', 'like', "%{$search}%")
-                        ->orWhere('action', 'like', "%{$search}%")
-                        ->orWhere('subject_id', '=', $search);
-
-                    if (\Illuminate\Support\Str::isUuid($search)) {
-                        $q->orWhere('request_id', '=', $search);
-                    }
-                });
-            })
-            ->when($this->category !== '', fn ($q) =>
-                $q->where('category', $this->category)
-            )
-            ->when($this->action !== '', fn ($q) =>
-                $q->where('action', $this->action)
-            )
-            ->when($this->source !== '', fn ($q) =>
-                $q->where('source', $this->source)
-            )
-            ->when($this->outcome !== '', fn ($q) =>
-                $q->where('outcome', $this->outcome)
-            )
-            ->when($this->dateFrom !== '', fn ($q) =>
-                $q->whereDate('created_at', '>=', $this->dateFrom)
-            )
-            ->when($this->dateTo !== '', fn ($q) =>
-                $q->whereDate('created_at', '<=', $this->dateTo)
-            )
-            ->orderByDesc('created_at')
-            ->orderByDesc('id')
+        return app(AuditLogQuery::class)
+            ->filtered([
+                'search' => $this->search,
+                'category' => $this->category,
+                'action' => $this->action,
+                'source' => $this->source,
+                'outcome' => $this->outcome,
+                'dateFrom' => $this->dateFrom,
+                'dateTo' => $this->dateTo,
+            ])
             ->paginate(25);
     }
 };

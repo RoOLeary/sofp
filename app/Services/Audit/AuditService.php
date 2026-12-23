@@ -360,6 +360,60 @@ class AuditService
         );
     }
 
+    public function recordExportRequested(
+        AuditActor $actor,
+        array $filters,
+        int $matchedRows,
+    ): AuditLog {
+        if ($actor->type !== 'laravel_staff') {
+            throw new InvalidArgumentException(
+                'Staff identity required.'
+            );
+        }
+
+        $filterNames = array_keys(array_filter(
+            $filters,
+            fn ($value) => $value !== null && $value !== ''
+        ));
+
+        $filterNames = array_values(array_intersect(
+            $filterNames,
+            [
+                'search', 'category', 'action',
+                'source', 'outcome', 'dateFrom', 'dateTo',
+            ]
+        ));
+
+        $entry = new AuditLog();
+
+        $entry->forceFill([
+            'category' => 'administration',
+            'action' => 'audit.export_requested',
+
+            'actor_type' => $actor->type,
+            'actor_id' => $actor->id,
+            'actor_name' => $actor->name,
+
+            'subject_type' => 'audit_log',
+            'subject_id' => null,
+            'event_id' => null,
+
+            'source' => 'back_office',
+            'outcome' => 'success',
+
+            'metadata' => [
+                'matched_rows' => $matchedRows,
+                'filter_names' => $filterNames,
+            ],
+
+            'created_at' => now('UTC'),
+        ]);
+
+        $entry->saveOrFail();
+
+        return $entry;
+    }
+
     private function recordLifecycle(
         AuditActor $actor,
         string $action,

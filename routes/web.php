@@ -143,6 +143,16 @@ Route::view('/dashboard', 'dashboard')
             ->middleware('can:access-audit-log')
             ->name('audit-logs.index');
 
+        Route::post(
+            '/audit-logs/export',
+            \App\Http\Controllers\AuditLogExportController::class
+        )
+            ->middleware([
+                'can:access-audit-log',
+                'throttle:10,1',
+            ])
+            ->name('audit-logs.export');
+
         // Check-ins
 
         Route::livewire('/check-ins', 'pages::check-ins.index')

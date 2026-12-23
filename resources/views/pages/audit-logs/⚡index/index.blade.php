@@ -127,9 +127,44 @@
                 Activity history
             </flux:heading>
 
-            <flux:text>
-                {{ $this->entries->total() }} matching entries
-            </flux:text>
+            <div class="flex flex-wrap items-center gap-3">
+
+                <flux:text>
+                    {{ $this->entries->total() }} matching entries
+                </flux:text>
+
+                <form method="POST"
+                      action="{{ route('admin.audit-logs.export') }}">
+
+                    @csrf
+
+                    @foreach ([
+                        'search' => $search,
+                        'category' => $category,
+                        'action' => $action,
+                        'source' => $source,
+                        'outcome' => $outcome,
+                        'dateFrom' => $dateFrom,
+                        'dateTo' => $dateTo,
+                    ] as $key => $value)
+
+                        <input type="hidden"
+                               name="{{ $key }}"
+                               value="{{ $value }}">
+
+                    @endforeach
+
+                    <flux:button
+                        type="submit"
+                        icon="arrow-down-tray"
+                        wire:loading.attr="disabled"
+                    >
+                        Download CSV
+                    </flux:button>
+
+                </form>
+
+            </div>
 
         </div>
 
