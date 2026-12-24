@@ -63,6 +63,37 @@
 
         </form>
 
+        {{-- Future CRM integrations --}}
+
+        <flux:dropdown position="bottom" align="end">
+            <flux:button
+                type="button"
+                icon="arrow-up-tray"
+                icon:trailing="chevron-down"
+            >
+                {{ __('Export to') }}
+            </flux:button>
+
+            <flux:menu>
+                <flux:menu.item disabled>
+                    Salesforce
+                </flux:menu.item>
+
+                <flux:menu.item disabled>
+                    HubSpot
+                </flux:menu.item>
+
+                <flux:menu.separator />
+
+                <div class="px-3 py-2">
+                    <flux:text size="xs">
+                        {{ __('Integrations coming soon') }}
+                    </flux:text>
+                </div>
+            </flux:menu>
+        </flux:dropdown>
+
+
     </div>
 
     {{-- Reporting statistics --}}

@@ -971,5 +971,7 @@
     "Actual revenue": "Actual revenue",
     "Refunds": "Refunds",
     "Demo": "Demo",
-    "No simulated payments found.": "No simulated payments found."
+    "No simulated payments found.": "No simulated payments found.",
+    "Export to": "Export to",
+    "Integrations coming soon": "Integrations coming soon"
 }
