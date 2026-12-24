@@ -94,7 +94,7 @@ new class extends Component
                 $talk->status === 'cancelled'
             ) {
                 throw ValidationException::withMessages([
-                    'talkId' => 'This talk is no longer available.',
+                    'talkId' => __('This talk is no longer available.'),
                 ]);
             }
 
@@ -130,7 +130,7 @@ new class extends Component
             $this->availableTalks
         );
 
-        session()->flash('success', 'Talk added to event.');
+        session()->flash('success', __('Talk added to event.'));
         $this->dispatch('event-programme-updated');
     }
 
@@ -154,7 +154,7 @@ new class extends Component
             $this->availableTalks
         );
 
-        session()->flash('success', 'Talk removed from event.');
+        session()->flash('success', __('Talk removed from event.'));
         $this->dispatch('event-programme-updated');
     }
 };

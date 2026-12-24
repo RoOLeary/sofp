@@ -6,10 +6,10 @@
 
     @else
 
-        <flux:heading size="xl">Dashboard</flux:heading>
+        <flux:heading size="xl">{{ __('Dashboard') }}</flux:heading>
 
         <flux:text>
-            Ticketing reporting is not enabled.
+            {{ __('Ticketing reporting is not enabled.') }}
         </flux:text>
 
     @endcan

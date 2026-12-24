@@ -66,14 +66,27 @@ return new class extends Component {
             'simulatePayment' => 'boolean',
         ]);
         if (!TicketType::whereKey($data['ticketTypeId'])->where('event_id', $data['eventId'])->exists()) {
-            $this->addError('ticketTypeId', 'Select a ticket type for this event.');
+            $this->addError('ticketTypeId', __('Select a ticket type for this event.'));
             return;
         }
 
-        $order = $service->createManualOrder(
-            (int) $data['customerId'], (int) $data['ticketTypeId'],
-            (int) $data['quantity'], $data['simulatePayment'], $this->requestKey
-        );
+        try {
+            $order = $service->createManualOrder(
+                (int) $data['customerId'], (int) $data['ticketTypeId'],
+                (int) $data['quantity'], $data['simulatePayment'], $this->requestKey
+            );
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            $messages = [];
+
+            foreach ($exception->errors() as $field => $errors) {
+                $messages[$field] = array_map(
+                    fn ($message) => __($message),
+                    $errors
+                );
+            }
+
+            throw \Illuminate\Validation\ValidationException::withMessages($messages);
+        }
 
         $this->requestKey = (string) Str::ulid();
 

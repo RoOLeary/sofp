@@ -110,7 +110,7 @@ return new class extends Component
 
         $venue->save();
 
-        session()->flash('success', 'Venue saved.');
+        session()->flash('success', __('Venue saved.'));
 
         return $this->redirectRoute(
             'admin.venues.index',

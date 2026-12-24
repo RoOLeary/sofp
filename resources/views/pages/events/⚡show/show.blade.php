@@ -19,11 +19,11 @@
                 :href="route('admin.events.index')"
                 wire:navigate
             >
-                All events
+                {{ __('All events') }}
             </flux:button>
 
             <flux:heading size="xl">
-                Event overview
+                {{ __('Event overview') }}
             </flux:heading>
 
         </div>
@@ -37,7 +37,7 @@
                 wire:click="$refresh"
                 wire:loading.attr="disabled"
             >
-                Refresh
+                {{ __('Refresh') }}
             </flux:button>
 
             <flux:button
@@ -46,7 +46,7 @@
                 :href="route('admin.events.edit', $event)"
                 wire:navigate
             >
-                Edit event
+                {{ __('Edit event') }}
             </flux:button>
 
         </div>
@@ -80,7 +80,7 @@
                     :color="$event->status === 'published'
                         ? 'green' : 'zinc'"
                 >
-                    {{ ucfirst($event->status) }}
+                    {{ __(ucfirst($event->status)) }}
                 </flux:badge>
 
             </div>
@@ -146,11 +146,11 @@
 
         <div>
             <flux:heading size="lg">
-                Registration & attendance
+                {{ __('Registration & attendance') }}
             </flux:heading>
 
             <flux:text size="sm">
-                Live mobile registrations.
+                {{ __('Live mobile registrations.') }}
             </flux:text>
         </div>
 
@@ -217,7 +217,7 @@
             <div class="flex items-center justify-between gap-3">
 
                 <flux:heading size="lg">
-                    Event capacity
+                    {{ __('Event capacity') }}
                 </flux:heading>
 
                 <flux:icon.users class="size-5 text-[#e85b3f]" />
@@ -261,13 +261,13 @@
                 </div>
 
                 <flux:text>
-                    No event-wide capacity limit configured.
+                    {{ __('No event-wide capacity limit configured.') }}
                 </flux:text>
 
             @endif
 
             <flux:text size="sm">
-                Includes all inventory-consuming tickets.
+                {{ __('Includes all inventory-consuming tickets.') }}
             </flux:text>
 
         </section>
@@ -277,7 +277,7 @@
             <div class="flex items-center justify-between gap-3">
 
                 <flux:heading size="lg">
-                    Attendance
+                    {{ __('Attendance') }}
                 </flux:heading>
 
                 <flux:icon.check-circle
@@ -320,7 +320,7 @@
             </flux:text>
 
             <flux:text size="sm">
-                Excludes cancelled tickets and demo orders.
+                {{ __('Excludes cancelled tickets and demo orders.') }}
             </flux:text>
 
         </section>
@@ -336,7 +336,7 @@
             <div>
 
                 <flux:heading size="lg">
-                    Ticket inventory
+                    {{ __('Ticket inventory') }}
                 </flux:heading>
 
                 <flux:text size="sm">
@@ -395,21 +395,21 @@
                             dark:border-zinc-700">
 
                     <div>
-                        <flux:text size="sm">Live issued</flux:text>
+                        <flux:text size="sm">{{ __('Live issued') }}</flux:text>
                         <div class="text-xl font-semibold">
                             {{ $type['issued'] }}
                         </div>
                     </div>
 
                     <div>
-                        <flux:text size="sm">Redeemed</flux:text>
+                        <flux:text size="sm">{{ __('Redeemed') }}</flux:text>
                         <div class="text-xl font-semibold">
                             {{ $type['redeemed'] }}
                         </div>
                     </div>
 
                     <div>
-                        <flux:text size="sm">Capacity remaining</flux:text>
+                        <flux:text size="sm">{{ __('Capacity remaining') }}</flux:text>
                         <div class="text-xl font-semibold">
                             {{ $type['remaining'] }}
                         </div>
@@ -429,7 +429,7 @@
                     class="mx-auto mb-3 size-8 text-zinc-400"
                 />
 
-                <flux:text>No ticket types assigned.</flux:text>
+                <flux:text>{{ __('No ticket types assigned.') }}</flux:text>
 
             </div>
 
@@ -437,9 +437,7 @@
         </div>
 
         <flux:text size="sm">
-            Remaining capacity respects both ticket-type and
-            event-wide limits. Sales windows and publication
-            restrictions are managed separately.
+            {{ __('Remaining capacity respects both ticket-type and event-wide limits. Sales windows and publication restrictions are managed separately.') }}
         </flux:text>
 
     </section>
@@ -449,14 +447,14 @@
     <section class="ple-panel p-5 space-y-5">
 
         <flux:heading size="lg">
-            Programme
+            {{ __('Programme') }}
         </flux:heading>
 
         <div class="grid grid-cols-2 gap-4">
 
             <div class="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
 
-                <div class="flex items-center justify-between gap-2"><flux:text>Talks & sessions</flux:text><flux:icon.calendar-days class="size-5 text-zinc-400" /></div>
+                <div class="flex items-center justify-between gap-2"><flux:text>{{ __('Talks & Sessions') }}</flux:text><flux:icon.calendar-days class="size-5 text-zinc-400" /></div>
 
                 <div class="mt-2 text-3xl font-semibold">
                     {{ $data['talkCount'] }}
@@ -466,7 +464,7 @@
 
             <div class="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
 
-                <div class="flex items-center justify-between gap-2"><flux:text>Speakers</flux:text><flux:icon.users class="size-5 text-zinc-400" /></div>
+                <div class="flex items-center justify-between gap-2"><flux:text>{{ __('Speakers') }}</flux:text><flux:icon.users class="size-5 text-zinc-400" /></div>
 
                 <div class="mt-2 text-3xl font-semibold">
                     {{ $data['speakerCount'] }}
@@ -515,8 +513,7 @@
         @if ($data['talkCount'] > 5)
 
             <flux:text size="sm">
-                Showing the first five sessions.
-                Manage the full programme in the event editor.
+                {{ __('Showing the first five sessions. Manage the full programme in the event editor.') }}
             </flux:text>
 
         @endif
@@ -566,7 +563,7 @@
 
         @if ($data['talkCount'] === 0)
 
-            <flux:text>No programme sessions assigned.</flux:text>
+            <flux:text>{{ __('No programme sessions assigned.') }}</flux:text>
 
         @endif
 
@@ -581,7 +578,7 @@
             :href="route('admin.reports.index')"
             wire:navigate
         >
-            Reports
+            {{ __('Reports') }}
         </flux:button>
 
         <flux:button
@@ -589,7 +586,7 @@
             :href="route('admin.scanner')"
             wire:navigate
         >
-            Ticket scanner
+            {{ __('Ticket Scanner') }}
         </flux:button>
 
         <flux:button
@@ -597,7 +594,7 @@
             :href="route('admin.events.edit', $event)"
             wire:navigate
         >
-            Manage event
+            {{ __('Manage event') }}
         </flux:button>
 
     </div>

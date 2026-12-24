@@ -10,17 +10,17 @@
             <div>
 
                 <flux:heading size="lg">
-                    Talks &amp; Sessions
+                    {{ __('Talks & Sessions') }}
                 </flux:heading>
 
                 <flux:text size="sm">
-                    Manage the programme and its associated speakers.
+                    {{ __('Manage the programme and its associated speakers.') }}
                 </flux:text>
 
             </div>
 
             <flux:badge>
-                {{ $this->assignedTalks->count() }} sessions
+                {{ trans_choice(':count sessions', $this->assignedTalks->count()) }}
             </flux:badge>
 
         </div>
@@ -32,13 +32,13 @@
             <form wire:submit="attachTalk" class="space-y-4">
 
                 <flux:heading>
-                    Add an existing talk
+                    {{ __('Add an existing talk') }}
                 </flux:heading>
 
                 <flux:input
                     wire:model.live.debounce.300ms="talkSearch"
                     icon="magnifying-glass"
-                    placeholder="Search by talk title or speaker..."
+                    :placeholder="__('Search by talk title or speaker...')"
                 />
 
                 <div class="flex flex-wrap items-end gap-3">
@@ -47,11 +47,11 @@
 
                         <flux:select
                             wire:model.live="talkId"
-                            label="Available talks"
+                            :label="__('Available talks')"
                         >
 
                             <flux:select.option value="">
-                                Select a talk
+                                {{ __('Select a talk') }}
                             </flux:select.option>
 
                             @foreach ($this->availableTalks as $availableTalk)
@@ -82,7 +82,7 @@
                         wire:loading.attr="disabled"
                         wire:target="attachTalk"
                     >
-                        Add talk
+                        {{ __('Add talk') }}
                     </flux:button>
 
                 </div>
@@ -90,7 +90,7 @@
                 @if ($this->availableTalks->isEmpty())
 
                     <flux:text size="sm">
-                        No available unassigned talks match your search.
+                        {{ __('No available unassigned talks match your search.') }}
                     </flux:text>
 
                 @endif
@@ -160,11 +160,11 @@
                                     default => 'zinc',
                                 }"
                             >
-                                {{ ucfirst($talk->status) }}
+                                {{ __(ucfirst($talk->status)) }}
                             </flux:badge>
 
                             <flux:badge>
-                                {{ ucfirst($talk->type) }}
+                                {{ __(ucfirst($talk->type)) }}
                             </flux:badge>
 
                         </div>
@@ -246,7 +246,7 @@
                             @empty
 
                                 <flux:text size="sm">
-                                    No speakers assigned.
+                                    {{ __('No speakers assigned.') }}
                                 </flux:text>
 
                             @endforelse
@@ -264,7 +264,7 @@
                             :href="route('admin.talks.edit', $talk)"
                             wire:navigate
                         >
-                            Edit
+                            {{ __('Edit') }}
                         </flux:button>
 
                         <flux:button
@@ -272,8 +272,8 @@
                             variant="ghost"
                             icon="minus-circle"
                             wire:click="detachTalk({{ $talk->id }})"
-                            wire:confirm="Remove this talk from the event and return it to draft? The talk and speakers will be preserved."
-                            aria-label="Remove talk from event"
+                            wire:confirm="{{ __('Remove this talk from the event and return it to draft? The talk and speakers will be preserved.') }}"
+                            aria-label="{{ __('Remove talk from event') }}"
                         />
 
                     </div>
@@ -289,12 +289,11 @@
                     />
 
                     <flux:heading>
-                        No talks assigned yet
+                        {{ __('No talks assigned yet') }}
                     </flux:heading>
 
                     <flux:text>
-                        Select an existing talk above to begin
-                        building the event programme.
+                        {{ __('Select an existing talk above to begin building the event programme.') }}
                     </flux:text>
 
                 </div>

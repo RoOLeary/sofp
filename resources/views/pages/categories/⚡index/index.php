@@ -69,7 +69,7 @@ new class extends Component
         $this->resetForm();
         unset($this->categories);
 
-        $this->notice = 'Category saved successfully.';
+        $this->notice = __('Category saved successfully.');
     }
 
     public function delete(int $id): void
@@ -79,7 +79,7 @@ new class extends Component
         if ($category->events()->exists()) {
             $this->addError(
                 'delete',
-                'This category is assigned to existing events.'
+                __('This category is assigned to existing events.')
             );
 
             return;

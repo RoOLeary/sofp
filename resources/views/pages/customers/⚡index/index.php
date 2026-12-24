@@ -47,7 +47,7 @@ return new class extends Component {
         }
         $this->resetForm();
         unset($this->customers);
-        $this->notice = 'Customer saved.';
+        $this->notice = __('Customer saved.');
     }
     public function resetForm(): void
     {

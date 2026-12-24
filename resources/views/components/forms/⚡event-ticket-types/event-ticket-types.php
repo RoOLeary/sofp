@@ -78,7 +78,7 @@ new class extends Component
             ) {
                 throw ValidationException::withMessages([
                     'ticketTypeId' =>
-                        'This ticket type is no longer available for assignment.',
+                        __('This ticket type is no longer available for assignment.'),
                 ]);
             }
 
@@ -111,7 +111,7 @@ new class extends Component
             if ($ticket->orderItems()->exists()) {
                 throw ValidationException::withMessages([
                     'assignment' =>
-                        'Ticket types with existing orders cannot be detached.',
+                        __('Ticket types with existing orders cannot be detached.'),
                 ]);
             }
 

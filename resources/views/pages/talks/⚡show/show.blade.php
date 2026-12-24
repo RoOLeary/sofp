@@ -20,7 +20,7 @@
                         default => 'zinc',
                     }"
                 >
-                    {{ ucfirst($talk->status) }}
+                    {{ __(ucfirst($talk->status)) }}
                 </flux:badge>
 
             </div>
@@ -43,7 +43,7 @@
                 :href="route('admin.talks.index')"
                 wire:navigate
             >
-                Back
+                {{ __('Back') }}
             </flux:button>
 
             <flux:button
@@ -52,7 +52,7 @@
                 :href="route('admin.talks.edit', $talk)"
                 wire:navigate
             >
-                Edit talk
+                {{ __('Edit talk') }}
             </flux:button>
 
         </div>
@@ -79,7 +79,7 @@
                         p-6 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    About this talk
+                    {{ __('About this talk') }}
                 </flux:heading>
 
                 @if ($talk->excerpt)
@@ -101,7 +101,7 @@
                         p-6 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    Speakers
+                    {{ __('Speakers') }}
                 </flux:heading>
 
                 <div class="divide-y divide-zinc-200 dark:divide-zinc-700">
@@ -162,7 +162,7 @@
                             p-6 dark:border-zinc-700">
 
                     <flux:heading size="lg">
-                        Recording
+                        {{ __('Recording') }}
                     </flux:heading>
 
                     <flux:button
@@ -171,7 +171,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        View recording
+                        {{ __('View recording') }}
                     </flux:button>
 
                 </div>
@@ -188,7 +188,7 @@
                         p-6 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    Event
+                    {{ __('Event') }}
                 </flux:heading>
 
                 <a
@@ -213,7 +213,7 @@
                         p-6 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    Schedule
+                    {{ __('Schedule') }}
                 </flux:heading>
 
                 <div>

@@ -350,7 +350,7 @@ new class extends Component
 
                 $this->addError(
                     'cover',
-                    'Talk image storage is not configured in the model.'
+                    __('Talk image storage is not configured in the model.')
                 );
 
                 return;
@@ -369,7 +369,7 @@ new class extends Component
 
                 $this->addError(
                     'cover',
-                    'Unable to upload the talk cover.'
+                    __('Unable to upload the talk cover.')
                 );
 
                 return;
@@ -432,7 +432,7 @@ new class extends Component
 
         session()->flash(
             'success',
-            'Talk saved successfully.'
+            __('Talk saved successfully.')
         );
 
         return $this->redirectRoute(

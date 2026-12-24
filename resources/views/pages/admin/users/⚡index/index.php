@@ -75,7 +75,7 @@ new class extends Component
         unset($this->users);
         $this->resetPage();
 
-        session()->flash('staff_deleted', 'Staff account deleted.');
+        session()->flash('staff_deleted', __('Staff account deleted.'));
     }
 
     #[Computed]

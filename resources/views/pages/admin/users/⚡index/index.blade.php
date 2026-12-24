@@ -9,10 +9,10 @@
     <div class="flex items-center justify-between">
 
         <div>
-            <flux:heading size="xl">Users</flux:heading>
+            <flux:heading size="xl">{{ __('Users') }}</flux:heading>
 
             <flux:text>
-                Manage staff accounts and back-office access.
+                {{ __('Manage staff accounts and back-office access.') }}
             </flux:text>
         </div>
 
@@ -22,7 +22,7 @@
             :href="route('admin.users.create')"
             wire:navigate
         >
-            New user
+            {{ __('New user') }}
         </flux:button>
 
     </div>
@@ -31,7 +31,7 @@
         <flux:input
             wire:model.live.debounce.300ms="search"
             icon="magnifying-glass"
-            placeholder="Search users..."
+            :placeholder="__('Search users...')"
         />
     </div>
 
@@ -42,10 +42,10 @@
 
             <thead class="bg-zinc-50 dark:bg-zinc-800">
                 <tr>
-                    <th class="p-4">Name</th>
-                    <th class="p-4">Email</th>
-                    <th class="p-4">Roles</th>
-                    <th class="p-4">Email status</th>
+                    <th class="p-4">{{ __('Name') }}</th>
+                    <th class="p-4">{{ __('Email') }}</th>
+                    <th class="p-4">{{ __('Roles') }}</th>
+                    <th class="p-4">{{ __('Email status') }}</th>
                     <th class="p-4"></th>
                 </tr>
             </thead>
@@ -150,7 +150,7 @@
                                     icon="pencil-square"
                                     :href="route('admin.users.edit', $user)"
                                     wire:navigate
-                                    aria-label="Edit user"
+                                    aria-label="{{ __('Edit user') }}"
                                 />
 
                             @endif
@@ -162,8 +162,8 @@
                                     icon="trash"
                                     class="text-red-600"
                                     wire:click="deleteUser({{ $user->id }})"
-                                    wire:confirm="Permanently delete this staff account?"
-                                    aria-label="Delete user"
+                                    wire:confirm="{{ __('Permanently delete this staff account?') }}"
+                                    aria-label="{{ __('Delete user') }}"
                                 />
                             @endif
 

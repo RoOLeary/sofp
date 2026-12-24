@@ -27,7 +27,7 @@
             icon="code-bracket"
             variant="ghost"
         >
-            Inspect API
+            {{ __('Inspect API') }}
         </flux:button>
     </flux:modal.trigger>
 
@@ -41,7 +41,7 @@
 
             <div class="space-y-1">
                 <flux:heading size="xl">
-                    API Inspector
+                    {{ __('API Inspector') }}
                 </flux:heading>
 
                 <flux:text>
@@ -72,7 +72,7 @@
 
                 <div class="flex items-center justify-between">
 
-                    <flux:heading>Endpoint</flux:heading>
+                    <flux:heading>{{ __('Endpoint') }}</flux:heading>
 
                     <flux:button
                         size="sm"
@@ -85,7 +85,7 @@
                              .catch(() => copied = 'error')
                         "
                     >
-                        Copy URL
+                        {{ __('Copy URL') }}
                     </flux:button>
 
                 </div>
@@ -105,7 +105,7 @@
                 <section class="space-y-2">
 
                     <flux:heading>
-                        Related endpoint
+                        {{ __('Related endpoint') }}
                     </flux:heading>
 
                     <div class="flex items-center gap-2">
@@ -132,7 +132,7 @@
 
                 <div class="flex items-center justify-between">
 
-                    <flux:heading>JSON preview</flux:heading>
+                    <flux:heading>{{ __('JSON preview') }}</flux:heading>
 
                     @if ($json !== null)
 
@@ -147,7 +147,7 @@
                                  .catch(() => copied = 'error')
                             "
                         >
-                            Copy JSON
+                            {{ __('Copy JSON') }}
                         </flux:button>
 
                     @endif
@@ -168,7 +168,7 @@
                 @else
 
                     <flux:text>
-                        No public response available.
+                        {{ __('No public response available.') }}
                     </flux:text>
 
                 @endif

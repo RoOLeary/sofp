@@ -4,11 +4,11 @@
 
         <div>
             <flux:heading size="xl">
-                Venues
+                {{ __('Venues') }}
             </flux:heading>
 
             <flux:text>
-                Manage event locations and visitor information.
+                {{ __('Manage event locations and visitor information.') }}
             </flux:text>
         </div>
 
@@ -18,7 +18,7 @@
             :href="route('admin.venues.create')"
             wire:navigate
         >
-            New venue
+            {{ __('New venue') }}
         </flux:button>
 
     </div>
@@ -41,7 +41,7 @@
             <flux:input
                 wire:model.live.debounce.300ms="search"
                 icon="magnifying-glass"
-                placeholder="Search venues..."
+                :placeholder="__('Search venues...')"
                 class="max-w-sm"
             />
 
@@ -53,11 +53,11 @@
 
                 <thead class="bg-zinc-50 dark:bg-zinc-900">
                     <tr>
-                        <th class="p-4">Venue</th>
-                        <th class="p-4">Direct Events</th>
-                        <th class="p-4">Direct Talks</th>
-                        <th class="p-4">Location data</th>
-                        <th class="p-4 text-right">Actions</th>
+                        <th class="p-4">{{ __('Venue') }}</th>
+                        <th class="p-4">{{ __('Direct Events') }}</th>
+                        <th class="p-4">{{ __('Direct Talks') }}</th>
+                        <th class="p-4">{{ __('Location data') }}</th>
+                        <th class="p-4 text-right">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
 
@@ -132,7 +132,7 @@
                                         :href="route('admin.venues.show', $venue)"
                                         wire:navigate
                                     >
-                                        View
+                                        {{ __('View') }}
                                     </flux:button>
 
                                     <flux:button
@@ -141,7 +141,7 @@
                                         :href="route('admin.venues.edit', $venue)"
                                         wire:navigate
                                     >
-                                        Edit
+                                        {{ __('Edit') }}
                                     </flux:button>
 
                                     <flux:button
@@ -149,8 +149,8 @@
                                         variant="ghost"
                                         icon="trash"
                                         wire:click="delete({{ $venue->id }})"
-                                        wire:confirm="Delete this venue?"
-                                        aria-label="Delete venue"
+                                        wire:confirm="{{ __('Delete this venue?') }}"
+                                        aria-label="{{ __('Delete venue') }}"
                                     />
 
                                 </div>
@@ -163,7 +163,7 @@
                         <tr>
                             <td colspan="5" class="p-12 text-center">
                                 <flux:text>
-                                    No venues found.
+                                    {{ __('No venues found.') }}
                                 </flux:text>
                             </td>
                         </tr>

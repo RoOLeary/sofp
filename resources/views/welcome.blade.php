@@ -162,7 +162,7 @@
 <body>
 
     <header>
-        <nav aria-label="Account">
+        <nav aria-label="{{ __('Account') }}">
 
             @auth
                 @if (Route::has('dashboard'))

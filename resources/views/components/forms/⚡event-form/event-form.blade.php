@@ -12,28 +12,28 @@
             <div class="ple-form-section space-y-5">
 
                 <flux:heading size="lg">
-                    Event details
+                    {{ __('Event details') }}
                 </flux:heading>
 
                 <flux:input
-                    label="Event title"
+                    :label="__('Event title')"
                     wire:model.live.debounce.300ms="title"
                     placeholder="Beyond Tomorrow"
                 />
 
                 <flux:input
-                    label="Slug"
+                    :label="__('Slug')"
                     wire:model="slug"
-                    placeholder="Automatically generated if left empty"
+                    :placeholder="__('Automatically generated if left empty')"
                 />
 
                 <flux:select
-                    label="Event category"
+                    :label="__('Event category')"
                     wire:model="eventCategoryId"
                 >
 
                     <flux:select.option value="">
-                        Select a category
+                        {{ __('Select a category') }}
                     </flux:select.option>
 
                     @foreach ($this->categories as $category)
@@ -47,10 +47,10 @@
                 </flux:select>
 
                 <flux:textarea
-                    label="Description"
+                    :label="__('Description')"
                     wire:model="description"
                     rows="7"
-                    placeholder="Describe the event..."
+                    :placeholder="__('Describe the event...')"
                 />
 
             </div>
@@ -72,11 +72,11 @@
                     <div>
 
                         <flux:heading size="lg">
-                            Scheduling
+                            {{ __('Scheduling') }}
                         </flux:heading>
 
                         <flux:text size="sm">
-                            Configure the event dates and times.
+                            {{ __('Configure the event dates and times.') }}
                         </flux:text>
 
                     </div>
@@ -87,13 +87,13 @@
 
                     <flux:input
                         type="datetime-local"
-                        label="Starts at (UTC)"
+                        :label="__('Starts at (UTC)')"
                         wire:model="starts_at"
                     />
 
                     <flux:input
                         type="datetime-local"
-                        label="Ends at (UTC)"
+                        :label="__('Ends at (UTC)')"
                         wire:model="ends_at"
                     />
 
@@ -120,11 +120,11 @@
                         <div>
 
                             <flux:heading size="lg">
-                                Venue
+                                {{ __('Venue') }}
                             </flux:heading>
 
                             <flux:text size="sm">
-                                Assign an existing venue.
+                                {{ __('Assign an existing venue.') }}
                             </flux:text>
 
                         </div>
@@ -137,7 +137,7 @@
                         :href="route('admin.venues.index')"
                         wire:navigate
                     >
-                        Venues
+                        {{ __('Venues') }}
                     </flux:button>
 
                 </div>
@@ -145,16 +145,16 @@
                 <flux:input
                     icon="magnifying-glass"
                     wire:model.live.debounce.300ms="venueSearch"
-                    placeholder="Search venues..."
+                    :placeholder="__('Search venues...')"
                 />
 
                 <flux:select
-                    label="Assigned venue"
+                    :label="__('Assigned venue')"
                     wire:model.live="venueId"
                 >
 
                     <flux:select.option value="">
-                        No venue assigned
+                        {{ __('No venue assigned') }}
                     </flux:select.option>
 
                     @foreach ($this->venues as $venue)
@@ -225,10 +225,10 @@
                 @endif
 
                 <flux:input
-                    label="Location / city"
+                    :label="__('Location / city')"
                     wire:model="location"
                     placeholder="Amsterdam"
-                    description="Retained for compatibility with existing event content."
+                    :description="__('Retained for compatibility with existing event content.')"
                 />
 
             </div>
@@ -250,11 +250,11 @@
                     <div>
 
                         <flux:heading size="lg">
-                            Capacity and admission
+                            {{ __('Capacity and admission') }}
                         </flux:heading>
 
                         <flux:text size="sm">
-                            Configure overall event capacity.
+                            {{ __('Configure overall event capacity.') }}
                         </flux:text>
 
                     </div>
@@ -262,16 +262,15 @@
                 </div>
 
                 <flux:input
-                    label="Maximum event capacity"
+                    :label="__('Maximum event capacity')"
                     wire:model="capacity"
                     type="number"
                     min="1"
-                    description="Maximum attendees across all ticket types. Leave blank for no event-wide limit."
+                    :description="__('Maximum attendees across all ticket types. Leave blank for no event-wide limit.')"
                 />
 
                 <flux:text size="sm">
-                    Individual ticket types are managed separately
-                    from the Event overview and editing screens.
+                    {{ __('Individual ticket types are managed separately from the Event overview and editing screens.') }}
                 </flux:text>
 
             </div>
@@ -287,7 +286,7 @@
             <div class="ple-form-section space-y-5">
 
                 <flux:heading size="lg">
-                    Event cover
+                    {{ __('Event cover') }}
                 </flux:heading>
 
                 {{-- Event card preview --}}
@@ -426,11 +425,11 @@
                 <flux:separator />
 
                 <flux:input
-                    label="External image URL"
+                    :label="__('External image URL')"
                     wire:model.blur="image_url"
                     type="url"
                     placeholder="https://example.com/event.jpg"
-                    description="Used when no event cover has been uploaded."
+                    :description="__('Used when no event cover has been uploaded.')"
                 />
 
             </div>
@@ -440,11 +439,11 @@
             <div class="ple-form-section space-y-5">
 
                 <flux:heading size="lg">
-                    External information
+                    {{ __('External information') }}
                 </flux:heading>
 
                 <flux:input
-                    label="Event website"
+                    :label="__('Event website')"
                     wire:model="link"
                     type="url"
                     placeholder="https://example.com"
@@ -457,11 +456,11 @@
             <div class="ple-form-section space-y-4">
 
                 <flux:heading size="lg">
-                    Publication
+                    {{ __('Publication') }}
                 </flux:heading>
 
                 <flux:text size="sm">
-                    Manage visibility in the public catalogue.
+                    {{ __('Manage visibility in the public catalogue.') }}
                 </flux:text>
 
                 @foreach ([
@@ -532,7 +531,7 @@
             :href="route('admin.events.index')"
             wire:navigate
         >
-            Cancel
+            {{ __('Cancel') }}
         </flux:button>
 
         <flux:button

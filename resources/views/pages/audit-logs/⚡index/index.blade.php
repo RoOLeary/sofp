@@ -2,11 +2,11 @@
 
     <div>
         <flux:heading size="xl">
-            Audit log
+            {{ __('Audit log') }}
         </flux:heading>
 
         <flux:text>
-            System activity, administrative actions and ticketing history.
+            {{ __('System activity, administrative actions and ticketing history.') }}
         </flux:text>
     </div>
 
@@ -42,28 +42,28 @@
 
         <div class="flex items-center justify-between">
 
-            <flux:heading size="lg">Filters</flux:heading>
+            <flux:heading size="lg">{{ __('Filters') }}</flux:heading>
 
             <flux:button
                 variant="ghost"
                 size="sm"
                 wire:click="clearFilters"
             >
-                Clear filters
+                {{ __('Clear filters') }}
             </flux:button>
 
         </div>
 
         <flux:input
             icon="magnifying-glass"
-            placeholder="Search action, actor or record ID..."
+            :placeholder="__('Search action, actor or record ID...')"
             wire:model.live.debounce.500ms="search"
         />
 
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-            <flux:select label="Category" wire:model.live="category">
-                <flux:select.option value="">All categories</flux:select.option>
+            <flux:select :label="__('Category')" wire:model.live="category">
+                <flux:select.option value="">{{ __('All categories') }}</flux:select.option>
 
                 @foreach ($this->categories as $value)
                     <flux:select.option value="{{ $value }}">
@@ -72,8 +72,8 @@
                 @endforeach
             </flux:select>
 
-            <flux:select label="Action" wire:model.live="action">
-                <flux:select.option value="">All actions</flux:select.option>
+            <flux:select :label="__('Action')" wire:model.live="action">
+                <flux:select.option value="">{{ __('All actions') }}</flux:select.option>
 
                 @foreach ($this->actions as $value)
                     <flux:select.option value="{{ $value }}">
@@ -82,18 +82,18 @@
                 @endforeach
             </flux:select>
 
-            <flux:select label="Source" wire:model.live="source">
-                <flux:select.option value="">All sources</flux:select.option>
-                <flux:select.option value="back_office">Back office</flux:select.option>
-                <flux:select.option value="mobile_api">Mobile app</flux:select.option>
-                <flux:select.option value="system">System</flux:select.option>
+            <flux:select :label="__('Source')" wire:model.live="source">
+                <flux:select.option value="">{{ __('All sources') }}</flux:select.option>
+                <flux:select.option value="back_office">{{ __('Back office') }}</flux:select.option>
+                <flux:select.option value="mobile_api">{{ __('Mobile app') }}</flux:select.option>
+                <flux:select.option value="system">{{ __('System') }}</flux:select.option>
             </flux:select>
 
-            <flux:select label="Outcome" wire:model.live="outcome">
-                <flux:select.option value="">All outcomes</flux:select.option>
-                <flux:select.option value="success">Success</flux:select.option>
-                <flux:select.option value="failure">Failure</flux:select.option>
-                <flux:select.option value="denied">Denied</flux:select.option>
+            <flux:select :label="__('Outcome')" wire:model.live="outcome">
+                <flux:select.option value="">{{ __('All outcomes') }}</flux:select.option>
+                <flux:select.option value="success">{{ __('Success') }}</flux:select.option>
+                <flux:select.option value="failure">{{ __('Failure') }}</flux:select.option>
+                <flux:select.option value="denied">{{ __('Denied') }}</flux:select.option>
             </flux:select>
 
         </div>
@@ -102,13 +102,13 @@
 
             <flux:input
                 type="date"
-                label="From (UTC)"
+                :label="__('From (UTC)')"
                 wire:model.live="dateFrom"
             />
 
             <flux:input
                 type="date"
-                label="To (UTC)"
+                :label="__('To (UTC)')"
                 wire:model.live="dateTo"
             />
 
@@ -124,7 +124,7 @@
         <div class="flex items-center justify-between p-5">
 
             <flux:heading size="lg">
-                Activity history
+                {{ __('Activity history') }}
             </flux:heading>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -159,7 +159,7 @@
                         icon="arrow-down-tray"
                         wire:loading.attr="disabled"
                     >
-                        Download CSV
+                        {{ __('Download CSV') }}
                     </flux:button>
 
                 </form>
@@ -176,13 +176,13 @@
                               text-zinc-600 dark:text-zinc-300">
 
                     <tr>
-                        <th class="p-4">Time (UTC)</th>
-                        <th class="p-4">Action</th>
-                        <th class="p-4">Actor</th>
-                        <th class="p-4">Record</th>
-                        <th class="p-4">Source</th>
-                        <th class="p-4">Outcome</th>
-                        <th class="p-4">Details</th>
+                        <th class="p-4">{{ __('Time (UTC)') }}</th>
+                        <th class="p-4">{{ __('Action') }}</th>
+                        <th class="p-4">{{ __('Actor') }}</th>
+                        <th class="p-4">{{ __('Record') }}</th>
+                        <th class="p-4">{{ __('Source') }}</th>
+                        <th class="p-4">{{ __('Outcome') }}</th>
+                        <th class="p-4">{{ __('Details') }}</th>
                     </tr>
 
                 </thead>
@@ -228,10 +228,10 @@
 
                                 <div class="font-medium">
                                     {{ $entry->actor_name ?? match ($entry->actor_type) {
-                                        'supabase_user' => 'App user',
-                                        'laravel_staff' => 'Staff member',
-                                        'anonymous' => 'Unauthenticated',
-                                        default => 'System',
+                                        'supabase_user' => __('App user'),
+                                        'laravel_staff' => __('Staff member'),
+                                        'anonymous' => __('Unauthenticated'),
+                                        default => __('System'),
                                     } }}
                                 </div>
 
@@ -262,9 +262,9 @@
 
                                 <flux:badge>
                                     {{ match ($entry->source) {
-                                        'back_office' => 'Back office',
-                                        'mobile_api' => 'Mobile app',
-                                        default => 'System',
+                                        'back_office' => __('Back office'),
+                                        'mobile_api' => __('Mobile app'),
+                                        default => __('System'),
                                     } }}
                                 </flux:badge>
 
@@ -278,7 +278,7 @@
                                     'denied' => 'amber',
                                     default => 'zinc',
                                 }">
-                                    {{ ucfirst($entry->outcome) }}
+                                    {{ __(ucfirst($entry->outcome)) }}
                                 </flux:badge>
 
                             </td>
@@ -330,11 +330,10 @@
                         <tr>
                             <td colspan="7" class="p-12 text-center">
 
-                                <flux:heading>No activity found</flux:heading>
+                                <flux:heading>{{ __('No activity found') }}</flux:heading>
 
                                 <flux:text>
-                                    Audit entries will appear here as instrumented
-                                    operations are performed.
+                                    {{ __('Audit entries will appear here as instrumented operations are performed.') }}
                                 </flux:text>
 
                             </td>

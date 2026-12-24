@@ -7,7 +7,7 @@
         <div>
 
             <flux:heading size="xl">
-                Dashboard
+                {{ __('Dashboard') }}
             </flux:heading>
 
             <div class="mt-1 flex items-center gap-2">
@@ -15,7 +15,7 @@
                 <span class="size-2 rounded-full bg-green-500"></span>
 
                 <flux:text size="sm">
-                    Local ticketing operations · Live overview
+                    {{ __('Local ticketing operations · Live overview') }}
                 </flux:text>
 
             </div>
@@ -29,7 +29,7 @@
             :href="route('admin.events.create')"
             wire:navigate
         >
-            Create event
+            {{ __('Create event') }}
         </flux:button>
 
     </div>
@@ -58,7 +58,7 @@
                 $this->summary['orders'],
                 'admin.orders.index',
                 'shopping-cart',
-                'Confirmed demo orders'
+                'Confirmed orders'
             ],
             [
                 'Check-ins',
@@ -78,7 +78,7 @@
                 <div class="flex items-center justify-between">
 
                     <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                        {{ $label }}
+                        {{ __($label) }}
                     </div>
 
                     <div class="flex size-10 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
@@ -90,11 +90,11 @@
                 </div>
 
                 <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
-                    {{ number_format($value) }}
+                    {{ \App\Support\LocalisedFormat::number($value) }}
                 </div>
 
                 <div class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-                    {{ $description }}
+                    {{ __($description) }}
                 </div>
 
             </a>
@@ -116,7 +116,7 @@
             <div class="flex items-center justify-between">
 
                 <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                    Simulated order value
+                    {{ __('Simulated order value') }}
                 </div>
 
                 <div class="flex size-10 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
@@ -127,15 +127,12 @@
 
             <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
 
-                €{{ number_format(
-                    $this->summary['simulated_total'] / 100,
-                    2
-                ) }}
+                {{ \App\Support\LocalisedFormat::money($this->summary['simulated_total'], 'EUR') }}
 
             </div>
 
             <div class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-                Test transactions · No funds collected
+                {{ __('Test transactions · No funds collected') }}
             </div>
 
         </a>
@@ -149,7 +146,7 @@
             <div class="flex items-center justify-between">
 
                 <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                    Attendance
+                    {{ __('Attendance') }}
                 </div>
 
                 <div class="flex size-10 items-center justify-center rounded-[10px] bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
@@ -159,7 +156,7 @@
             </div>
 
             <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
-                {{ $this->summary['attendance_percent'] }}%
+                {{ \App\Support\LocalisedFormat::percent($this->summary['attendance_percent']) }}
             </div>
 
             <div class="mt-4 h-2 overflow-hidden rounded-full
@@ -177,10 +174,10 @@
 
             <div class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
 
-                {{ $this->summary['redeemed'] }}
-                of
-                {{ $this->summary['redeemed'] + $this->summary['valid'] }}
-                eligible tickets redeemed
+                {{ __(':redeemed of :total eligible tickets redeemed', [
+                    'redeemed' => $this->summary['redeemed'],
+                    'total' => $this->summary['redeemed'] + $this->summary['valid'],
+                ]) }}
 
             </div>
 
@@ -199,7 +196,7 @@
             <div class="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    Upcoming events
+                    {{ __('Upcoming events') }}
                 </flux:heading>
 
                 <flux:icon.calendar class="size-5 text-zinc-400" />
@@ -231,9 +228,8 @@
                                 </div>
 
                                 <flux:text size="sm">
-                                    {{ $event->starts_at->format('d M Y') }}
-                                    · {{ $event->ticket_types_count }}
-                                    ticket types
+                                    {{ $event->starts_at->copy()->locale(app()->getLocale())->translatedFormat('d M Y') }}
+                                    · {{ trans_choice(':count ticket types', $event->ticket_types_count) }}
                                 </flux:text>
 
                             </div>
@@ -245,7 +241,7 @@
                                 ? 'green'
                                 : 'zinc'"
                         >
-                            {{ ucfirst($event->status) }}
+                            {{ __(ucfirst($event->status)) }}
                         </flux:badge>
 
                     </a>
@@ -255,7 +251,7 @@
                     <div class="py-12 text-center">
 
                         <flux:text>
-                            No upcoming events.
+                            {{ __('No upcoming events.') }}
                         </flux:text>
 
                     </div>
@@ -272,7 +268,7 @@
                     :href="route('admin.events.index')"
                     wire:navigate
                 >
-                    View all events
+                    {{ __('View all events') }}
                 </flux:button>
 
             </div>
@@ -286,7 +282,7 @@
             <div class="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    Recent orders
+                    {{ __('Recent orders') }}
                 </flux:heading>
 
                 <flux:icon.shopping-cart class="size-5 text-zinc-400" />
@@ -322,7 +318,7 @@
                                 </flux:text>
 
                                 <div class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                                    {{ $order->created_at->format('d M Y, H:i') }}
+                                    {{ $order->created_at->copy()->locale(app()->getLocale())->translatedFormat('d M Y, H:i') }}
                                 </div>
 
                             </div>
@@ -333,8 +329,7 @@
 
                             <div class="font-semibold tabular-nums">
 
-                                {{ $order->currency }}
-                                {{ number_format($order->total / 100, 2) }}
+                                {{ \App\Support\LocalisedFormat::money($order->total, $order->currency) }}
 
                             </div>
 
@@ -343,11 +338,7 @@
                                     ? 'amber'
                                     : 'zinc'"
                             >
-                                {{ ucfirst(str_replace(
-                                    '_',
-                                    ' ',
-                                    $order->payment_status
-                                )) }}
+                                {{ __(ucfirst(str_replace('_', ' ', $order->payment_status))) }}
                             </flux:badge>
 
                         </div>
@@ -359,7 +350,7 @@
                     <div class="py-12 text-center">
 
                         <flux:text>
-                            No orders yet.
+                            {{ __('No orders yet.') }}
                         </flux:text>
 
                     </div>
@@ -376,7 +367,7 @@
                     :href="route('admin.orders.index')"
                     wire:navigate
                 >
-                    View all orders
+                    {{ __('View all orders') }}
                 </flux:button>
 
             </div>

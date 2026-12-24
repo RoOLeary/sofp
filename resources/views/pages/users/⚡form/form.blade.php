@@ -4,11 +4,11 @@
 
         <div>
             <flux:heading size="xl">
-                {{ $staff?->exists ? 'Edit user' : 'New user' }}
+                {{ $staff?->exists ? __('Edit user') : __('New user') }}
             </flux:heading>
 
             <flux:text>
-                Manage staff information and back-office access.
+                {{ __('Manage staff information and back-office access.') }}
             </flux:text>
         </div>
 
@@ -18,7 +18,7 @@
             :href="route('admin.users.index')"
             wire:navigate
         >
-            Users
+            {{ __('Users') }}
         </flux:button>
 
     </div>
@@ -29,7 +29,7 @@
 
         <div class="ple-form-section space-y-5">
 
-            <flux:heading size="lg">Profile</flux:heading>
+            <flux:heading size="lg">{{ __('Profile') }}</flux:heading>
 
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
 
@@ -105,7 +105,7 @@
                     @if ($removeAvatar)
 
                         <div class="flex flex-wrap items-center gap-3">
-                            <flux:text size="sm">Avatar will be removed on save.</flux:text>
+                            <flux:text size="sm">{{ __('Avatar will be removed on save.') }}</flux:text>
 
                             <flux:button
                                 type="button"
@@ -113,7 +113,7 @@
                                 size="sm"
                                 wire:click="cancelAvatarRemoval"
                             >
-                                Undo
+                                {{ __('Undo') }}
                             </flux:button>
                         </div>
 
@@ -128,7 +128,7 @@
                             wire:loading.attr="disabled"
                             wire:target="avatar"
                         >
-                            Remove avatar
+                            {{ __('Remove avatar') }}
                         </flux:button>
 
                     @endif
@@ -138,13 +138,13 @@
             </div>
 
             <flux:input
-                label="Full name"
+                :label="__('Full name')"
                 wire:model="name"
                 autocomplete="name"
             />
 
             <flux:input
-                label="Email address"
+                :label="__('Email address')"
                 type="email"
                 wire:model="email"
                 autocomplete="email"
@@ -153,13 +153,13 @@
 
             @if ($this->editingSelf)
                 <flux:text size="sm">
-                    Use your personal profile settings to change your email address.
+                    {{ __('Use your personal profile settings to change your email address.') }}
                 </flux:text>
             @endif
 
             @if ($staff?->exists)
                 <div class="flex items-center justify-between gap-3">
-                    <flux:text size="sm">Email verification</flux:text>
+                    <flux:text size="sm">{{ __('Email verification') }}</flux:text>
 
                     @if ($staff->hasVerifiedEmail())
                         <flux:badge color="green">Verified</flux:badge>
@@ -175,7 +175,7 @@
 
         <div class="ple-form-section space-y-4">
 
-            <flux:heading size="lg">Roles</flux:heading>
+            <flux:heading size="lg">{{ __('Roles') }}</flux:heading>
 
             @if ($this->editingSelf)
 
@@ -186,13 +186,13 @@
                 </div>
 
                 <flux:text size="sm">
-                    Your own administrative roles cannot be changed here.
+                    {{ __('Your own administrative roles cannot be changed here.') }}
                 </flux:text>
 
             @else
 
                 <flux:text size="sm">
-                    Assign existing back-office roles to this staff member.
+                    {{ __('Assign existing back-office roles to this staff member.') }}
                 </flux:text>
 
                 <flux:checkbox.group wire:model="roleNames">
@@ -204,7 +204,7 @@
                             />
                         </div>
                     @empty
-                        <flux:text>No assignable roles have been configured yet.</flux:text>
+                        <flux:text>{{ __('No assignable roles have been configured yet.') }}</flux:text>
                     @endforelse
                 </flux:checkbox.group>
 
@@ -212,7 +212,7 @@
                 <flux:error name="roleNames.*" />
 
                 <flux:text size="sm">
-                    Production access also depends on the existing admin access policy.
+                    {{ __('Production access also depends on the existing admin access policy.') }}
                 </flux:text>
 
             @endif
@@ -224,24 +224,24 @@
         <div class="ple-form-section space-y-5">
 
             <flux:heading size="lg">
-                {{ $staff?->exists ? 'Change password' : 'Set password' }}
+                {{ $staff?->exists ? __('Change password') : __('Set password') }}
             </flux:heading>
 
             @if ($staff?->exists)
                 <flux:text size="sm">
-                    Leave both fields blank to keep the current password.
+                    {{ __('Leave both fields blank to keep the current password.') }}
                 </flux:text>
             @endif
 
             <flux:input
-                label="New password"
+                :label="__('New password')"
                 type="password"
                 wire:model="password"
                 autocomplete="new-password"
             />
 
             <flux:input
-                label="Confirm password"
+                :label="__('Confirm password')"
                 type="password"
                 wire:model="password_confirmation"
                 autocomplete="new-password"
@@ -256,7 +256,7 @@
                 :href="route('admin.users.index')"
                 wire:navigate
             >
-                Cancel
+                {{ __('Cancel') }}
             </flux:button>
 
             <flux:button
@@ -267,7 +267,7 @@
                 wire:target="avatar,save"
             >
                 <span wire:loading.remove wire:target="save">
-                    {{ $staff?->exists ? 'Save user' : 'Create user' }}
+                    {{ $staff?->exists ? __('Save user') : __('Create user') }}
                 </span>
 
                 <span wire:loading wire:target="save">

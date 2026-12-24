@@ -1,5 +1,5 @@
 <div class="space-y-6">
-    <flux:button variant="ghost" size="sm" icon="arrow-left" :href="route('admin.customers.index')" wire:navigate>Back to customers</flux:button>
+    <flux:button variant="ghost" size="sm" icon="arrow-left" :href="route('admin.customers.index')" wire:navigate>{{ __('Back to customers') }}</flux:button>
     <div class="rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-4 p-6">
         <div class="flex min-w-0 items-center gap-4">
             <flux:avatar :name="$customer->name" size="lg" />
@@ -9,14 +9,14 @@
             </div>
         </div>
         <div>
-            <flux:text size="sm">Orders</flux:text>
+            <flux:text size="sm">{{ __('Orders') }}</flux:text>
             <div class="text-2xl font-semibold tabular-nums">{{ $this->orders->count() }}</div>
         </div>
     </div>
 
     <section class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
         <div class="border-b border-zinc-200 p-5 dark:border-zinc-700">
-            <flux:heading size="lg">Order history</flux:heading>
+            <flux:heading size="lg">{{ __('Order history') }}</flux:heading>
         </div>
         <div class="divide-y divide-zinc-200 dark:divide-zinc-700">
             @forelse($this->orders as $order)
@@ -37,14 +37,14 @@
                                     'paid' => 'green',
                                     'failed' => 'red',
                                     default => 'zinc',
-                                }">{{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}</flux:badge>
+                                }">{{ __(ucfirst(str_replace('_', ' ', $order->payment_status))) }}</flux:badge>
                         <flux:icon.chevron-right class="size-4 text-zinc-400" />
                     </div>
                 </a>
             @empty
                 <div class="p-10 text-center">
                     <flux:icon.shopping-bag class="mx-auto mb-3 size-8 text-zinc-400" />
-                    <flux:text>No orders yet.</flux:text>
+                    <flux:text>{{ __('No orders yet.') }}</flux:text>
                 </div>
             @endforelse
         </div>
@@ -52,29 +52,28 @@
 
     @can('delete-ticketing-records')
         <div class="rounded-xl border border-red-200 p-6 space-y-3 dark:border-red-900">
-            <flux:heading size="lg">Delete customer</flux:heading>
+            <flux:heading size="lg">{{ __('Delete customer') }}</flux:heading>
 
             @if ($this->orders->isEmpty())
                 <flux:text>
-                    Permanently remove this customer record.
+                    {{ __('Permanently remove this customer record.') }}
                 </flux:text>
 
                 <flux:button
                     variant="danger"
                     icon="trash"
                     wire:click="deleteRecord"
-                    wire:confirm="Permanently delete this customer?"
+                    wire:confirm="{{ __('Permanently delete this customer?') }}"
                 >
-                    Delete customer
+                    {{ __('Delete customer') }}
                 </flux:button>
             @else
                 <flux:text>
-                    This customer has associated orders.
-                    Remove those orders before deleting the customer.
+                    {{ __('This customer has associated orders. Remove those orders before deleting the customer.') }}
                 </flux:text>
 
                 <flux:button variant="danger" disabled>
-                    Delete customer
+                    {{ __('Delete customer') }}
                 </flux:button>
             @endif
 

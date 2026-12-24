@@ -3,10 +3,10 @@
     <div class="flex flex-wrap items-start justify-between gap-4">
 
         <div>
-            <flux:heading size="xl">Users</flux:heading>
+            <flux:heading size="xl">{{ __('Users') }}</flux:heading>
 
             <flux:subheading>
-                Manage staff accounts and back-office access.
+                {{ __('Manage staff accounts and back-office access.') }}
             </flux:subheading>
         </div>
 
@@ -16,7 +16,7 @@
             :href="route('admin.users.create')"
             wire:navigate
         >
-            New user
+            {{ __('New user') }}
         </flux:button>
 
     </div>
@@ -33,8 +33,8 @@
         <flux:input
             wire:model.live.debounce.300ms="search"
             icon="magnifying-glass"
-            placeholder="Search name or email..."
-            aria-label="Search users"
+            :placeholder="__('Search name or email...')"
+            aria-label="{{ __('Search users') }}"
         />
     </div>
 
@@ -47,11 +47,11 @@
                           text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900">
 
                 <tr>
-                    <th scope="col" class="px-4 py-3 font-medium">Name</th>
-                    <th scope="col" class="px-4 py-3 font-medium">Email</th>
-                    <th scope="col" class="px-4 py-3 font-medium">Roles</th>
-                    <th scope="col" class="px-4 py-3 font-medium">Email status</th>
-                    <th scope="col" class="px-4 py-3 text-right font-medium">Actions</th>
+                    <th scope="col" class="px-4 py-3 font-medium">{{ __('Name') }}</th>
+                    <th scope="col" class="px-4 py-3 font-medium">{{ __('Email') }}</th>
+                    <th scope="col" class="px-4 py-3 font-medium">{{ __('Roles') }}</th>
+                    <th scope="col" class="px-4 py-3 font-medium">{{ __('Email status') }}</th>
+                    <th scope="col" class="px-4 py-3 text-right font-medium">{{ __('Actions') }}</th>
                 </tr>
 
             </thead>
@@ -130,7 +130,7 @@
                                         {{ str($role)->headline() }}
                                     </flux:badge>
                                 @empty
-                                    <flux:text size="sm">No role</flux:text>
+                                    <flux:text size="sm">{{ __('No role') }}</flux:text>
                                 @endforelse
                             </div>
                         </td>
@@ -153,7 +153,7 @@
                                     icon="pencil-square"
                                     :href="route('admin.users.edit', $user)"
                                     wire:navigate
-                                    aria-label="Edit user"
+                                    aria-label="{{ __('Edit user') }}"
                                 />
 
                             @endif

@@ -159,7 +159,7 @@ new class extends Component
         $newAvatarPath = null;
         $diskName = config('filesystems.media_disk', 'public');
         if (($this->avatar || $this->removeAvatar) && !$staff->isFillable('avatar_path')) {
-            $this->addError('avatar', 'Avatar storage is not configured in the User model.');
+            $this->addError('avatar', __('Avatar storage is not configured in the User model.'));
             return;
         }
         if ($this->avatar && !$this->removeAvatar) {
@@ -169,7 +169,7 @@ new class extends Component
                 report($exception);
             }
             if (!$newAvatarPath) {
-                $this->addError('avatar', 'Unable to upload the avatar.');
+                $this->addError('avatar', __('Unable to upload the avatar.'));
                 return;
             }
         }
@@ -286,9 +286,9 @@ new class extends Component
         }
 
         $this->reset('password', 'password_confirmation', 'avatar', 'removeAvatar', 'verifyManually');
-        $message = $creating ? 'User created.' : 'User saved.';
+        $message = $creating ? __('User created.') : __('User saved.');
         if ($manuallyVerified) {
-            $message .= ' Email manually verified.';
+            $message .= ' ' . __('Email manually verified.');
         }
         session()->flash('success', $message);
         return $this->redirectRoute('admin.users.index', navigate: true);

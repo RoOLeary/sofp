@@ -5,11 +5,11 @@
 
         <div>
             <flux:heading size="xl">
-                Speakers
+                {{ __('Speakers') }}
             </flux:heading>
 
             <flux:text>
-                Manage speakers and their event appearances.
+                {{ __('Manage speakers and their event appearances.') }}
             </flux:text>
         </div>
 
@@ -20,7 +20,7 @@
                 :href="route('admin.speaker-categories.index')"
                 wire:navigate
             >
-                Categories
+                {{ __('Categories') }}
             </flux:button>
 
             <flux:button
@@ -29,7 +29,7 @@
                 :href="route('admin.speakers.create')"
                 wire:navigate
             >
-                New speaker
+                {{ __('New speaker') }}
             </flux:button>
 
         </div>
@@ -47,7 +47,7 @@
                 <flux:input
                     wire:model.live.debounce.300ms="search"
                     icon="magnifying-glass"
-                    placeholder="Search speakers..."
+                    :placeholder="__('Search speakers...')"
                     class="max-w-sm"
                 />
 
@@ -56,19 +56,19 @@
                     class="max-w-40"
                 >
                     <flux:select.option value="">
-                        All statuses
+                        {{ __('All statuses') }}
                     </flux:select.option>
 
                     <flux:select.option value="published">
-                        Published
+                        {{ __('Published') }}
                     </flux:select.option>
 
                     <flux:select.option value="draft">
-                        Draft
+                        {{ __('Draft') }}
                     </flux:select.option>
 
                     <flux:select.option value="private">
-                        Private
+                        {{ __('Private') }}
                     </flux:select.option>
                 </flux:select>
 
@@ -77,15 +77,15 @@
                     class="max-w-40"
                 >
                     <flux:select.option value="">
-                        All speakers
+                        {{ __('All speakers') }}
                     </flux:select.option>
 
                     <flux:select.option value="1">
-                        Featured
+                        {{ __('Featured') }}
                     </flux:select.option>
 
                     <flux:select.option value="0">
-                        Not featured
+                        {{ __('Not featured') }}
                     </flux:select.option>
                 </flux:select>
 
@@ -100,10 +100,10 @@
                 <thead class="bg-zinc-50 dark:bg-zinc-900">
 
                     <tr>
-                        <th class="p-4">Speaker</th>
-                        <th class="p-4">Category</th>
-                        <th class="p-4">Events</th>
-                        <th class="p-4 text-right">Actions</th>
+                        <th class="p-4">{{ __('Speaker') }}</th>
+                        <th class="p-4">{{ __('Category') }}</th>
+                        <th class="p-4">{{ __('Events') }}</th>
+                        <th class="p-4 text-right">{{ __('Actions') }}</th>
                     </tr>
 
                 </thead>
@@ -160,7 +160,7 @@
                                                     default => 'zinc',
                                                 }"
                                             >
-                                                {{ ucfirst($speaker->status) }}
+                                                {{ __(ucfirst($speaker->status)) }}
                                             </flux:badge>
 
                                             @if ($speaker->is_featured)
@@ -208,7 +208,7 @@
                                         :href="route('admin.speakers.edit', $speaker)"
                                         wire:navigate
                                     >
-                                        Edit
+                                        {{ __('Edit') }}
                                     </flux:button>
 
                                     <flux:button
@@ -216,8 +216,8 @@
                                         variant="ghost"
                                         icon="trash"
                                         wire:click="delete({{ $speaker->id }})"
-                                        wire:confirm="Delete this speaker and their event assignments?"
-                                        aria-label="Delete speaker"
+                                        wire:confirm="{{ __('Delete this speaker and their event assignments?') }}"
+                                        aria-label="{{ __('Delete speaker') }}"
                                     />
 
                                 </div>
@@ -232,7 +232,7 @@
                             <td colspan="4" class="p-12 text-center">
 
                                 <flux:text>
-                                    No speakers found.
+                                    {{ __('No speakers found.') }}
                                 </flux:text>
 
                             </td>

@@ -41,7 +41,7 @@ return new class extends Component
         if ($venue->events()->exists() || $venue->talks()->exists()) {
             $this->addError(
                 'delete',
-                'This venue is assigned to events or talks. Remove those assignments first.'
+                __('This venue is assigned to events or talks. Remove those assignments first.')
             );
 
             return;
@@ -53,6 +53,6 @@ return new class extends Component
 
         unset($this->venues);
 
-        session()->flash('success', 'Venue deleted.');
+        session()->flash('success', __('Venue deleted.'));
     }
 };

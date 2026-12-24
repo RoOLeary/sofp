@@ -300,7 +300,7 @@ new #[Title('Profile settings')] class extends Component {
                         />
 
                         <flux:text size="sm">
-                            JPG, PNG or WebP. Maximum 5 MB.
+                            {{ __('JPG, PNG or WebP. Maximum 5 MB.') }}
                         </flux:text>
 
                         <div

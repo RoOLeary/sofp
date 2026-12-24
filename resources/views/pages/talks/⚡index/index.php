@@ -87,6 +87,6 @@ new class extends Component
 
         unset($this->talks);
 
-        session()->flash('success', 'Talk deleted successfully.');
+        session()->flash('success', __('Talk deleted successfully.'));
     }
 };

@@ -5,11 +5,11 @@
 
         <div>
             <flux:heading size="lg">
-                Ticket Types
+                {{ __('Ticket Types') }}
             </flux:heading>
 
             <flux:text size="sm">
-                Manage ticket inventory for this event.
+                {{ __('Manage ticket inventory for this event.') }}
             </flux:text>
         </div>
 
@@ -19,7 +19,7 @@
             :href="route('admin.ticket-types.index')"
             wire:navigate
         >
-            Manage ticket types
+            {{ __('Manage ticket types') }}
         </flux:button>
 
     </div>
@@ -46,13 +46,13 @@
     >
 
         <flux:heading>
-            Add existing ticket type
+            {{ __('Add existing ticket type') }}
         </flux:heading>
 
         <flux:input
             wire:model.live.debounce.300ms="search"
             icon="magnifying-glass"
-            placeholder="Search unassigned ticket types..."
+            :placeholder="__('Search unassigned ticket types...')"
         />
 
         <div class="flex flex-wrap items-end gap-3">
@@ -62,7 +62,7 @@
                 <flux:select wire:model="ticketTypeId">
 
                     <flux:select.option value="">
-                        Select a ticket type
+                        {{ __('Select a ticket type') }}
                     </flux:select.option>
 
                     @foreach ($this->availableTicketTypes as $ticket)
@@ -90,14 +90,14 @@
                 icon="plus"
                 :disabled="$this->availableTicketTypes->isEmpty()"
             >
-                Add ticket type
+                {{ __('Add ticket type') }}
             </flux:button>
 
         </div>
 
         @if ($this->availableTicketTypes->isEmpty())
             <flux:text size="sm">
-                No matching unassigned ticket types available.
+                {{ __('No matching unassigned ticket types available.') }}
             </flux:text>
         @endif
 
@@ -134,7 +134,7 @@
                             size="sm"
                             :color="$ticket->is_active ? 'green' : 'zinc'"
                         >
-                            {{ $ticket->is_active ? 'Active' : 'Inactive' }}
+                            {{ $ticket->is_active ? __('Active') : __('Inactive') }}
                         </flux:badge>
 
                     </div>
@@ -147,7 +147,7 @@
                     @if ($ticket->order_items_count > 0)
 
                         <flux:text size="sm">
-                            Assignment protected — existing orders
+                            {{ __('Assignment protected — existing orders') }}
                         </flux:text>
 
                     @endif
@@ -169,7 +169,7 @@
                         size="sm"
                         variant="ghost"
                         wire:click="toggleActive({{ $ticket->id }})"
-                        wire:confirm="Change this ticket type's availability?"
+                        wire:confirm="{{ __('Change this ticket type\'s availability?') }}"
                     >
                         {{ $ticket->is_active
                             ? 'Deactivate'
@@ -183,8 +183,8 @@
                             variant="ghost"
                             icon="x-mark"
                             wire:click="detach({{ $ticket->id }})"
-                            wire:confirm="Remove this ticket type from the event? The ticket type itself will not be deleted."
-                            aria-label="Remove ticket type from event"
+                            wire:confirm="{{ __('Remove this ticket type from the event? The ticket type itself will not be deleted.') }}"
+                            aria-label="{{ __('Remove ticket type from event') }}"
                         />
 
                     @endif
@@ -197,7 +197,7 @@
 
             <div class="py-6 text-center">
                 <flux:text>
-                    No ticket types assigned to this event.
+                    {{ __('No ticket types assigned to this event.') }}
                 </flux:text>
             </div>
 

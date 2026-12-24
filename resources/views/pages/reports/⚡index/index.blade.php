@@ -5,11 +5,11 @@
     <div>
 
         <flux:heading size="xl">
-            Reporting
+            {{ __('Reporting') }}
         </flux:heading>
 
         <flux:text>
-            Live registrations, inventory and admissions · refreshes every 10 seconds.
+            {{ __('Live registrations, inventory and admissions · refreshes every 10 seconds.') }}
         </flux:text>
 
     </div>
@@ -21,12 +21,12 @@
         <div class="w-full max-w-2xl flex-1">
 
         <flux:select
-            label="Event"
+            :label="__('Event')"
             wire:model.live="eventId"
         >
 
             <flux:select.option value="">
-                All events
+                {{ __('All events') }}
             </flux:select.option>
 
             @foreach ($this->events as $event)
@@ -58,7 +58,7 @@
                 icon="arrow-down-tray"
                 wire:loading.attr="disabled"
             >
-                Download CSV
+                {{ __('Download CSV') }}
             </flux:button>
 
         </form>
@@ -86,7 +86,7 @@
             ],
 
             'Attendance' => [
-                'value' => $this->summary['attendance_percent'] . '%',
+                'value' => \App\Support\LocalisedFormat::percent($this->summary['attendance_percent']),
                 'icon' => 'chart-bar',
             ],
 
@@ -108,7 +108,7 @@
                 <div class="flex items-start justify-between gap-3">
 
                     <flux:text>
-                        {{ $label }}
+                        {{ __($label) }}
                     </flux:text>
 
                     <div class="flex size-10 shrink-0 items-center
@@ -127,7 +127,7 @@
                 <div class="mt-3 text-3xl font-semibold
                             tracking-tight">
 
-                    {{ $stat['value'] }}
+                    {{ is_numeric($stat['value']) ? \App\Support\LocalisedFormat::number($stat['value']) : $stat['value'] }}
 
                 </div>
 
@@ -150,14 +150,12 @@
         <div class="space-y-2">
 
             <flux:heading>
-                Live registration reporting
+                {{ __('Live registration reporting') }}
             </flux:heading>
 
             <flux:text size="sm">
 
-                Paid ticket reporting will be enabled with Stripe.
-                Attendance is calculated as redeemed / (valid + redeemed).
-                Remaining capacity reflects ticketing inventory.
+                {{ __('Paid ticket reporting will be enabled with Stripe. Attendance is calculated as redeemed / (valid + redeemed). Remaining capacity reflects ticketing inventory.') }}
 
             </flux:text>
 
@@ -174,11 +172,11 @@
                     p-5 dark:border-zinc-700">
 
             <flux:heading size="lg">
-                Ticket inventory
+                {{ __('Ticket inventory') }}
             </flux:heading>
 
             <flux:text size="sm">
-                Issued tickets, admissions and remaining capacity.
+                {{ __('Issued tickets, admissions and remaining capacity.') }}
             </flux:text>
 
         </div>
@@ -190,12 +188,12 @@
                 <thead class="bg-zinc-50 dark:bg-zinc-800">
 
                     <tr>
-                        <th class="p-4">Event</th>
-                        <th class="p-4">Ticket type</th>
-                        <th class="p-4">Type capacity</th>
-                        <th class="p-4">Issued</th>
-                        <th class="p-4">Checked in</th>
-                        <th class="p-4">Remaining capacity</th>
+                        <th class="p-4">{{ __('Event') }}</th>
+                        <th class="p-4">{{ __('Ticket type') }}</th>
+                        <th class="p-4">{{ __('Type capacity') }}</th>
+                        <th class="p-4">{{ __('Issued') }}</th>
+                        <th class="p-4">{{ __('Checked in') }}</th>
+                        <th class="p-4">{{ __('Remaining capacity') }}</th>
                     </tr>
 
                 </thead>
@@ -220,15 +218,15 @@
                             </td>
 
                             <td class="p-4">
-                                {{ $type['capacity'] }}
+                                {{ $type['capacity'] === null ? '—' : \App\Support\LocalisedFormat::number($type['capacity']) }}
                             </td>
 
                             <td class="p-4">
-                                {{ $type['issued'] }}
+                                {{ $type['issued'] === null ? '—' : \App\Support\LocalisedFormat::number($type['issued']) }}
                             </td>
 
                             <td class="p-4">
-                                {{ $type['redeemed'] }}
+                                {{ $type['redeemed'] === null ? '—' : \App\Support\LocalisedFormat::number($type['redeemed']) }}
                             </td>
 
                             <td class="p-4">
@@ -238,7 +236,7 @@
                                         ? 'green'
                                         : 'red'"
                                 >
-                                    {{ $type['remaining'] }}
+                                    {{ $type['remaining'] === null ? '—' : \App\Support\LocalisedFormat::number($type['remaining']) }}
                                 </flux:badge>
 
                             </td>
@@ -252,7 +250,7 @@
                             <td colspan="6"
                                 class="p-8 text-center text-zinc-500">
 
-                                No ticket types found.
+                                {{ __('No ticket types found.') }}
 
                             </td>
 

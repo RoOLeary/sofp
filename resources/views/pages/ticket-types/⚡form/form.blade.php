@@ -7,11 +7,11 @@
         <div>
 
             <flux:heading size="xl">
-                {{ $editingId ? 'Edit ticket type' : 'New ticket type' }}
+                {{ $editingId ? __('Edit ticket type') : __('New ticket type') }}
             </flux:heading>
 
             <flux:text>
-                Configure admission, pricing and ticket availability.
+                {{ __('Configure admission, pricing and ticket availability.') }}
             </flux:text>
 
         </div>
@@ -21,7 +21,7 @@
             :href="route('admin.ticket-types.index')"
             wire:navigate
         >
-            Ticket Types
+            {{ __('Ticket Types') }}
         </flux:button>
 
     </div>
@@ -40,30 +40,30 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Ticket details
+                        {{ __('Ticket details') }}
                     </flux:heading>
 
                     <flux:input
-                        label="Ticket name"
+                        :label="__('Ticket name')"
                         wire:model.live.debounce.300ms="name"
-                        placeholder="General Admission"
+                        :placeholder="__('General Admission')"
                     />
 
                     <flux:textarea
-                        label="Description"
+                        :label="__('Description')"
                         wire:model.live.debounce.400ms="description"
                         rows="4"
-                        placeholder="Describe what this ticket includes..."
+                        :placeholder="__('Describe what this ticket includes...')"
                     />
 
                     <flux:select
-                        label="Event (optional)"
+                        :label="__('Event (optional)')"
                         wire:model.live="eventId"
                         :disabled="$editingId !== null"
                     >
 
                         <flux:select.option value="">
-                            Unassigned — assign later
+                            {{ __('Unassigned — assign later') }}
                         </flux:select.option>
 
                         @foreach ($this->events as $event)
@@ -82,9 +82,7 @@
                                     dark:bg-amber-950">
 
                             <flux:text size="sm">
-                                This ticket type will be saved as
-                                unassigned. You can attach it to an
-                                event from the Event setup screen.
+                                {{ __('This ticket type will be saved as unassigned. You can attach it to an event from the Event setup screen.') }}
                             </flux:text>
 
                         </div>
@@ -94,8 +92,7 @@
                     @if ($editingId)
 
                         <flux:text size="sm">
-                            Event assignments are managed from the
-                            Event overview or editing screen.
+                            {{ __('Event assignments are managed from the Event overview or editing screen.') }}
                         </flux:text>
 
                     @endif
@@ -107,13 +104,13 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Pricing and inventory
+                        {{ __('Pricing and inventory') }}
                     </flux:heading>
 
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         <flux:input
-                            label="Price ({{ $currency }})"
+                            :label="__('Price (:currency)', ['currency' => $currency])"
                             type="number"
                             min="0"
                             step="0.01"
@@ -121,13 +118,13 @@
                         />
 
                         <flux:input
-                            label="Currency"
+                            :label="__('Currency')"
                             :value="$currency"
                             disabled
                         />
 
                         <flux:input
-                            label="Tax rate (%)"
+                            :label="__('Tax rate (%)')"
                             type="number"
                             min="0"
                             max="100"
@@ -136,14 +133,14 @@
                         />
 
                         <flux:input
-                            label="Ticket capacity"
+                            :label="__('Ticket capacity')"
                             type="number"
                             min="1"
                             wire:model.live.debounce.300ms="capacity"
                         />
 
                         <flux:input
-                            label="Maximum per order"
+                            :label="__('Maximum per order')"
                             type="number"
                             min="1"
                             wire:model.live.debounce.300ms="maxPerOrder"
@@ -152,7 +149,7 @@
                     </div>
 
                     <flux:text size="sm">
-                        Set the price to zero for free admission.
+                        {{ __('Set the price to zero for free admission.') }}
                     </flux:text>
 
                 </div>
@@ -162,12 +159,11 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Discount codes
+                        {{ __('Discount codes') }}
                     </flux:heading>
 
                     <flux:text size="sm">
-                        Optional promotional codes for this ticket type.
-                        Add up to 20 new codes, or leave this section empty.
+                        {{ __('Optional promotional codes for this ticket type. Add up to 20 new codes, or leave this section empty.') }}
                     </flux:text>
 
                     @foreach ($this->discounts as $discount)
@@ -202,7 +198,7 @@
                                 variant="ghost"
                                 wire:click="setDiscountActive({{ $discount->id }}, {{ $discount->is_active ? 'false' : 'true' }})"
                             >
-                                {{ $discount->is_active ? 'Deactivate' : 'Activate' }}
+                                {{ $discount->is_active ? __('Deactivate') : __('Activate') }}
                             </flux:button>
                         </div>
                     @endforeach
@@ -211,26 +207,26 @@
                         <div wire:key="draft-discount-{{ $row['key'] }}"
                              class="space-y-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
                             <div class="flex items-center justify-between gap-3">
-                                <flux:heading size="sm">New discount code</flux:heading>
+                                <flux:heading size="sm">{{ __('New discount code') }}</flux:heading>
                                 <flux:button type="button" size="sm" variant="ghost"
-                                    icon="trash" aria-label="Remove new discount"
+                                    icon="trash" aria-label="{{ __('Remove new discount') }}"
                                     wire:click="removeDiscount({{ $index }})" />
                             </div>
                             <div class="grid gap-4 sm:grid-cols-2">
-                                <flux:input label="Code"
+                                <flux:input :label="__('Code')"
                                     wire:model="newDiscounts.{{ $index }}.code"
                                     placeholder="EARLYBIRD20" />
-                                <flux:select label="Discount type"
+                                <flux:select :label="__('Discount type')"
                                     wire:model.live="newDiscounts.{{ $index }}.type">
-                                    <flux:select.option value="percentage">Percentage</flux:select.option>
-                                    <flux:select.option value="fixed">Fixed amount</flux:select.option>
+                                    <flux:select.option value="percentage">{{ __('Percentage') }}</flux:select.option>
+                                    <flux:select.option value="fixed">{{ __('Fixed amount') }}</flux:select.option>
                                 </flux:select>
                                 <flux:input
-                                    :label="$row['type'] === 'percentage' ? 'Discount (%)' : 'Discount (' . $currency . ')'"
+                                    :label="$row['type'] === 'percentage' ? __('Discount (%)') : __('Discount (:currency)', ['currency' => $currency])"
                                     type="number" min="0.01" step="0.01"
                                     :max="$row['type'] === 'percentage' ? 100 : 9999999.99"
                                     wire:model="newDiscounts.{{ $index }}.value" />
-                                <flux:input label="Expires (UTC, optional)" type="datetime-local"
+                                <flux:input :label="__('Expires (UTC, optional)')" type="datetime-local"
                                     wire:model="newDiscounts.{{ $index }}.expires_at" />
                             </div>
                         </div>
@@ -240,7 +236,7 @@
 
                     <flux:button type="button" icon="plus" wire:click="addDiscount"
                         :disabled="count($newDiscounts) >= 20">
-                        Add discount code
+                        {{ __('Add discount code') }}
                     </flux:button>
 
                 </div>
@@ -250,19 +246,19 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Sales period
+                        {{ __('Sales period') }}
                     </flux:heading>
 
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         <flux:input
-                            label="Sales open (UTC)"
+                            :label="__('Sales open (UTC)')"
                             type="datetime-local"
                             wire:model="salesStart"
                         />
 
                         <flux:input
-                            label="Sales close (UTC)"
+                            :label="__('Sales close (UTC)')"
                             type="datetime-local"
                             wire:model="salesEnd"
                         />
@@ -270,8 +266,7 @@
                     </div>
 
                     <flux:text size="sm">
-                        Leave these fields empty if no specific
-                        sales period is required.
+                        {{ __('Leave these fields empty if no specific sales period is required.') }}
                     </flux:text>
 
                 </div>
@@ -281,15 +276,15 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Availability
+                        {{ __('Availability') }}
                     </flux:heading>
 
                     @if ($eventId !== '')
 
                         <flux:switch
                             wire:model.live="isActive"
-                            label="Ticket type active"
-                            description="Enable this ticket type, subject to event status, inventory and sales dates."
+                            :label="__('Ticket type active')"
+                            :description="__('Enable this ticket type, subject to event status, inventory and sales dates.')"
                         />
 
                     @else
@@ -299,8 +294,7 @@
                         </flux:badge>
 
                         <flux:text size="sm">
-                            Unassigned ticket types cannot be
-                            purchased or activated.
+                            {{ __('Unassigned ticket types cannot be purchased or activated.') }}
                         </flux:text>
 
                     @endif
@@ -318,7 +312,7 @@
                     <div class="flex items-center justify-between">
 
                         <flux:heading size="lg">
-                            Ticket preview
+                            {{ __('Ticket preview') }}
                         </flux:heading>
 
                         <flux:badge color="zinc">
@@ -495,8 +489,7 @@
                     </div>
 
                     <flux:text size="sm">
-                        This is a preview of the ticket type,
-                        not an issued admission ticket.
+                        {{ __('This is a preview of the ticket type, not an issued admission ticket.') }}
                     </flux:text>
 
                 </div>
@@ -514,7 +507,7 @@
                 :href="route('admin.ticket-types.index')"
                 wire:navigate
             >
-                Cancel
+                {{ __('Cancel') }}
             </flux:button>
 
             <flux:button
@@ -524,7 +517,7 @@
                 wire:loading.attr="disabled"
                 wire:target="save"
             >
-                Save ticket type
+                {{ __('Save ticket type') }}
             </flux:button>
 
         </div>

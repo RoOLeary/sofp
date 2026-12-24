@@ -6,11 +6,11 @@
 
         <div>
             <flux:heading size="xl">
-                Talks & Sessions
+                {{ __('Talks & Sessions') }}
             </flux:heading>
 
             <flux:subheading>
-                Manage event talks, workshops, panels and presentations.
+                {{ __('Manage event talks, workshops, panels and presentations.') }}
             </flux:subheading>
         </div>
 
@@ -20,7 +20,7 @@
             :href="route('admin.talks.create')"
             wire:navigate
         >
-            New talk
+            {{ __('New talk') }}
         </flux:button>
 
     </div>
@@ -40,12 +40,12 @@
         <flux:input
             wire:model.live.debounce.300ms="search"
             icon="magnifying-glass"
-            placeholder="Search talks or speakers..."
+            :placeholder="__('Search talks or speakers...')"
         />
 
         <flux:select wire:model.live="eventId">
             <flux:select.option value="">
-                All events
+                {{ __('All events') }}
             </flux:select.option>
 
             @foreach ($this->events as $event)
@@ -56,10 +56,10 @@
         </flux:select>
 
         <flux:select wire:model.live="status">
-            <flux:select.option value="">All statuses</flux:select.option>
-            <flux:select.option value="draft">Draft</flux:select.option>
-            <flux:select.option value="published">Published</flux:select.option>
-            <flux:select.option value="cancelled">Cancelled</flux:select.option>
+            <flux:select.option value="">{{ __('All statuses') }}</flux:select.option>
+            <flux:select.option value="draft">{{ __('Draft') }}</flux:select.option>
+            <flux:select.option value="published">{{ __('Published') }}</flux:select.option>
+            <flux:select.option value="cancelled">{{ __('Cancelled') }}</flux:select.option>
         </flux:select>
 
     </div>
@@ -75,12 +75,12 @@
                           dark:border-zinc-700 dark:bg-zinc-800">
 
                 <tr>
-                    <th class="px-4 py-3 font-medium">Talk</th>
-                    <th class="px-4 py-3 font-medium">Event</th>
-                    <th class="px-4 py-3 font-medium">Speakers</th>
-                    <th class="px-4 py-3 font-medium">Scheduled</th>
-                    <th class="px-4 py-3 font-medium">Status</th>
-                    <th class="px-4 py-3 text-right font-medium">Actions</th>
+                    <th class="px-4 py-3 font-medium">{{ __('Talk') }}</th>
+                    <th class="px-4 py-3 font-medium">{{ __('Event') }}</th>
+                    <th class="px-4 py-3 font-medium">{{ __('Speakers') }}</th>
+                    <th class="px-4 py-3 font-medium">{{ __('Scheduled') }}</th>
+                    <th class="px-4 py-3 font-medium">{{ __('Status') }}</th>
+                    <th class="px-4 py-3 text-right font-medium">{{ __('Actions') }}</th>
                 </tr>
 
             </thead>
@@ -146,7 +146,7 @@
                                     default => 'zinc',
                                 }"
                             >
-                                {{ ucfirst($talk->status) }}
+                                {{ __(ucfirst($talk->status)) }}
                             </flux:badge>
 
                         </td>
@@ -168,7 +168,7 @@
                                     variant="ghost"
                                     icon="trash"
                                     wire:click="deleteTalk({{ $talk->id }})"
-                                    wire:confirm="Are you sure you want to delete this talk?"
+                                    wire:confirm="{{ __('Are you sure you want to delete this talk?') }}"
                                 />
 
                             </div>

@@ -2,7 +2,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>
-    {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
+    @php
+        $localisableTitles = [
+            'Profile settings',
+            'Security settings',
+            'Appearance settings',
+            'Language settings',
+        ];
+
+        $pageTitle = $title ?? null;
+
+        if (is_string($pageTitle) && in_array($pageTitle, $localisableTitles, true)) {
+            $pageTitle = __($pageTitle);
+        }
+    @endphp
+
+    {{ filled($pageTitle) ? $pageTitle.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
 </title>
 
 <link

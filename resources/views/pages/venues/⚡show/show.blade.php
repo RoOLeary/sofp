@@ -19,7 +19,7 @@
                 :href="route('admin.venues.index')"
                 wire:navigate
             >
-                Venues
+                {{ __('Venues') }}
             </flux:button>
 
             <flux:button
@@ -28,7 +28,7 @@
                 :href="route('admin.venues.edit', $venue)"
                 wire:navigate
             >
-                Edit venue
+                {{ __('Edit venue') }}
             </flux:button>
 
         </div>
@@ -41,7 +41,7 @@
         <div class="rounded-xl border border-zinc-200
                     dark:border-zinc-700 p-5">
 
-            <flux:text>Related events</flux:text>
+            <flux:text>{{ __('Related events') }}</flux:text>
 
             <div class="mt-2 text-3xl font-semibold">
                 {{ $this->events->count() }}
@@ -52,7 +52,7 @@
         <div class="rounded-xl border border-zinc-200
                     dark:border-zinc-700 p-5">
 
-            <flux:text>Related talks</flux:text>
+            <flux:text>{{ __('Related talks') }}</flux:text>
 
             <div class="mt-2 text-3xl font-semibold">
                 {{ $this->talks->count() }}
@@ -63,7 +63,7 @@
         <div class="rounded-xl border border-zinc-200
                     dark:border-zinc-700 p-5">
 
-            <flux:text>Coordinates</flux:text>
+            <flux:text>{{ __('Coordinates') }}</flux:text>
 
             <div class="mt-3">
 
@@ -146,11 +146,11 @@
                     dark:border-zinc-700">
 
             <flux:heading size="lg">
-                Related events
+                {{ __('Related events') }}
             </flux:heading>
 
             <flux:text size="sm">
-                Events associated with this venue directly or through talks.
+                {{ __('Events associated with this venue directly or through talks.') }}
             </flux:text>
 
         </div>
@@ -200,7 +200,7 @@
                     <div class="flex items-center gap-3">
 
                         <flux:badge>
-                            {{ ucfirst($event->status) }}
+                            {{ __(ucfirst($event->status)) }}
                         </flux:badge>
 
                         <flux:icon.chevron-right class="size-4" />
@@ -213,7 +213,7 @@
 
                 <div class="p-8 text-center">
                     <flux:text>
-                        No related events yet.
+                        {{ __('No related events yet.') }}
                     </flux:text>
                 </div>
 
@@ -231,11 +231,11 @@
                     dark:border-zinc-700 p-5">
 
             <flux:heading size="lg">
-                Talks &amp; Sessions
+                {{ __('Talks & Sessions') }}
             </flux:heading>
 
             <flux:text size="sm">
-                Programme items taking place at this venue.
+                {{ __('Programme items taking place at this venue.') }}
             </flux:text>
 
         </div>
@@ -280,7 +280,7 @@
 
                 <div class="p-8 text-center">
                     <flux:text>
-                        No related talks yet.
+                        {{ __('No related talks yet.') }}
                     </flux:text>
                 </div>
 

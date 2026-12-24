@@ -5,15 +5,15 @@
     <div class="ple-page-header">
 
         <div>
-            <flux:heading size="xl">Payments</flux:heading>
+            <flux:heading size="xl">{{ __('Payments') }}</flux:heading>
 
             <flux:text>
-                Transaction overview and payment activity.
+                {{ __('Transaction overview and payment activity.') }}
             </flux:text>
         </div>
 
         <flux:badge color="amber">
-            Test mode
+            {{ __('Test mode') }}
         </flux:badge>
 
     </div>
@@ -25,11 +25,11 @@
         <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
             <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                Simulated payments (EUR)
+                {{ __('Simulated payments (EUR)') }}
             </div>
 
             <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
-                {{ $this->summary['transactions'] }}
+                {{ \App\Support\LocalisedFormat::number($this->summary['transactions']) }}
             </div>
 
         </div>
@@ -37,11 +37,11 @@
         <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
             <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                Simulated volume
+                {{ __('Simulated volume') }}
             </div>
 
             <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
-                €{{ number_format($this->summary['volume'] / 100, 2) }}
+                {{ \App\Support\LocalisedFormat::money($this->summary['volume'], 'EUR') }}
             </div>
 
         </div>
@@ -49,7 +49,7 @@
         <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
             <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                Actual revenue
+                {{ __('Actual revenue') }}
             </div>
 
             <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
@@ -61,7 +61,7 @@
         <div class="rounded-xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
 
             <div class="text-[0.8125rem] font-semibold text-zinc-500 dark:text-zinc-400">
-                Refunds
+                {{ __('Refunds') }}
             </div>
 
             <div class="mt-3 text-[2rem] leading-[1.2] font-bold tracking-tight tabular-nums">
@@ -85,12 +85,11 @@
             <div class="space-y-1">
 
                 <flux:heading>
-                    Payment gateway not connected
+                    {{ __('Payment gateway not connected') }}
                 </flux:heading>
 
                 <flux:text>
-                    The transactions listed below are simulated.
-                    No funds have been collected.
+                    {{ __('The transactions listed below are simulated. No funds have been collected.') }}
                 </flux:text>
 
             </div>
@@ -104,14 +103,14 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
 
         <flux:heading size="lg">
-            Transactions
+            {{ __('Transactions') }}
         </flux:heading>
 
         <div class="w-full sm:w-80">
 
             <flux:input
                 icon="magnifying-glass"
-                placeholder="Search transactions..."
+                :placeholder="__('Search transactions...')"
                 wire:model.live.debounce.300ms="search"
             />
 
@@ -128,13 +127,13 @@
             <thead class="bg-zinc-50 dark:bg-zinc-800">
 
                 <tr>
-                    <th class="p-4">Order</th>
-                    <th class="p-4">Customer</th>
-                    <th class="p-4">Event</th>
-                    <th class="p-4">Date</th>
-                    <th class="p-4">Amount</th>
-                    <th class="p-4">Provider</th>
-                    <th class="p-4">Status</th>
+                    <th class="p-4">{{ __('Order') }}</th>
+                    <th class="p-4">{{ __('Customer') }}</th>
+                    <th class="p-4">{{ __('Event') }}</th>
+                    <th class="p-4">{{ __('Date') }}</th>
+                    <th class="p-4">{{ __('Amount') }}</th>
+                    <th class="p-4">{{ __('Provider') }}</th>
+                    <th class="p-4">{{ __('Status') }}</th>
                     <th class="p-4"></th>
                 </tr>
 
@@ -166,21 +165,19 @@
                         </td>
 
                         <td class="p-4">
-                            {{ $payment->created_at->format('d M Y, H:i') }}
+                            {{ $payment->created_at->copy()->locale(app()->getLocale())->translatedFormat('d M Y, H:i') }}
                         </td>
 
                         <td class="p-4 font-semibold tabular-nums">
 
-                            {{ $payment->currency }}
-
-                            {{ number_format($payment->total / 100, 2) }}
+                            {{ \App\Support\LocalisedFormat::money($payment->total, $payment->currency) }}
 
                         </td>
 
                         <td class="p-4">
 
                             <flux:badge color="zinc">
-                                Demo
+                                {{ __('Demo') }}
                             </flux:badge>
 
                         </td>
@@ -188,7 +185,7 @@
                         <td class="p-4">
 
                             <flux:badge color="amber">
-                                Simulated
+                                {{ __('Simulated') }}
                             </flux:badge>
 
                         </td>
@@ -202,7 +199,7 @@
                                 :href="route('admin.orders.show', $payment)"
                                 wire:navigate
                             >
-                                View
+                                {{ __('View') }}
                             </flux:button>
 
                         </td>
@@ -216,7 +213,7 @@
                         <td colspan="8"
                             class="p-12 text-center text-zinc-500 dark:text-zinc-400">
 
-                            No simulated payments found.
+                            {{ __('No simulated payments found.') }}
 
                         </td>
 

@@ -7,11 +7,11 @@
         <div>
 
             <flux:heading size="xl">
-                Ticket Types
+                {{ __('Ticket Types') }}
             </flux:heading>
 
             <flux:text>
-                Manage event admission, pricing and ticket inventory.
+                {{ __('Manage event admission, pricing and ticket inventory.') }}
             </flux:text>
 
         </div>
@@ -23,7 +23,7 @@
                 $eventId !== '' ? ['event' => $eventId] : [])"
             wire:navigate
         >
-            New ticket type
+            {{ __('New ticket type') }}
         </flux:button>
 
     </div>
@@ -67,19 +67,19 @@
                         xl:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]">
 
                 <flux:input
-                    label="Search"
+                    :label="__('Search')"
                     wire:model.live.debounce.300ms="search"
                     icon="magnifying-glass"
-                    placeholder="Search ticket types or events..."
+                    :placeholder="__('Search ticket types or events...')"
                 />
 
                 <flux:select
-                    label="Event"
+                    :label="__('Event')"
                     wire:model.live="eventId"
                 >
 
                     <flux:select.option value="">
-                        All events
+                        {{ __('All events') }}
                     </flux:select.option>
 
                     @foreach ($this->events as $event)
@@ -93,24 +93,24 @@
                 </flux:select>
 
                 <flux:select
-                    label="Status"
+                    :label="__('Status')"
                     wire:model.live="status"
                 >
 
                     <flux:select.option value="">
-                        All statuses
+                        {{ __('All statuses') }}
                     </flux:select.option>
 
                     <flux:select.option value="active">
-                        Active
+                        {{ __('Active') }}
                     </flux:select.option>
 
                     <flux:select.option value="inactive">
-                        Inactive
+                        {{ __('Inactive') }}
                     </flux:select.option>
 
                     <flux:select.option value="unassigned">
-                        Unassigned
+                        {{ __('Unassigned') }}
                     </flux:select.option>
 
                 </flux:select>
@@ -120,15 +120,14 @@
                     icon="x-mark"
                     wire:click="resetFilters"
                 >
-                    Clear filters
+                    {{ __('Clear filters') }}
                 </flux:button>
 
             </div>
 
             <flux:text size="sm">
 
-                {{ $this->ticketTypes->count() }}
-                {{ Str::plural('ticket type', $this->ticketTypes->count()) }}
+                {{ trans_choice(':count ticket types', $this->ticketTypes->count()) }}
                 found
 
             </flux:text>
@@ -145,12 +144,12 @@
 
                     <tr>
 
-                        <th class="p-4">Ticket type</th>
-                        <th class="p-4">Event</th>
-                        <th class="p-4">Price</th>
-                        <th class="p-4">Capacity</th>
-                        <th class="p-4">Status</th>
-                        <th class="p-4 text-right">Actions</th>
+                        <th class="p-4">{{ __('Ticket type') }}</th>
+                        <th class="p-4">{{ __('Event') }}</th>
+                        <th class="p-4">{{ __('Price') }}</th>
+                        <th class="p-4">{{ __('Capacity') }}</th>
+                        <th class="p-4">{{ __('Status') }}</th>
+                        <th class="p-4 text-right">{{ __('Actions') }}</th>
 
                     </tr>
 
@@ -223,7 +222,7 @@
                                 @else
 
                                     <flux:text size="sm">
-                                        No event assigned
+                                        {{ __('No event assigned') }}
                                     </flux:text>
 
                                 @endif
@@ -302,7 +301,7 @@
                                         :href="route('admin.ticket-types.edit', $ticket)"
                                         wire:navigate
                                     >
-                                        Edit
+                                        {{ __('Edit') }}
                                     </flux:button>
 
                                     <flux:button
@@ -310,8 +309,8 @@
                                         variant="ghost"
                                         icon="document-duplicate"
                                         wire:click="duplicate({{ $ticket->id }})"
-                                        wire:confirm="Create an unassigned copy of this ticket type?"
-                                        aria-label="Duplicate ticket type"
+                                        wire:confirm="{{ __('Create an unassigned copy of this ticket type?') }}"
+                                        aria-label="{{ __('Duplicate ticket type') }}"
                                     />
 
                                     @if ($ticket->event_id)
@@ -320,7 +319,7 @@
                                             size="sm"
                                             variant="ghost"
                                             wire:click="toggleActive({{ $ticket->id }})"
-                                            wire:confirm="Change this ticket type's availability?"
+                                            wire:confirm="{{ __('Change this ticket type\'s availability?') }}"
                                         >
 
                                             {{ $ticket->is_active
@@ -350,12 +349,11 @@
                                     />
 
                                     <flux:heading>
-                                        No ticket types found
+                                        {{ __('No ticket types found') }}
                                     </flux:heading>
 
                                     <flux:text>
-                                        Create a ticket type or adjust
-                                        your search filters.
+                                        {{ __('Create a ticket type or adjust your search filters.') }}
                                     </flux:text>
 
                                     <flux:button
@@ -364,7 +362,7 @@
                                         :href="route('admin.ticket-types.create')"
                                         wire:navigate
                                     >
-                                        New ticket type
+                                        {{ __('New ticket type') }}
                                     </flux:button>
 
                                 </div>

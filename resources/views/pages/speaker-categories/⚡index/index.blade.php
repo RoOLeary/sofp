@@ -5,11 +5,11 @@
         <div>
 
             <flux:heading size="xl">
-                Speaker categories
+                {{ __('Speaker categories') }}
             </flux:heading>
 
             <flux:text>
-                Classify speakers by specialism or subject.
+                {{ __('Classify speakers by specialism or subject.') }}
             </flux:text>
 
         </div>
@@ -19,7 +19,7 @@
             :href="route('admin.speakers.index')"
             wire:navigate
         >
-            Speakers
+            {{ __('Speakers') }}
         </flux:button>
 
     </div>
@@ -29,14 +29,14 @@
 
         <flux:heading size="lg">
 
-            {{ $editingId ? 'Edit category' : 'New category' }}
+            {{ $editingId ? __('Edit category') : __('New category') }}
 
         </flux:heading>
 
         <flux:input
-            label="Category name"
+            :label="__('Category name')"
             wire:model="name"
-            placeholder="Technology"
+            :placeholder="__('Technology')"
         />
 
         <flux:error name="slug" />
@@ -50,7 +50,7 @@
                     wire:click="cancelEdit"
                     type="button"
                 >
-                    Cancel
+                    {{ __('Cancel') }}
                 </flux:button>
 
             @endif
@@ -60,7 +60,7 @@
                 type="submit"
                 icon="check"
             >
-                Save category
+                {{ __('Save category') }}
             </flux:button>
 
         </div>
@@ -99,7 +99,7 @@
                         icon="pencil-square"
                         wire:click="edit({{ $category->id }})"
                     >
-                        Edit
+                        {{ __('Edit') }}
                     </flux:button>
 
                     <flux:button
@@ -107,8 +107,8 @@
                         variant="ghost"
                         icon="trash"
                         wire:click="delete({{ $category->id }})"
-                        wire:confirm="Delete this category?"
-                        aria-label="Delete category"
+                        wire:confirm="{{ __('Delete this category?') }}"
+                        aria-label="{{ __('Delete category') }}"
                     />
 
                 </div>
@@ -120,7 +120,7 @@
             <div class="p-8 text-center">
 
                 <flux:text>
-                    No speaker categories yet.
+                    {{ __('No speaker categories yet.') }}
                 </flux:text>
 
             </div>

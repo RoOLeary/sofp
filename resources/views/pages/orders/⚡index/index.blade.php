@@ -5,11 +5,11 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
         <flux:heading size="xl">
-            Orders
+            {{ __('Orders') }}
         </flux:heading>
 
         <flux:text>
-            Review orders, customers and issued tickets.
+            {{ __('Review orders, customers and issued tickets.') }}
         </flux:text>
         </div>
         <a href="#manual-order" class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800">
@@ -22,8 +22,8 @@
 
     <section class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 p-4 dark:border-zinc-700">
-            <flux:heading size="lg">Order history</flux:heading>
-            <flux:text size="sm">{{ number_format($this->orders->count()) }} on this page</flux:text>
+            <flux:heading size="lg">{{ __('Order history') }}</flux:heading>
+            <flux:text size="sm">{{ __(':count on this page', ['count' => number_format($this->orders->count())]) }}</flux:text>
         </div>
         <div class="overflow-x-auto">
 
@@ -32,13 +32,13 @@
             <thead class="bg-zinc-50 dark:bg-zinc-900">
 
                 <tr>
-                    <th class="p-4">Reference</th>
-                    <th class="p-4">Customer</th>
-                    <th class="p-4">Event</th>
-                    <th class="p-4">Tickets</th>
-                    <th class="p-4">Total</th>
-                    <th class="p-4">Payment</th>
-                    <th class="p-4 text-right">Actions</th>
+                    <th class="p-4">{{ __('Reference') }}</th>
+                    <th class="p-4">{{ __('Customer') }}</th>
+                    <th class="p-4">{{ __('Event') }}</th>
+                    <th class="p-4">{{ __('Tickets') }}</th>
+                    <th class="p-4">{{ __('Total') }}</th>
+                    <th class="p-4">{{ __('Payment') }}</th>
+                    <th class="p-4 text-right">{{ __('Actions') }}</th>
                 </tr>
 
             </thead>
@@ -63,7 +63,7 @@
                             >
                                 {{ $order->reference }}
                             </a>
-                            <flux:text size="sm">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</flux:text>
+                            <flux:text size="sm">{{ __(ucfirst(str_replace('_', ' ', $order->status))) }}</flux:text>
 
                         </td>
 
@@ -98,17 +98,13 @@
                                 }"
                             >
 
-                                {{ ucfirst(str_replace(
-                                    '_',
-                                    ' ',
-                                    $order->payment_status
-                                )) }}
+                                {{ __(ucfirst(str_replace('_', ' ', $order->payment_status))) }}
 
                             </flux:badge>
 
                         </td>
                         <td class="p-4 text-right">
-                            <flux:button size="sm" icon="chevron-right" :href="route('admin.orders.show', $order)" wire:navigate>View</flux:button>
+                            <flux:button size="sm" icon="chevron-right" :href="route('admin.orders.show', $order)" wire:navigate>{{ __('View') }}</flux:button>
                         </td>
 
                     </tr>
@@ -148,20 +144,20 @@
     >
 
         <flux:heading size="lg">
-            Create manual order
+            {{ __('Create manual order') }}
         </flux:heading>
-        <flux:text size="sm">Manual registrations. Simulated payments do not collect money.</flux:text>
+        <flux:text size="sm">{{ __('Manual registrations. Simulated payments do not collect money.') }}</flux:text>
 
         <div class="grid gap-4 lg:grid-cols-2">
         {{-- Customer --}}
 
         <flux:select
-            label="Customer"
+            :label="__('Customer')"
             wire:model="customerId"
         >
 
             <flux:select.option value="">
-                Select a customer
+                {{ __('Select a customer') }}
             </flux:select.option>
 
             @foreach ($this->customers as $customer)
@@ -177,12 +173,12 @@
         {{-- Event --}}
 
         <flux:select
-            label="Event"
+            :label="__('Event')"
             wire:model.live="eventId"
         >
 
             <flux:select.option value="">
-                Select an event
+                {{ __('Select an event') }}
             </flux:select.option>
 
             @foreach ($this->events as $event)
@@ -198,13 +194,13 @@
         {{-- Ticket type --}}
 
         <flux:select
-            label="Ticket type"
+            :label="__('Ticket type')"
             wire:model.live="ticketTypeId"
             wire:key="types-{{ $eventId }}"
         >
 
             <flux:select.option value="">
-                Select ticket type
+                {{ __('Select ticket type') }}
             </flux:select.option>
 
             @foreach ($this->types as $type)
@@ -223,7 +219,7 @@
         </flux:select>
 
         <flux:input
-            label="Quantity"
+            :label="__('Quantity')"
             type="number"
             min="1"
             max="100"
@@ -240,7 +236,7 @@
                         dark:bg-zinc-800">
 
                 <flux:text>
-                    Estimated total
+                    {{ __('Estimated total') }}
                 </flux:text>
 
                 <div class="mt-2 text-3xl font-semibold">
@@ -294,7 +290,7 @@
             wire:loading.attr="disabled"
             wire:target="save"
         >
-            Create order and issue tickets
+            {{ __('Create order and issue tickets') }}
         </flux:button>
 
     </form>

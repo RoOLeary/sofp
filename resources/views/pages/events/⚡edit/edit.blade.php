@@ -6,7 +6,7 @@
 
         <div>
             <flux:heading size="xl">
-                Edit event
+                {{ __('Edit event') }}
             </flux:heading>
 
             <flux:text>
@@ -19,7 +19,7 @@
             :href="route('admin.events.show', $event)"
             wire:navigate
         >
-            Back to event
+            {{ __('Back to event') }}
         </flux:button>
 
     </div>
@@ -30,7 +30,7 @@
         class="flex gap-6 overflow-x-auto border-b border-zinc-200
                dark:border-zinc-700"
         role="group"
-        aria-label="Event editing sections"
+        aria-label="{{ __('Event editing sections') }}"
     >
 
         @foreach ([

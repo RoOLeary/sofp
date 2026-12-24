@@ -165,7 +165,7 @@ new class extends Component
         $diskName = config('filesystems.media_disk', 'public');
 
         if (($this->avatar || $this->removeAvatar) && !$staff->isFillable('avatar_path')) {
-            $this->addError('avatar', 'Avatar storage is not configured in the User model.');
+            $this->addError('avatar', __('Avatar storage is not configured in the User model.'));
 
             return;
         }
@@ -178,7 +178,7 @@ new class extends Component
             }
 
             if (!$newAvatarPath) {
-                $this->addError('avatar', 'Unable to upload the avatar.');
+                $this->addError('avatar', __('Unable to upload the avatar.'));
 
                 return;
             }
@@ -234,7 +234,7 @@ new class extends Component
 
         $this->reset('password', 'password_confirmation', 'avatar', 'removeAvatar');
 
-        session()->flash('success', $creating ? 'User created.' : 'User saved.');
+        session()->flash('success', $creating ? __('User created.') : __('User saved.'));
 
         return $this->redirectRoute('admin.users.index', navigate: true);
     }

@@ -160,7 +160,7 @@ new class extends Component
         Gate::authorize('access-ticketing-admin');
 
         if (count($this->newDiscounts) >= 20) {
-            $this->addError('newDiscounts', 'A maximum of 20 new codes may be added at once.');
+            $this->addError('newDiscounts', __('A maximum of 20 new codes may be added at once.'));
             return;
         }
 
@@ -232,7 +232,7 @@ new class extends Component
         ) {
             $this->addError(
                 'salesEnd',
-                'The sales closing date must follow the opening date.'
+                __('The sales closing date must follow the opening date.')
             );
 
             return;
@@ -259,7 +259,7 @@ new class extends Component
                 + (int) str_pad($fraction, 2, '0', STR_PAD_RIGHT);
 
             if ($amount < 1 || ($row['type'] === 'percentage' && $amount > 10000)) {
-                $this->addError("newDiscounts.{$index}.value", 'Enter a valid discount amount.');
+                $this->addError("newDiscounts.{$index}.value", __('Enter a valid discount amount.'));
                 return;
             }
 
@@ -309,7 +309,7 @@ new class extends Component
             foreach ($newCodes as $index => $data) {
                 if ($ticket->discountCodes()->where('code', $data['code'])->exists()) {
                     throw \Illuminate\Validation\ValidationException::withMessages([
-                        "newDiscounts.{$index}.code" => 'This discount code already exists for this ticket type.',
+                        "newDiscounts.{$index}.code" => __('This discount code already exists for this ticket type.'),
                     ]);
                 }
 
@@ -320,7 +320,7 @@ new class extends Component
 
         session()->flash(
             'success',
-            'Ticket type saved successfully.'
+            __('Ticket type saved successfully.')
         );
 
         return $this->redirectRoute(

@@ -2,10 +2,10 @@
     <div class="flex items-start justify-between gap-4">
         <div>
             <flux:heading size="xl">
-                {{ $staff?->exists ? 'Edit user' : 'New user' }}
+                {{ $staff?->exists ? __('Edit user') : __('New user') }}
             </flux:heading>
             <flux:text>
-                Manage staff information and back-office access.
+                {{ __('Manage staff information and back-office access.') }}
             </flux:text>
         </div>
         <flux:button
@@ -14,14 +14,14 @@
             :href="route('admin.users.index')"
             wire:navigate
         >
-            Users
+            {{ __('Users') }}
         </flux:button>
     </div>
     <form wire:submit="save" class="space-y-6">
 
         {{-- Profile --}}
         <div class="ple-form-section space-y-5">
-            <flux:heading size="lg">Profile</flux:heading>
+            <flux:heading size="lg">{{ __('Profile') }}</flux:heading>
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
                 @if ($avatar && !$errors->has('avatar') && !$removeAvatar)
                     <img
@@ -74,14 +74,14 @@
                     @endif
                     @if ($removeAvatar)
                         <div class="flex flex-wrap items-center gap-3">
-                            <flux:text size="sm">Avatar will be removed on save.</flux:text>
+                            <flux:text size="sm">{{ __('Avatar will be removed on save.') }}</flux:text>
                             <flux:button
                                 type="button"
                                 variant="ghost"
                                 size="sm"
                                 wire:click="cancelAvatarRemoval"
                             >
-                                Undo
+                                {{ __('Undo') }}
                             </flux:button>
                         </div>
                     @elseif ($staff?->avatar_path || $avatar)
@@ -94,18 +94,18 @@
                             wire:loading.attr="disabled"
                             wire:target="avatar"
                         >
-                            Remove avatar
+                            {{ __('Remove avatar') }}
                         </flux:button>
                     @endif
                 </div>
             </div>
             <flux:input
-                label="Full name"
+                :label="__('Full name')"
                 wire:model="name"
                 autocomplete="name"
             />
             <flux:input
-                label="Email address"
+                :label="__('Email address')"
                 type="email"
                 wire:model="email"
                 autocomplete="email"
@@ -113,12 +113,12 @@
             />
             @if ($this->editingSelf)
                 <flux:text size="sm">
-                    Use your personal profile settings to change your email address.
+                    {{ __('Use your personal profile settings to change your email address.') }}
                 </flux:text>
             @endif
             @if ($staff?->exists)
                 <div class="flex items-center justify-between gap-3">
-                    <flux:text size="sm">Email verification</flux:text>
+                    <flux:text size="sm">{{ __('Email verification') }}</flux:text>
                     @if ($staff->hasVerifiedEmail())
                         <flux:badge color="green">Verified</flux:badge>
                     @else
@@ -132,12 +132,10 @@
                     <div class="space-y-2 rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
                         <flux:checkbox
                             wire:model="verifyManually"
-                            label="Manually verify email address"
+                            :label="__('Manually verify email address')"
                         />
                         <flux:text size="sm">
-                            Super Admin only. Marks the saved email address as verified
-                            without sending a verification email. Only use for staff
-                            whose email address you trust.
+                            {{ __('Super Admin only. Marks the saved email address as verified without sending a verification email. Only use for staff whose email address you trust.') }}
                         </flux:text>
                         <flux:error name="verifyManually" />
                     </div>
@@ -147,7 +145,7 @@
 
         {{-- Access --}}
         <div class="ple-form-section space-y-4">
-            <flux:heading size="lg">Roles</flux:heading>
+            <flux:heading size="lg">{{ __('Roles') }}</flux:heading>
             @if ($this->editingSelf)
                 <div class="flex flex-wrap gap-2">
                     @foreach ($staff->getRoleNames() as $role)
@@ -155,11 +153,11 @@
                     @endforeach
                 </div>
                 <flux:text size="sm">
-                    Your own administrative roles cannot be changed here.
+                    {{ __('Your own administrative roles cannot be changed here.') }}
                 </flux:text>
             @else
                 <flux:text size="sm">
-                    Assign existing back-office roles to this staff member.
+                    {{ __('Assign existing back-office roles to this staff member.') }}
                 </flux:text>
                 <flux:checkbox.group wire:model="roleNames">
                     @forelse ($this->roles as $role)
@@ -170,13 +168,13 @@
                             />
                         </div>
                     @empty
-                        <flux:text>No assignable roles have been configured yet.</flux:text>
+                        <flux:text>{{ __('No assignable roles have been configured yet.') }}</flux:text>
                     @endforelse
                 </flux:checkbox.group>
                 <flux:error name="roleNames" />
                 <flux:error name="roleNames.*" />
                 <flux:text size="sm">
-                    Production access also depends on the existing admin access policy.
+                    {{ __('Production access also depends on the existing admin access policy.') }}
                 </flux:text>
             @endif
         </div>
@@ -184,21 +182,21 @@
         {{-- Password --}}
         <div class="ple-form-section space-y-5">
             <flux:heading size="lg">
-                {{ $staff?->exists ? 'Change password' : 'Set password' }}
+                {{ $staff?->exists ? __('Change password') : __('Set password') }}
             </flux:heading>
             @if ($staff?->exists)
                 <flux:text size="sm">
-                    Leave both fields blank to keep the current password.
+                    {{ __('Leave both fields blank to keep the current password.') }}
                 </flux:text>
             @endif
             <flux:input
-                label="New password"
+                :label="__('New password')"
                 type="password"
                 wire:model="password"
                 autocomplete="new-password"
             />
             <flux:input
-                label="Confirm password"
+                :label="__('Confirm password')"
                 type="password"
                 wire:model="password_confirmation"
                 autocomplete="new-password"
@@ -210,7 +208,7 @@
                 :href="route('admin.users.index')"
                 wire:navigate
             >
-                Cancel
+                {{ __('Cancel') }}
             </flux:button>
             <flux:button
                 type="submit"
@@ -220,7 +218,7 @@
                 wire:target="avatar,save"
             >
                 <span wire:loading.remove wire:target="save">
-                    {{ $staff?->exists ? 'Save user' : 'Create user' }}
+                    {{ $staff?->exists ? __('Save user') : __('Create user') }}
                 </span>
                 <span wire:loading wire:target="save">
                     Saving...

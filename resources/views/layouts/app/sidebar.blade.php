@@ -31,7 +31,7 @@
                 <a
                 href="{{ route('dashboard') }}"
                 wire:navigate
-                aria-label="Plé dashboard" data-ple-collapsed-brand
+                aria-label="{{ __('Plé dashboard') }}" data-ple-collapsed-brand
                 class="hidden
                     in-data-flux-sidebar-collapsed-desktop:flex
                     size-10 shrink-0 items-center justify-center
@@ -51,53 +51,53 @@
                 {{-- Platform --}}
 
                 <div class="ple-nav-heading mt-0! pt-0!">
-                    Platform
+                    {{ __('Platform') }}
                 </div>
 
                 <flux:sidebar.item
                     icon="home"
-                    tooltip="Dashboard"
+                    :tooltip="__('Dashboard')"
                     :href="route('dashboard')"
                     :current="request()->routeIs('dashboard')"
                     wire:navigate
                 >
-                    Dashboard
+                    {{ __('Dashboard') }}
                 </flux:sidebar.item>
 
                 {{-- Event Management --}}
 
                 <div class="ple-nav-heading">
-                    Event Management
+                    {{ __('Event Management') }}
                 </div>
 
                 <flux:sidebar.item
                     icon="calendar"
-                    tooltip="Events"
+                    :tooltip="__('Events')"
                     :href="route('admin.events.index')"
                     :current="request()->routeIs('admin.events.*')"
                     wire:navigate
                 >
-                    Events
+                    {{ __('Events') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="tag"
-                    tooltip="Categories"
+                    :tooltip="__('Categories')"
                     :href="route('admin.categories.index')"
                     :current="request()->routeIs('admin.categories.*')"
                     wire:navigate
                 >
-                    Categories
+                    {{ __('Categories') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="rectangle-stack"
-                    tooltip="Ticket Types"
+                    :tooltip="__('Ticket Types')"
                     :href="route('admin.ticket-types.index')"
                     :current="request()->routeIs('admin.ticket-types.*')"
                     wire:navigate
                 >
-                    Ticket Types
+                    {{ __('Ticket Types') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
@@ -109,142 +109,142 @@
                     )"
                     wire:navigate
                 >
-                    Speakers
+                    {{ __('Speakers') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="presentation-chart-bar"
-                    tooltip="Talks & Sessions"
+                    :tooltip="__('Talks & Sessions')"
                     :href="route('admin.talks.index')"
                     :current="request()->routeIs('admin.talks.*')"
                     wire:navigate
                 >
-                    Talks & Sessions
+                    {{ __('Talks & Sessions') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="map-pin"
-                    tooltip="Venues"
+                    :tooltip="__('Venues')"
                     :href="route('admin.venues.index')"
                     :current="request()->routeIs('admin.venues.*')"
                     wire:navigate
                 >
-                    Venues
+                    {{ __('Venues') }}
                 </flux:sidebar.item>
 
                 {{-- Sales & Operations --}}
 
                 <div class="ple-nav-heading">
-                    Sales & Operations
+                    {{ __('Sales & Operations') }}
                 </div>
 
                 <flux:sidebar.item
                     icon="shopping-cart"
-                    tooltip="Orders"
+                    :tooltip="__('Orders')"
                     :href="route('admin.orders.index')"
                     :current="request()->routeIs('admin.orders.*')"
                     wire:navigate
                 >
-                    Orders
+                    {{ __('Orders') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="ticket"
-                    tooltip="Issued Tickets"
+                    :tooltip="__('Issued Tickets')"
                     :href="route('admin.tickets.index')"
                     :current="request()->routeIs('admin.tickets.*')"
                     wire:navigate
                 >
-                    Issued Tickets
+                    {{ __('Issued Tickets') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="users"
-                    tooltip="Customers"
+                    :tooltip="__('Customers')"
                     :href="route('admin.customers.index')"
                     :current="request()->routeIs('admin.customers.*')"
                     wire:navigate
                 >
-                    Customers
+                    {{ __('Customers') }}
                 </flux:sidebar.item>
 
                 {{-- Admission --}}
 
                 <div class="ple-nav-heading">
-                    Admission
+                    {{ __('Admission') }}
                 </div>
 
                 <flux:sidebar.item
                     icon="check-circle"
-                    tooltip="Check-ins"
+                    :tooltip="__('Check-ins')"
                     :href="route('admin.check-ins.index')"
                     :current="request()->routeIs('admin.check-ins.*')"
                     wire:navigate
                 >
-                    Check-ins
+                    {{ __('Check-ins') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="qr-code"
-                    tooltip="Ticket Scanner"
+                    :tooltip="__('Ticket Scanner')"
                     :href="route('admin.scanner')"
                     :current="request()->routeIs('admin.scanner')"
                     wire:navigate
                 >
-                    Ticket Scanner
+                    {{ __('Ticket Scanner') }}
                 </flux:sidebar.item>
 
                 {{-- Finance --}}
 
                 <div class="ple-nav-heading">
-                    Finance
+                    {{ __('Finance') }}
                 </div>
 
                 <flux:sidebar.item
                     icon="credit-card"
-                    tooltip="Payments"
+                    :tooltip="__('Payments')"
                     :href="route('admin.payments.index')"
                     :current="request()->routeIs('admin.payments.*')"
                     wire:navigate
                 >
-                    Payments
+                    {{ __('Payments') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="chart-bar"
-                    tooltip="Reporting"
+                    :tooltip="__('Reporting')"
                     :href="route('admin.reports.index')"
                     :current="request()->routeIs('admin.reports.*')"
                     wire:navigate
                 >
-                    Reporting
+                    {{ __('Reporting') }}
                 </flux:sidebar.item>
 
                 {{-- Administration --}}
 
                 <div class="ple-nav-heading">
-                    Administration
+                    {{ __('Administration') }}
                 </div>
 
                 <flux:sidebar.item
                     icon="cog"
-                    tooltip="Settings"
+                    :tooltip="__('Settings')"
                     :href="route('profile.edit')"
                     :current="request()->routeIs('profile.edit')"
                     wire:navigate
                 >
-                    Settings
+                    {{ __('Settings') }}
                 </flux:sidebar.item>
 
                 @can('manage-staff-users')
                 <flux:sidebar.item
                     icon="users"
-                    tooltip="Users"
+                    :tooltip="__('Users')"
                     :href="route('admin.users.index')"
                     :current="request()->routeIs('admin.users.*')"
                     wire:navigate
                 >
-                    Users
+                    {{ __('Users') }}
                 </flux:sidebar.item>
                 @endcan
 
@@ -252,12 +252,12 @@
                     @can('access-audit-log')
                         <flux:sidebar.item
                             icon="clipboard-document-list"
-                            tooltip="Audit log"
+                            :tooltip="__('Audit log')"
                             :href="route('admin.audit-logs.index')"
                             :current="request()->routeIs('admin.audit-logs.*')"
                             wire:navigate
                         >
-                            Audit log
+                            {{ __('Audit log') }}
                         </flux:sidebar.item>
                     @endcan
                 @endif

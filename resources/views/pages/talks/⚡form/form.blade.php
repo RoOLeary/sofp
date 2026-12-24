@@ -7,11 +7,11 @@
         <div>
 
             <flux:heading size="xl">
-                {{ $talk ? 'Edit talk' : 'New talk' }}
+                {{ $talk ? __('Edit talk') : __('New talk') }}
             </flux:heading>
 
             <flux:text>
-                Manage session content, speakers and scheduling.
+                {{ __('Manage session content, speakers and scheduling.') }}
             </flux:text>
 
         </div>
@@ -21,7 +21,7 @@
             :href="route('admin.talks.index')"
             wire:navigate
         >
-            Talks
+            {{ __('Talks') }}
         </flux:button>
 
     </div>
@@ -40,58 +40,58 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Talk details
+                        {{ __('Talk details') }}
                     </flux:heading>
 
                     <flux:input
-                        label="Talk title"
+                        :label="__('Talk title')"
                         wire:model.live.debounce.300ms="title"
-                        placeholder="Enter talk title"
+                        :placeholder="__('Enter talk title')"
                     />
 
                     <flux:select
-                        label="Session type"
+                        :label="__('Session type')"
                         wire:model.live="type"
                     >
 
                         <flux:select.option value="talk">
-                            Talk
+                            {{ __('Talk') }}
                         </flux:select.option>
 
                         <flux:select.option value="keynote">
-                            Keynote
+                            {{ __('Keynote') }}
                         </flux:select.option>
 
                         <flux:select.option value="panel">
-                            Panel discussion
+                            {{ __('Panel discussion') }}
                         </flux:select.option>
 
                         <flux:select.option value="workshop">
-                            Workshop
+                            {{ __('Workshop') }}
                         </flux:select.option>
 
                         <flux:select.option value="fireside">
-                            Fireside chat
+                            {{ __('Fireside chat') }}
                         </flux:select.option>
 
                         <flux:select.option value="other">
-                            Other
+                            {{ __('Other') }}
                         </flux:select.option>
 
                     </flux:select>
 
                     <flux:textarea
-                        label="Short description"
+                        :label="__('Short description')"
                         wire:model.live.debounce.400ms="excerpt"
                         rows="3"
-                        placeholder="A brief introduction to the talk..."
+                        :placeholder="__('A brief introduction to the talk...')"
                     />
 
                     <flux:textarea
-                        label="Full description"
+                        :label="__('Full description')"
                         wire:model="description"
                         rows="7"
-                        placeholder="Full session information..."
+                        :placeholder="__('Full session information...')"
                     />
 
                 </div>
@@ -113,11 +113,11 @@
                         <div>
 
                             <flux:heading size="lg">
-                                Event assignment
+                                {{ __('Event assignment') }}
                             </flux:heading>
 
                             <flux:text size="sm">
-                                Connect this session to an existing event.
+                                {{ __('Connect this session to an existing event.') }}
                             </flux:text>
 
                         </div>
@@ -127,16 +127,16 @@
                 <flux:input
                     wire:model.live.debounce.300ms="eventSearch"
                     icon="magnifying-glass"
-                    placeholder="Search events..."
+                    :placeholder="__('Search events...')"
                 />
 
                 <flux:select
                     wire:model.live="event_id"
-                    label="Event (optional)"
+                    :label="__('Event (optional)')"
                 >
 
                     <flux:select.option value="">
-                        No event — unassigned draft
+                        {{ __('No event — unassigned draft') }}
                     </flux:select.option>
 
                     @foreach ($this->events as $event)
@@ -194,9 +194,7 @@
                                 dark:bg-amber-950">
 
                         <flux:text size="sm">
-                            This Talk can be saved as an independent
-                            draft and assigned to an Event later.
-                            Publishing requires an Event.
+                            {{ __('This Talk can be saved as an independent draft and assigned to an Event later. Publishing requires an Event.') }}
                         </flux:text>
 
                     </div>
@@ -215,17 +213,17 @@
                         <div>
 
                             <flux:heading size="lg">
-                                Speakers
+                                {{ __('Speakers') }}
                             </flux:heading>
 
                             <flux:text size="sm">
-                                Assign one or more speakers to this session.
+                                {{ __('Assign one or more speakers to this session.') }}
                             </flux:text>
 
                         </div>
 
                         <flux:badge>
-                            {{ count($speakerIds) }} assigned
+                            {{ __(':count assigned', ['count' => count($speakerIds)]) }}
                         </flux:badge>
 
                     </div>
@@ -233,7 +231,7 @@
                     <flux:input
                         wire:model.live.debounce.300ms="speakerSearch"
                         icon="magnifying-glass"
-                        placeholder="Search speakers by name or role..."
+                        :placeholder="__('Search speakers by name or role...')"
                     />
 
                     <div class="max-h-96 space-y-3 overflow-y-auto">
@@ -301,7 +299,7 @@
                                 @if ($speaker->status !== 'published')
 
                                     <flux:badge size="sm" color="zinc">
-                                        {{ ucfirst($speaker->status) }}
+                                        {{ __(ucfirst($speaker->status)) }}
                                     </flux:badge>
 
                                 @endif
@@ -315,7 +313,7 @@
                                         dark:border-zinc-700">
 
                                 <flux:text>
-                                    No matching speakers found.
+                                    {{ __('No matching speakers found.') }}
                                 </flux:text>
 
                             </div>
@@ -346,11 +344,11 @@
                         <div>
 
                             <flux:heading size="lg">
-                                Venue and scheduling
+                                {{ __('Venue and scheduling') }}
                             </flux:heading>
 
                             <flux:text size="sm">
-                                Manage the session location and timing.
+                                {{ __('Manage the session location and timing.') }}
                             </flux:text>
 
                         </div>
@@ -360,16 +358,16 @@
                     <flux:input
                         wire:model.live.debounce.300ms="venueSearch"
                         icon="magnifying-glass"
-                        placeholder="Search venues..."
+                        :placeholder="__('Search venues...')"
                     />
 
                     <flux:select
                         wire:model.live="venue_id"
-                        label="Venue"
+                        :label="__('Venue')"
                     >
 
                         <flux:select.option value="">
-                            Inherit event venue
+                            {{ __('Inherit event venue') }}
                         </flux:select.option>
 
                         @foreach ($this->venues as $venue)
@@ -445,21 +443,21 @@
 
                     <flux:input
                         wire:model="stage"
-                        label="Stage / Room"
-                        placeholder="Main stage"
+                        :label="__('Stage / Room')"
+                        :placeholder="__('Main stage')"
                     />
 
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         <flux:input
                             wire:model="starts_at"
-                            label="Starts at (UTC)"
+                            :label="__('Starts at (UTC)')"
                             type="datetime-local"
                         />
 
                         <flux:input
                             wire:model="ends_at"
-                            label="Ends at (UTC)"
+                            :label="__('Ends at (UTC)')"
                             type="datetime-local"
                         />
 
@@ -480,7 +478,7 @@
                     <div class="flex items-center justify-between">
 
                         <flux:heading size="lg">
-                            Talk preview
+                            {{ __('Talk preview') }}
                         </flux:heading>
 
                         <flux:badge>
@@ -551,7 +549,7 @@
                                         default => 'zinc',
                                     }"
                                 >
-                                    {{ ucfirst($status) }}
+                                    {{ __(ucfirst($status)) }}
                                 </flux:badge>
 
                             </div>
@@ -697,10 +695,10 @@
 
                     <flux:input
                         wire:model.blur="image_url"
-                        label="External cover image URL"
+                        :label="__('External cover image URL')"
                         type="url"
                         placeholder="https://..."
-                        description="Used when no talk cover has been uploaded."
+                        :description="__('Used when no talk cover has been uploaded.')"
                     />
 
                 </div>
@@ -710,12 +708,12 @@
                 <div class="ple-form-section space-y-5">
 
                     <flux:heading size="lg">
-                        Recording
+                        {{ __('Recording') }}
                     </flux:heading>
 
                     <flux:input
                         wire:model="recording_url"
-                        label="Recording URL"
+                        :label="__('Recording URL')"
                         type="url"
                         placeholder="https://..."
                     />
@@ -727,7 +725,7 @@
                 <div class="ple-form-section space-y-4">
 
                     <flux:heading size="lg">
-                        Publication
+                        {{ __('Publication') }}
                     </flux:heading>
 
                     @foreach ([
@@ -792,8 +790,7 @@
                                     dark:bg-amber-950">
 
                             <flux:text size="sm">
-                                Assign this Talk to an Event
-                                before publishing.
+                                {{ __('Assign this Talk to an Event before publishing.') }}
                             </flux:text>
 
                         </div>
@@ -818,7 +815,7 @@
                 :href="route('admin.talks.index')"
                 wire:navigate
             >
-                Cancel
+                {{ __('Cancel') }}
             </flux:button>
 
             <flux:button

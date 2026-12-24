@@ -582,7 +582,7 @@ class AuditAdminRegressionTest extends TestCase
         $this->get(route('admin.events.show', $event))
             ->assertOk()
             ->assertSee($event->title)
-            ->assertSee('Registration & attendance', false)
+            ->assertSee('Registration & attendance')
             ->assertSee('No ticket types assigned.');
     }
 

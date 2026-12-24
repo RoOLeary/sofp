@@ -1,3 +1,17 @@
+@php
+    $scannerMessages = collect([
+        'Select Start to enable your camera.',
+        'Camera unavailable. Use localhost/HTTPS or manual check-in.',
+        'Requesting camera access…',
+        'Validating ticket…',
+        'Scan submitted. Check the result below; start again for the next attendee.',
+        'Validation failed to complete. Check the result or retry manually.',
+        'Point the camera at the ticket QR code.',
+        'Could not open the camera. Check permissions or use manual check-in.',
+        'Camera stopped.'
+    ])->mapWithKeys(fn ($key) => [$key => __($key)])->all();
+@endphp
+
 <div class="mx-auto max-w-3xl space-y-6">
 
     {{-- Header --}}
@@ -7,11 +21,11 @@
         <div>
 
             <flux:heading size="xl">
-                Ticket scanner
+                {{ __('Ticket Scanner') }}
             </flux:heading>
 
             <flux:text>
-                Single-use admission · local demo
+                {{ __('Single-use admission · local demo') }}
             </flux:text>
 
         </div>
@@ -20,7 +34,7 @@
             :href="route('admin.check-ins.index')"
             wire:navigate
         >
-            Check-ins
+            {{ __('Check-ins') }}
         </flux:button>
 
     </div>
@@ -28,12 +42,12 @@
     {{-- Event selector --}}
 
     <flux:select
-        label="Select event"
+        :label="__('Select event')"
         wire:model.live="eventId"
     >
 
         <flux:select.option value="">
-            Choose an event
+            {{ __('Choose an event') }}
         </flux:select.option>
 
         @foreach ($this->events as $event)
@@ -54,7 +68,7 @@
 
             <div
                 wire:ignore
-                x-data="sofpScanner()"
+                x-data="sofpScanner(@js($scannerMessages))"
                 class="space-y-3 rounded-xl border
                        border-zinc-200 p-4 dark:border-zinc-700"
             >
@@ -80,7 +94,7 @@
                         x-on:click="start()"
                         x-bind:disabled="running || starting || busy"
                     >
-                        Start / scan next
+                        {{ __('Start / scan next') }}
                     </button>
 
                     <button
@@ -89,7 +103,7 @@
                                px-4 py-2 text-sm dark:border-zinc-600"
                         x-on:click="stop()"
                     >
-                        Stop camera
+                        {{ __('Stop camera') }}
                     </button>
 
                 </div>
@@ -113,11 +127,11 @@
         >
 
             <flux:heading size="lg">
-                Manual check-in
+                {{ __('Manual check-in') }}
             </flux:heading>
 
             <flux:input
-                label="QR token or ticket reference"
+                :label="__('QR token or ticket reference')"
                 wire:model="credential"
                 autocomplete="off"
             />
@@ -128,7 +142,7 @@
                 wire:loading.attr="disabled"
                 wire:target="manual"
             >
-                Redeem ticket
+                {{ __('Redeem ticket') }}
             </flux:button>
 
         </form>
@@ -155,7 +169,7 @@
         >
 
             <div class="text-xl font-semibold">
-                {{ $result['message'] }}
+                {{ __($result['message']) }}
             </div>
 
             @if ($result['ok'])

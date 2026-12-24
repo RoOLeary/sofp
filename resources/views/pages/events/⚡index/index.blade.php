@@ -2,8 +2,8 @@
 
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <flux:heading size="xl">Events</flux:heading>
-            <flux:text>Manage your events and ticket inventory.</flux:text>
+            <flux:heading size="xl">{{ __('Events') }}</flux:heading>
+            <flux:text>{{ __('Manage your events and ticket inventory.') }}</flux:text>
         </div>
 
         <flux:button
@@ -12,17 +12,17 @@
             :href="route('admin.events.create')"
             wire:navigate
         >
-            Create event
+            {{ __('Create event') }}
         </flux:button>
     </div>
 
     <section class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 p-4 dark:border-zinc-700">
-        <flux:heading size="lg">Event directory</flux:heading>
+        <flux:heading size="lg">{{ __('Event directory') }}</flux:heading>
         <div class="w-full max-w-sm">
         <flux:input
             icon="magnifying-glass"
-            placeholder="Search events..."
+            :placeholder="__('Search events...')"
             wire:model.live.debounce.300ms="search"
         />
         </div>
@@ -34,12 +34,12 @@
 
             <thead class="bg-zinc-50 dark:bg-zinc-900">
                 <tr>
-                    <th class="p-4">Event</th>
-                    <th class="p-4">Category</th>
-                    <th class="p-4">Date</th>
-                    <th class="p-4">Ticket types</th>
-                    <th class="p-4">Status</th>
-                    <th class="p-4 text-right">Actions</th>
+                    <th class="p-4">{{ __('Event') }}</th>
+                    <th class="p-4">{{ __('Category') }}</th>
+                    <th class="p-4">{{ __('Date') }}</th>
+                    <th class="p-4">{{ __('Ticket types') }}</th>
+                    <th class="p-4">{{ __('Status') }}</th>
+                    <th class="p-4 text-right">{{ __('Actions') }}</th>
                 </tr>
             </thead>
 
@@ -84,7 +84,7 @@
                                     ? 'green'
                                     : 'zinc'"
                             >
-                                {{ ucfirst($event->status) }}
+                                {{ __(ucfirst($event->status)) }}
                             </flux:badge>
                         </td>
 
@@ -96,7 +96,7 @@
                                 :href="route('admin.events.edit', $event)"
                                 wire:navigate
                             >
-                                Edit
+                                {{ __('Edit') }}
                             </flux:button>
                         </td>
 

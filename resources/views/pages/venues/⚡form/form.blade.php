@@ -4,11 +4,11 @@
 
         <div>
             <flux:heading size="xl">
-                {{ $venue ? 'Edit venue' : 'Create venue' }}
+                {{ $venue ? __('Edit venue') : __('Create venue') }}
             </flux:heading>
 
             <flux:text>
-                Configure the venue and its visitor information.
+                {{ __('Configure the venue and its visitor information.') }}
             </flux:text>
         </div>
 
@@ -17,7 +17,7 @@
             :href="route('admin.venues.index')"
             wire:navigate
         >
-            Back to venues
+            {{ __('Back to venues') }}
         </flux:button>
 
     </div>
@@ -42,11 +42,11 @@
 
                             <div>
                                 <flux:heading size="lg">
-                                    Venue details
+                                    {{ __('Venue details') }}
                                 </flux:heading>
 
                                 <flux:text size="sm">
-                                    Name and primary location.
+                                    {{ __('Name and primary location.') }}
                                 </flux:text>
                             </div>
 
@@ -58,7 +58,7 @@
 
                         <flux:input
                             wire:model="name"
-                            label="Venue name"
+                            :label="__('Venue name')"
                             placeholder="e.g. Vicar Street"
                             required
                         />
@@ -68,7 +68,7 @@
                             <div class="min-w-0 flex-1">
                                 <flux:input
                                     wire:model="slug"
-                                    label="Slug"
+                                    :label="__('Slug')"
                                     placeholder="vicar-street"
                                 />
                             </div>
@@ -78,20 +78,19 @@
                                 wire:click="generateSlug"
                                 icon="arrow-path"
                             >
-                                Generate
+                                {{ __('Generate') }}
                             </flux:button>
 
                         </div>
 
                         <flux:text size="sm">
-                            Generated automatically if left blank.
-                            Changing an existing slug may affect links.
+                            {{ __('Generated automatically if left blank. Changing an existing slug may affect links.') }}
                         </flux:text>
 
                         <flux:textarea
                             wire:model="address"
-                            label="Address"
-                            placeholder="Full venue address..."
+                            :label="__('Address')"
+                            :placeholder="__('Full venue address...')"
                             rows="3"
                         />
 
@@ -107,11 +106,11 @@
                                 dark:border-zinc-700 p-5">
 
                         <flux:heading size="lg">
-                            Visitor information
+                            {{ __('Visitor information') }}
                         </flux:heading>
 
                         <flux:text size="sm">
-                            Information displayed to attendees in the app.
+                            {{ __('Information displayed to attendees in the app.') }}
                         </flux:text>
 
                     </div>
@@ -120,22 +119,22 @@
 
                         <flux:textarea
                             wire:model="information"
-                            label="General information"
-                            placeholder="Tell attendees about this venue..."
+                            :label="__('General information')"
+                            :placeholder="__('Tell attendees about this venue...')"
                             rows="5"
                         />
 
                         <flux:textarea
                             wire:model="accessibility"
-                            label="Accessibility"
-                            placeholder="Wheelchair access, accessible facilities..."
+                            :label="__('Accessibility')"
+                            :placeholder="__('Wheelchair access, accessible facilities...')"
                             rows="4"
                         />
 
                         <flux:textarea
                             wire:model="directions"
-                            label="Directions"
-                            placeholder="Public transport, parking and arrival information..."
+                            :label="__('Directions')"
+                            :placeholder="__('Public transport, parking and arrival information...')"
                             rows="4"
                         />
 
@@ -195,16 +194,16 @@
                                 dark:border-zinc-700 p-5 space-y-4">
 
                     <flux:heading size="lg">
-                        Coordinates
+                        {{ __('Coordinates') }}
                     </flux:heading>
 
                     <flux:text size="sm">
-                        Optional location data for future map support.
+                        {{ __('Optional location data for future map support.') }}
                     </flux:text>
 
                     <flux:input
                         wire:model="latitude"
-                        label="Latitude"
+                        :label="__('Latitude')"
                         type="number"
                         step="0.0000001"
                         min="-90"
@@ -214,7 +213,7 @@
 
                     <flux:input
                         wire:model="longitude"
-                        label="Longitude"
+                        :label="__('Longitude')"
                         type="number"
                         step="0.0000001"
                         min="-180"
@@ -235,7 +234,7 @@
                 :href="route('admin.venues.index')"
                 wire:navigate
             >
-                Cancel
+                {{ __('Cancel') }}
             </flux:button>
 
             <flux:button
@@ -243,7 +242,7 @@
                 variant="primary"
                 icon="check"
             >
-                {{ $venue ? 'Save changes' : 'Create venue' }}
+                {{ $venue ? __('Save changes') : __('Create venue') }}
             </flux:button>
 
         </div>

@@ -93,7 +93,7 @@ return new class extends Component
 
             $this->addError(
                 'delete',
-                'This category is assigned to existing speakers.'
+                __('This category is assigned to existing speakers.')
             );
 
             return;

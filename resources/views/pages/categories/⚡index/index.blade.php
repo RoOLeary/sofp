@@ -1,8 +1,8 @@
 <div class="space-y-6">
 
     <div>
-        <flux:heading size="xl">Event Categories</flux:heading>
-        <flux:text>Organise events by type.</flux:text>
+        <flux:heading size="xl">{{ __('Event Categories') }}</flux:heading>
+        <flux:text>{{ __('Organise events by type.') }}</flux:text>
     </div>
 
     @if ($notice)
@@ -25,27 +25,27 @@
     >
 
         <flux:heading size="lg">
-            {{ $editingId ? 'Edit category' : 'Create category' }}
+            {{ $editingId ? __('Edit category') : __('Create category') }}
         </flux:heading>
 
         <div class="grid gap-4 md:grid-cols-2">
 
             <flux:input
-                label="Name"
+                :label="__('Name')"
                 wire:model="name"
-                placeholder="Conference"
+                :placeholder="__('Conference')"
             />
 
             <flux:input
-                label="Slug"
+                :label="__('Slug')"
                 wire:model="slug"
-                placeholder="Automatically generated"
+                :placeholder="__('Automatically generated')"
             />
 
         </div>
 
         <flux:textarea
-            label="Description"
+            :label="__('Description')"
             wire:model="description"
             rows="3"
         />
@@ -57,7 +57,7 @@
                     type="button"
                     wire:click="resetForm"
                 >
-                    Cancel
+                    {{ __('Cancel') }}
                 </flux:button>
             @endif
 
@@ -65,7 +65,7 @@
                 variant="primary"
                 type="submit"
             >
-                Save category
+                {{ __('Save category') }}
             </flux:button>
 
         </div>
@@ -74,7 +74,7 @@
 
     <section class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
         <div class="border-b border-zinc-200 p-4 dark:border-zinc-700">
-            <flux:heading size="lg">Categories</flux:heading>
+            <flux:heading size="lg">{{ __('Categories') }}</flux:heading>
         </div>
         <div class="overflow-x-auto">
 
@@ -82,10 +82,10 @@
 
             <thead class="bg-zinc-50 dark:bg-zinc-900">
                 <tr>
-                    <th class="p-4">Name</th>
-                    <th class="p-4">Slug</th>
-                    <th class="p-4">Events</th>
-                    <th class="p-4 text-right">Actions</th>
+                    <th class="p-4">{{ __('Name') }}</th>
+                    <th class="p-4">{{ __('Slug') }}</th>
+                    <th class="p-4">{{ __('Events') }}</th>
+                    <th class="p-4 text-right">{{ __('Actions') }}</th>
                 </tr>
             </thead>
 
@@ -127,15 +127,15 @@
                                     icon="pencil-square"
                                     wire:click="edit({{ $category->id }})"
                                 >
-                                    Edit
+                                    {{ __('Edit') }}
                                 </flux:button>
 
                                 <flux:button
                                     size="sm"
                                     variant="ghost"
                                     icon="trash"
-                                    aria-label="Delete category"
-                                    wire:confirm="Delete this category?"
+                                    aria-label="{{ __('Delete category') }}"
+                                    wire:confirm="{{ __('Delete this category?') }}"
                                     wire:click="delete({{ $category->id }})"
                                 />
 

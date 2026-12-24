@@ -127,7 +127,7 @@ new class extends Component
         if (!$updated) {
             $this->addError(
                 'availability',
-                'Assign this ticket type to an event before activating it.'
+                __('Assign this ticket type to an event before activating it.')
             );
 
             return;

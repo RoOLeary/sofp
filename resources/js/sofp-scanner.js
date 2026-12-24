@@ -2,23 +2,24 @@ import { BrowserQRCodeReader } from '@zxing/browser';
 import QRCode from 'qrcode';
 
 // Keep the library objects outside Alpine's reactive proxy.
-window.sofpScanner = function () {
+window.sofpScanner = function (messages = {}) {
+    const t = (key) => messages[key] ?? key;
     let controls = null;
     let generation = 0;
     return {
         running: false,
         starting: false,
         busy: false,
-        message: 'Select Start to enable your camera.',
+        message: t('Select Start to enable your camera.'),
         async start() {
             if (this.running || this.starting || this.busy) return;
             if (!navigator.mediaDevices?.getUserMedia) {
-                this.message = 'Camera unavailable. Use localhost/HTTPS or manual check-in.';
+                this.message = t('Camera unavailable. Use localhost/HTTPS or manual check-in.');
                 return;
             }
             const request = ++generation;
             this.starting = true;
-            this.message = 'Requesting camera access…';
+            this.message = t('Requesting camera access…');
             try {
                 const reader = new BrowserQRCodeReader();
                 const current = await reader.decodeFromConstraints(
@@ -32,12 +33,12 @@ window.sofpScanner = function () {
                         ++generation;
                         this.running = false;
                         this.starting = false;
-                        this.message = 'Validating ticket…';
+                        this.message = t('Validating ticket…');
                         try {
                             await this.$wire.redeem(result.getText(), 'camera');
-                            this.message = 'Scan submitted. Check the result below; start again for the next attendee.';
+                            this.message = t('Scan submitted. Check the result below; start again for the next attendee.');
                         } catch {
-                            this.message = 'Validation failed to complete. Check the result or retry manually.';
+                            this.message = t('Validation failed to complete. Check the result or retry manually.');
                         } finally {
                             this.busy = false;
                         }
@@ -49,10 +50,10 @@ window.sofpScanner = function () {
                 }
                 controls = current;
                 this.running = true;
-                this.message = 'Point the camera at the ticket QR code.';
+                this.message = t('Point the camera at the ticket QR code.');
             } catch {
                 if (request === generation) {
-                    this.message = 'Could not open the camera. Check permissions or use manual check-in.';
+                    this.message = t('Could not open the camera. Check permissions or use manual check-in.');
                 }
             } finally {
                 if (request === generation) this.starting = false;
@@ -69,7 +70,7 @@ window.sofpScanner = function () {
             }
             this.running = false;
             this.starting = false;
-            if (!this.busy) this.message = 'Camera stopped.';
+            if (!this.busy) this.message = t('Camera stopped.');
         },
         destroy() { this.stop(); }
     };

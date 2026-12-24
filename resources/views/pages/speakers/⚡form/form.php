@@ -184,7 +184,7 @@ return new class extends Component
 
                 $this->addError(
                     'portrait',
-                    'Unable to upload the speaker portrait.'
+                    __('Unable to upload the speaker portrait.')
                 );
 
                 return;
@@ -280,7 +280,7 @@ return new class extends Component
             }
         }
 
-        session()->flash('success', 'Speaker saved.');
+        session()->flash('success', __('Speaker saved.'));
 
         return $this->redirectRoute(
             'admin.speakers.index',

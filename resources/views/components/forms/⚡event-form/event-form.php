@@ -232,7 +232,7 @@ return new class extends Component
             if (!$event->isFillable('image_path')) {
                 $this->addError(
                     'cover',
-                    'Event image storage is not configured in the model.'
+                    __('Event image storage is not configured in the model.')
                 );
 
                 return;
@@ -250,7 +250,7 @@ return new class extends Component
             if (!$newImagePath) {
                 $this->addError(
                     'cover',
-                    'Unable to upload the event cover.'
+                    __('Unable to upload the event cover.')
                 );
 
                 return;
@@ -292,7 +292,7 @@ return new class extends Component
             $this->deleteCover($oldImagePath);
         }
 
-        session()->flash('success', 'Event saved.');
+        session()->flash('success', __('Event saved.'));
 
         return $this->redirectRoute(
             'admin.events.index',

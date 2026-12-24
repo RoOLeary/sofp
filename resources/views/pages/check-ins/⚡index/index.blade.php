@@ -7,11 +7,11 @@
         <div>
 
             <flux:heading size="xl">
-                Check-ins
+                {{ __('Check-ins') }}
             </flux:heading>
 
             <flux:text>
-                Accepted admissions · refreshes every 10 seconds.
+                {{ __('Accepted admissions · refreshes every 10 seconds.') }}
             </flux:text>
 
         </div>
@@ -22,7 +22,7 @@
             :href="route('admin.scanner')"
             wire:navigate
         >
-            Open scanner
+            {{ __('Open scanner') }}
         </flux:button>
 
     </div>
@@ -32,12 +32,12 @@
     <div class="max-w-2xl">
 
         <flux:select
-            label="Event"
+            :label="__('Event')"
             wire:model.live="eventId"
         >
 
             <flux:select.option value="">
-                All events
+                {{ __('All events') }}
             </flux:select.option>
 
             @foreach ($this->events as $event)
@@ -62,12 +62,12 @@
             <thead class="bg-zinc-50 dark:bg-zinc-800">
 
                 <tr>
-                    <th class="p-4">Time (UTC)</th>
-                    <th class="p-4">Attendee</th>
-                    <th class="p-4">Event</th>
-                    <th class="p-4">Ticket</th>
-                    <th class="p-4">Method</th>
-                    <th class="p-4">Operator</th>
+                    <th class="p-4">{{ __('Time (UTC)') }}</th>
+                    <th class="p-4">{{ __('Attendee') }}</th>
+                    <th class="p-4">{{ __('Event') }}</th>
+                    <th class="p-4">{{ __('Ticket') }}</th>
+                    <th class="p-4">{{ __('Method') }}</th>
+                    <th class="p-4">{{ __('Operator') }}</th>
                 </tr>
 
             </thead>
@@ -121,7 +121,7 @@
                         {{-- Redemption method --}}
 
                         <td class="p-4">
-                            {{ ucfirst($checkIn->method) }}
+                            {{ __(ucfirst($checkIn->method)) }}
                         </td>
 
                         {{-- Operator --}}

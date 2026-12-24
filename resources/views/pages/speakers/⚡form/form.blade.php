@@ -7,11 +7,11 @@
         <div>
 
             <flux:heading size="xl">
-                {{ $speaker?->exists ? 'Edit speaker' : 'New speaker' }}
+                {{ $speaker?->exists ? __('Edit speaker') : __('New speaker') }}
             </flux:heading>
 
             <flux:text>
-                Manage speaker information, social links and appearances.
+                {{ __('Manage speaker information, social links and appearances.') }}
             </flux:text>
 
         </div>
@@ -21,7 +21,7 @@
             :href="route('admin.speakers.index')"
             wire:navigate
         >
-            Speakers
+            {{ __('Speakers') }}
         </flux:button>
 
     </div>
@@ -68,28 +68,28 @@
             <div class="ple-form-section space-y-6">
 
                 <flux:heading size="lg">
-                    Speaker details
+                    {{ __('Speaker details') }}
                 </flux:heading>
 
                 <flux:input
-                    label="Full name"
+                    :label="__('Full name')"
                     wire:model="name"
-                    placeholder="Speaker name"
+                    :placeholder="__('Speaker name')"
                 />
 
                 <flux:input
-                    label="Role / organisation"
+                    :label="__('Role / organisation')"
                     wire:model="role"
                     placeholder="Product Designer at Studio..."
                 />
 
                 <flux:select
-                    label="Speaker category"
+                    :label="__('Speaker category')"
                     wire:model="categoryId"
                 >
 
                     <flux:select.option value="">
-                        No category
+                        {{ __('No category') }}
                     </flux:select.option>
 
                     @foreach ($this->categories as $category)
@@ -103,7 +103,7 @@
                 </flux:select>
 
                 <flux:textarea
-                    label="Biography"
+                    :label="__('Biography')"
                     wire:model="bio"
                     rows="8"
                 />
@@ -115,7 +115,7 @@
             <div class="ple-form-section space-y-4">
 
                 <flux:heading size="lg">
-                    Speaker portrait
+                    {{ __('Speaker portrait') }}
                 </flux:heading>
 
                 <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -216,10 +216,10 @@
 
                         <flux:input
                             type="url"
-                            label="External image URL"
+                            :label="__('External image URL')"
                             wire:model.blur="imageUrl"
                             placeholder="https://..."
-                            description="Used when no portrait has been uploaded."
+                            :description="__('Used when no portrait has been uploaded.')"
                         />
 
                     </div>
@@ -234,27 +234,27 @@
             p-6 dark:border-zinc-700">
 
                 <flux:heading size="lg">
-                    Publication
+                    {{ __('Publication') }}
                 </flux:heading>
 
                 <flux:subheading>
-                    Manage speaker visibility and homepage promotion.
+                    {{ __('Manage speaker visibility and homepage promotion.') }}
                 </flux:subheading>
 
                 <flux:select
                     wire:model.live="status"
-                    label="Publication status"
+                    :label="__('Publication status')"
                 >
                     <flux:select.option value="draft">
-                        Draft
+                        {{ __('Draft') }}
                     </flux:select.option>
 
                     <flux:select.option value="published">
-                        Published
+                        {{ __('Published') }}
                     </flux:select.option>
 
                     <flux:select.option value="private">
-                        Private
+                        {{ __('Private') }}
                     </flux:select.option>
                 </flux:select>
 
@@ -262,8 +262,8 @@
 
                 <flux:switch
                     wire:model.live="is_featured"
-                    label="Is Featured"
-                    description="Display this speaker in the app homepage carousel."
+                    :label="__('Is Featured')"
+                    :description="__('Display this speaker in the app homepage carousel.')"
                 />
 
                 @if ($is_featured && $status !== 'published')
@@ -272,8 +272,7 @@
                                 dark:bg-amber-950">
 
                         <flux:text size="sm">
-                            This speaker is marked as featured,
-                            but will not appear in the app until published.
+                            {{ __('This speaker is marked as featured, but will not appear in the app until published.') }}
                         </flux:text>
 
                     </div>
@@ -291,12 +290,11 @@
             <div class="ple-form-section space-y-5">
 
                 <flux:heading size="lg">
-                    Social links
+                    {{ __('Social links') }}
                 </flux:heading>
 
                 <flux:text>
-                    Links will be available on the speaker profile
-                    and associated talk screens.
+                    {{ __('Links will be available on the speaker profile and associated talk screens.') }}
                 </flux:text>
 
                 @foreach ([
@@ -333,11 +331,11 @@
                     <div>
 
                         <flux:heading size="lg">
-                            Talks & Sessions
+                            {{ __('Talks & Sessions') }}
                         </flux:heading>
 
                         <flux:text>
-                            Assign talks to this speaker.
+                            {{ __('Assign talks to this speaker.') }}
                         </flux:text>
 
                     </div>
@@ -352,7 +350,7 @@
                             ])"
                             wire:navigate
                         >
-                            New talk
+                            {{ __('New talk') }}
                         </flux:button>
 
                     @endif
@@ -360,7 +358,7 @@
                 </div>
 
                 <flux:badge>
-                    {{ count($talkIds) }} assigned
+                    {{ __(':count assigned', ['count' => count($talkIds)]) }}
                 </flux:badge>
 
                 <div class="max-h-96 space-y-3 overflow-y-auto">
@@ -432,7 +430,7 @@
                                     border-zinc-300 p-6 text-center">
 
                             <flux:text>
-                                No talks or sessions available.
+                                {{ __('No talks or sessions available.') }}
                             </flux:text>
 
                         </div>
@@ -445,8 +443,7 @@
                 <flux:error name="talkIds.*" />
 
                 <flux:text size="sm">
-                    Save speaker to confirm assignments before
-                    navigating away.
+                    {{ __('Save speaker to confirm assignments before navigating away.') }}
                 </flux:text>
 
             </div>
@@ -462,7 +459,7 @@
                 :href="route('admin.speakers.index')"
                 wire:navigate
             >
-                Cancel
+                {{ __('Cancel') }}
             </flux:button>
 
             <flux:button
@@ -472,7 +469,7 @@
                 wire:loading.attr="disabled"
                 wire:target="portrait,save"
             >
-                Save speaker
+                {{ __('Save speaker') }}
             </flux:button>
 
         </div>
