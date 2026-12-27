@@ -152,6 +152,17 @@ Route::post(
     ])
     ->name('api.v1.checkout.quote');
 
+// Restricted paid-checkout reservation preview.
+Route::post(
+    '/v1/checkout/reservations',
+    \App\Http\Controllers\Api\V1\ReservationController::class
+)
+    ->middleware([
+        \App\Http\Middleware\VerifySupabaseToken::class,
+        'throttle:10,1',
+    ])
+    ->name('api.v1.checkout.reservations.store');
+
 // Authenticated attendee tickets.
 Route::get(
     '/v1/me/tickets',

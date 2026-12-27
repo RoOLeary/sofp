@@ -3,6 +3,7 @@
 namespace App\Services\Ticketing;
 
 use App\Models\Event;
+use App\Models\OrderItem;
 use App\Models\Ticket;
 use App\Models\TicketType;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,6 +18,36 @@ class InventoryService
     {
         return Ticket::query()
             ->whereIn('tickets.status', ['valid', 'redeemed']);
+    }
+
+    /**
+     * Pending orders with an active inventory hold.
+     */
+    public static function reservedOrderItems(): Builder
+    {
+        return OrderItem::query()
+            ->join(
+                'orders',
+                'orders.id',
+                '=',
+                'order_items.order_id'
+            )
+            ->where('orders.status', 'pending')
+            ->where('orders.expires_at', '>', now());
+    }
+
+    public function typeReserved(TicketType $type): int
+    {
+        return (int) self::reservedOrderItems()
+            ->where('order_items.ticket_type_id', $type->id)
+            ->sum('order_items.quantity');
+    }
+
+    public function eventReserved(Event $event): int
+    {
+        return (int) self::reservedOrderItems()
+            ->where('orders.event_id', $event->id)
+            ->sum('order_items.quantity');
     }
 
     /**
@@ -58,9 +89,16 @@ class InventoryService
             ? (int) $attributes['inventory_type_used']
             : $this->typeUsed($type);
 
+        $typeReserved = array_key_exists(
+            'inventory_type_reserved',
+            $attributes
+        )
+            ? (int) $attributes['inventory_type_reserved']
+            : $this->typeReserved($type);
+
         $typeRemaining = max(
             0,
-            $type->capacity - $typeUsed
+            $type->capacity - $typeUsed - $typeReserved
         );
 
         $eventRemaining = null;
@@ -74,9 +112,16 @@ class InventoryService
                 ? (int) $attributes['inventory_event_used']
                 : $this->eventUsed($event);
 
+            $eventReserved = array_key_exists(
+                'inventory_event_reserved',
+                $attributes
+            )
+                ? (int) $attributes['inventory_event_reserved']
+                : $this->eventReserved($event);
+
             $eventRemaining = max(
                 0,
-                $event->capacity - $eventUsed
+                $event->capacity - $eventUsed - $eventReserved
             );
         }
 
@@ -177,7 +222,7 @@ class InventoryService
 
         $typeUsed = $this->typeUsed($type);
 
-        if ($typeUsed + $quantity > $type->capacity) {
+        if ($typeUsed + $this->typeReserved($type) + $quantity > $type->capacity) {
             $fail('Not enough tickets of this type remain.');
         }
 
@@ -185,7 +230,7 @@ class InventoryService
 
             $eventUsed = $this->eventUsed($event);
 
-            if ($eventUsed + $quantity > $event->capacity) {
+            if ($eventUsed + $this->eventReserved($event) + $quantity > $event->capacity) {
                 $fail('Event capacity would be exceeded.');
             }
         }

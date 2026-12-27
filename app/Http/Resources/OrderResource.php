@@ -12,6 +12,7 @@ class OrderResource extends JsonResource
             'status' => $this->status, 'payment_status' => $this->payment_status,
             'source' => $this->source, 'total' => $this->total, 'currency' => $this->currency,
             'confirmed_at' => $this->confirmed_at?->toIso8601String(),
+            'expires_at' => $this->expires_at?->toIso8601String(),
             'items' => OrderItemResource::collection($this->whenLoaded('items')),
         ];
     }

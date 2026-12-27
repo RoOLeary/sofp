@@ -20,13 +20,13 @@ class OrderService
         private PricingService $pricing,
     ) {}
 
-    private function pricingAttributes(array $quote): array
+    private function pricingAttributes(array $quote, ?string $discountCode = null): array
     {
         return [
             'original_unit_price' => $quote['original_unit_price'],
             'unit_price' => $quote['discounted_unit_price'],
             'discount_total' => $quote['discount_total'],
-            'discount_code' => null,
+            'discount_code' => $discountCode,
             'tax_rate' => $quote['tax_rate'],
             'tax_total' => $quote['tax_total'],
             'net_total' => $quote['net_total'],
@@ -160,6 +160,8 @@ class OrderService
                     (int) $existing->customer_id !== $customer->id ||
                     (int) $existing->event_id !== $eventId ||
                     $existing->source !== 'mobile' ||
+                    $existing->payment_status !== 'not_required' ||
+                    (int) $existing->total !== 0 ||
                     $existing->buyer_name !== $buyerName ||
                     $existing->buyer_email !== $buyerEmail ||
                     $items->count() !== 1 ||
@@ -229,6 +231,219 @@ class OrderService
             $this->issuer->issue($order, $actor);
 
             return $order;
+        }, 3);
+    }
+
+
+
+    public function createPendingAppOrder(
+        Customer $customer,
+        int $eventId,
+        int $ticketTypeId,
+        int $quantity,
+        string $buyerName,
+        string $buyerEmail,
+        string $requestKey,
+        ?string $discountCode = null,
+    ): Order {
+        $scopedKey = 'ple:' . hash(
+            'sha256',
+            $customer->id . ':' . strtolower($requestKey)
+        );
+
+        $discountCode = strtoupper(trim($discountCode ?? ''));
+        $discountCode = $discountCode !== '' ? $discountCode : null;
+
+        return DB::transaction(function () use (
+            $customer,
+            $eventId,
+            $ticketTypeId,
+            $quantity,
+            $buyerName,
+            $buyerEmail,
+            $scopedKey,
+            $discountCode,
+        ) {
+            // All inventory mutations lock the event first.
+            $event = Event::query()
+                ->lockForUpdate()
+                ->findOrFail($eventId);
+
+            $customer = Customer::query()
+                ->lockForUpdate()
+                ->findOrFail($customer->id);
+
+            $existing = Order::query()
+                ->where('request_key', $scopedKey)
+                ->lockForUpdate()
+                ->first();
+
+            if ($existing) {
+                $items = $existing->items()->get();
+                $item = $items->first();
+
+                if (
+                    (int) $existing->customer_id !== $customer->id ||
+                    (int) $existing->event_id !== $eventId ||
+                    $existing->source !== 'mobile' ||
+                    $existing->payment_status === 'not_required' ||
+                    $existing->buyer_name !== $buyerName ||
+                    $existing->buyer_email !== $buyerEmail ||
+                    $items->count() !== 1 ||
+                    (int) $item->ticket_type_id !== $ticketTypeId ||
+                    (int) $item->quantity !== $quantity ||
+                    (int) $item->original_unit_price < 1 ||
+                    $item->discount_code !== $discountCode
+                ) {
+                    abort(409, 'This request key has already been used.');
+                }
+
+                // Preserve both the original price and expiry.
+                return $existing;
+            }
+
+            if ($event->status !== 'published') {
+                throw ValidationException::withMessages([
+                    'event_id' => 'This event is not open for registration.',
+                ]);
+            }
+
+            $type = TicketType::query()
+                ->where('event_id', $event->id)
+                ->lockForUpdate()
+                ->findOrFail($ticketTypeId);
+
+            $this->inventory->assertAvailable(
+                $event,
+                $type,
+                $quantity,
+            );
+
+            $activeHold = Order::query()
+                ->where('customer_id', $customer->id)
+                ->where('event_id', $eventId)
+                ->where('status', 'pending')
+                ->where('expires_at', '>', now())
+                ->exists();
+
+            if ($activeHold) {
+                abort(409, 'You already have an active reservation for this event.');
+            }
+
+            if ($type->price <= 0) {
+                throw ValidationException::withMessages([
+                    'ticket_type_id' => 'Use free registration for this ticket type.',
+                ]);
+            }
+
+            $quote = $this->pricing->quote(
+                $type,
+                $quantity,
+                $discountCode,
+            );
+
+            if ($quote['total'] <= 0) {
+                throw ValidationException::withMessages([
+                    'discount_code' => 'Zero-value discounted orders are not yet supported.',
+                ]);
+            }
+
+            $order = Order::create([
+                'customer_id' => $customer->id,
+                'event_id' => $event->id,
+                'reference' => 'ORD-' . Str::ulid(),
+                'request_key' => $scopedKey,
+                'buyer_name' => $buyerName,
+                'buyer_email' => $buyerEmail,
+                'status' => 'pending',
+                'payment_status' => 'pending',
+                'source' => 'mobile',
+                'total' => $quote['total'],
+                'currency' => $quote['currency'],
+                'expires_at' => now()->addMinutes(10),
+            ]);
+
+            $order->items()->create([
+                'ticket_type_id' => $type->id,
+                'ticket_name' => $type->name,
+                'quantity' => $quantity,
+                ...$this->pricingAttributes($quote, $discountCode),
+            ]);
+
+            $actor = AuditActor::supabase(
+                (string) $customer->supabase_user_id,
+            );
+
+            app(AuditService::class)
+                ->recordOrderCreated($actor, $order);
+
+            // No payment confirmed and no tickets issued.
+            return $order;
+        }, 3);
+    }
+
+
+
+    public function expirePendingOrder(int $orderId): bool
+    {
+        $eventId = Order::query()
+            ->whereKey($orderId)
+            ->value('event_id');
+
+        if ($eventId === null) {
+            return false;
+        }
+
+        return DB::transaction(function () use ($orderId, $eventId) {
+            // Preserve event-first locking for inventory mutations.
+            Event::query()->lockForUpdate()->findOrFail($eventId);
+
+            $order = Order::query()
+                ->where('event_id', $eventId)
+                ->lockForUpdate()
+                ->find($orderId);
+
+            if (
+                ! $order ||
+                $order->status !== 'pending' ||
+                $order->payment_status !== 'pending' ||
+                $order->confirmed_at !== null ||
+                $order->expires_at === null ||
+                $order->expires_at->isFuture()
+            ) {
+                return false;
+            }
+
+            // Do not expire an inconsistent order with issued tickets.
+            if ($order->tickets()->exists()) {
+                return false;
+            }
+
+            // Fail closed until payment ownership is established.
+            $hasPayments = \Illuminate\Support\Facades\Schema::hasColumn(
+                'payments',
+                'order_id',
+            )
+                ? DB::table('payments')
+                    ->where('order_id', $orderId)
+                    ->exists()
+                : DB::table('payments')->exists();
+
+            if ($hasPayments) {
+                return false;
+            }
+
+            $order->update([
+                'status' => 'expired',
+                'payment_status' => 'expired',
+            ]);
+
+            app(AuditService::class)->recordOrderExpired(
+                AuditActor::system(),
+                $order,
+            );
+
+            return true;
         }, 3);
     }
 

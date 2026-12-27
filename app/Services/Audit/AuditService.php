@@ -109,6 +109,27 @@ class AuditService
         );
     }
 
+    public function recordOrderExpired(
+        AuditActor $actor,
+        Order $order,
+    ): AuditLog {
+        return $this->recordLifecycle(
+            $actor,
+            'order.expired',
+            'order',
+            (int) $order->id,
+            (int) $order->event_id,
+            [
+                'status' => 'pending',
+                'payment_status' => 'pending',
+            ],
+            [
+                'status' => $order->status,
+                'payment_status' => $order->payment_status,
+            ],
+        );
+    }
+
     public function recordTicketIssued(
         AuditActor $actor,
         Ticket $ticket,

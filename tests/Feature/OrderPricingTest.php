@@ -457,4 +457,212 @@ class OrderPricingTest extends TestCase
             ->assertJsonValidationErrors('total');
     }
 
+
+
+    private function enableReservations(): void
+    {
+        config([
+            'ticketing.reservations_enabled' => true,
+            'ticketing.reservation_test_emails' => [
+                'attendee@example.test',
+            ],
+        ]);
+    }
+
+    private function postReservation(array $payload)
+    {
+        $key = $payload['request_key'];
+
+        unset($payload['request_key']);
+
+        return $this->postJson(
+            '/api/v1/checkout/reservations',
+            $payload,
+            ['Idempotency-Key' => $key],
+        );
+    }
+
+    public function test_reservation_endpoint_is_disabled_by_default(): void
+    {
+        config(['ticketing.reservations_enabled' => false]);
+
+        $f = $this->fixture(2500);
+        $this->authenticate($f['customer']);
+
+        $this->postReservation($this->payload($f))
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('orders', 0);
+    }
+
+    public function test_guest_cannot_create_reservation(): void
+    {
+        $this->enableReservations();
+
+        $f = $this->fixture(2500);
+
+        $this->postReservation($this->payload($f))
+            ->assertUnauthorized();
+
+        $this->assertDatabaseCount('orders', 0);
+    }
+
+    public function test_reservation_requires_allowlisted_identity(): void
+    {
+        $this->enableReservations();
+
+        config([
+            'ticketing.reservation_test_emails' => [
+                'different@example.test',
+            ],
+        ]);
+
+        $f = $this->fixture(2500);
+        $this->authenticate($f['customer']);
+
+        $this->postReservation($this->payload($f))
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('orders', 0);
+    }
+
+    public function test_reservation_api_returns_pricing_and_expiry(): void
+    {
+        $this->enableReservations();
+
+        $f = $this->fixture(2500);
+
+        $f['type']->discountCodes()->create([
+            'code' => 'SAVE10',
+            'type' => 'percentage',
+            'value' => 1000,
+            'is_active' => true,
+        ]);
+
+        $this->authenticate($f['customer']);
+
+        $this->postReservation([
+            ...$this->payload($f),
+            'discount_code' => 'save10',
+        ])
+            ->assertCreated()
+            ->assertJsonPath('data.status', 'pending')
+            ->assertJsonPath('data.payment_status', 'pending')
+            ->assertJsonPath('data.total', 5445)
+            ->assertJsonPath('data.items.0.discount_total', 500)
+            ->assertJsonPath('data.items.0.discount_code', 'SAVE10')
+            ->assertJsonPath('data.items.0.tax_total', 945)
+            ->assertJsonPath('data.items.0.net_total', 4500)
+            ->assertJsonPath('meta.ticket_count', 0)
+            ->assertJsonStructure([
+                'data' => ['expires_at'],
+                'meta' => ['server_time'],
+            ]);
+
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertDatabaseCount('tickets', 0);
+        $this->assertDatabaseCount('payments', 0);
+
+        $report = app(
+            \App\Services\Reporting\ReportingService::class
+        )->overview($f['event']->id);
+
+        $this->assertSame(0, $report['orders']);
+        $this->assertSame(0, $report['issued']);
+    }
+
+    public function test_reservation_api_retry_returns_original_order(): void
+    {
+        $this->enableReservations();
+
+        $f = $this->fixture(2500);
+        $this->authenticate($f['customer']);
+
+        $payload = $this->payload($f);
+
+        $first = $this->postReservation($payload)
+            ->assertCreated()
+            ->json('data');
+
+        $f['type']->update([
+            'price' => 3500,
+            'tax_rate' => '9.00',
+        ]);
+
+        $this->postReservation($payload)
+            ->assertOk()
+            ->assertJsonPath('data.id', $first['id'])
+            ->assertJsonPath('data.total', $first['total'])
+            ->assertJsonPath('data.expires_at', $first['expires_at']);
+
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertDatabaseCount('tickets', 0);
+    }
+
+    public function test_customer_cannot_create_overlapping_event_holds(): void
+    {
+        $this->enableReservations();
+
+        $f = $this->fixture(2500);
+        $this->authenticate($f['customer']);
+
+        $this->postReservation($this->payload($f))
+            ->assertCreated();
+
+        // A different request key must not bypass the hold limit.
+        $this->postReservation($this->payload($f))
+            ->assertConflict();
+
+        $this->assertDatabaseCount('orders', 1);
+    }
+
+    public function test_expired_hold_allows_new_reservation(): void
+    {
+        $this->enableReservations();
+
+        $f = $this->fixture(2500);
+        $this->authenticate($f['customer']);
+
+        $payload = $this->payload($f);
+
+        $this->postReservation($payload)
+            ->assertCreated();
+
+        $this->travel(11)->minutes();
+
+        try {
+            Artisan::call('app:expire-pending-orders');
+
+            $this->postReservation($payload)
+                ->assertOk()
+                ->assertJsonPath('data.status', 'expired');
+
+            $this->postReservation($this->payload($f))
+                ->assertCreated()
+                ->assertJsonPath('data.status', 'pending');
+
+            $this->assertDatabaseCount('orders', 2);
+            $this->assertDatabaseCount('tickets', 0);
+        } finally {
+            $this->travelBack();
+        }
+    }
+
+    public function test_reservation_rejects_client_supplied_total(): void
+    {
+        $this->enableReservations();
+
+        $f = $this->fixture(2500);
+        $this->authenticate($f['customer']);
+
+        $this->postReservation([
+            ...$this->payload($f),
+            'total' => 1,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('total');
+
+        $this->assertDatabaseCount('orders', 0);
+    }
+
 }

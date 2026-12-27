@@ -86,6 +86,20 @@ class TicketType extends Model
                         'ticket_types.id'
                     ),
 
+                'inventory_type_reserved' => InventoryService::reservedOrderItems()
+                    ->selectRaw('COALESCE(SUM(order_items.quantity), 0)')
+                    ->whereColumn(
+                        'order_items.ticket_type_id',
+                        'ticket_types.id'
+                    ),
+
+                'inventory_event_reserved' => InventoryService::reservedOrderItems()
+                    ->selectRaw('COALESCE(SUM(order_items.quantity), 0)')
+                    ->whereColumn(
+                        'orders.event_id',
+                        'ticket_types.event_id'
+                    ),
+
                 'inventory_event_used' => InventoryService::countedTickets()
                     ->selectRaw('COUNT(*)')
                     ->join(
