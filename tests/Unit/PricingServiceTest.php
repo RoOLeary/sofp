@@ -50,26 +50,26 @@ class PricingServiceTest extends TestCase
         $this->assertSame(7500, $quote['net_total']);
     }
 
-    public function test_tax_is_inclusive(): void
+    public function test_tax_is_added_to_base_price(): void
     {
         $quote = $this->pricing()->quote(
             $this->ticketType(12100, '21.00'),
         );
 
-        $this->assertSame(12100, $quote['total']);
-        $this->assertSame(10000, $quote['net_total']);
-        $this->assertSame(2100, $quote['tax_total']);
+        $this->assertSame(14641, $quote['total']);
+        $this->assertSame(12100, $quote['net_total']);
+        $this->assertSame(2541, $quote['tax_total']);
     }
 
     public function test_tax_rounds_to_nearest_cent(): void
     {
         $quote = $this->pricing()->quote(
-            $this->ticketType(1000, '21.00'),
+            $this->ticketType(999, '21.00'),
         );
 
-        $this->assertSame(174, $quote['tax_total']);
-        $this->assertSame(826, $quote['net_total']);
-        $this->assertSame(1000, $quote['total']);
+        $this->assertSame(210, $quote['tax_total']);
+        $this->assertSame(999, $quote['net_total']);
+        $this->assertSame(1209, $quote['total']);
     }
 
     public function test_discount_is_applied_before_tax(): void
@@ -95,9 +95,9 @@ class PricingServiceTest extends TestCase
 
         $this->assertSame(5000, $quote['subtotal']);
         $this->assertSame(500, $quote['discount_total']);
-        $this->assertSame(4500, $quote['total']);
-        $this->assertSame(781, $quote['tax_total']);
-        $this->assertSame(3719, $quote['net_total']);
+        $this->assertSame(5445, $quote['total']);
+        $this->assertSame(945, $quote['tax_total']);
+        $this->assertSame(4500, $quote['net_total']);
     }
 
     public function test_zero_quantity_is_rejected(): void

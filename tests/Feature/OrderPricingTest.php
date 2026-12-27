@@ -227,7 +227,7 @@ class OrderPricingTest extends TestCase
 
         $item = $order->items()->sole();
 
-        $this->assertSame(5000, $order->total);
+        $this->assertSame(6050, $order->total);
         $this->assertSame('simulated', $order->payment_status);
 
         $f['type']->update([
@@ -240,9 +240,9 @@ class OrderPricingTest extends TestCase
         $this->assertSame(2500, $item->original_unit_price);
         $this->assertSame(2500, $item->unit_price);
         $this->assertSame('21.00', $item->tax_rate);
-        $this->assertSame(868, $item->tax_total);
-        $this->assertSame(4132, $item->net_total);
-        $this->assertSame(5000, $item->total);
+        $this->assertSame(1050, $item->tax_total);
+        $this->assertSame(5000, $item->net_total);
+        $this->assertSame(6050, $item->total);
     }
 
 
@@ -275,9 +275,9 @@ class OrderPricingTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.subtotal', 5000)
             ->assertJsonPath('data.discount_total', 500)
-            ->assertJsonPath('data.tax_total', 781)
-            ->assertJsonPath('data.net_total', 3719)
-            ->assertJsonPath('data.total', 4500)
+            ->assertJsonPath('data.tax_total', 945)
+            ->assertJsonPath('data.net_total', 4500)
+            ->assertJsonPath('data.total', 5445)
             ->assertJsonPath('data.discount_applied', true)
             ->assertJsonPath('data.can_register', false);
 

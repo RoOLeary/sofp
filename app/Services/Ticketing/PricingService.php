@@ -35,27 +35,39 @@ class PricingService
         $subtotal = $price * $quantity;
 
         $discountTotal = $unit['discount_amount'] * $quantity;
-        $total = $subtotal - $discountTotal;
+        $netTotal = $subtotal - $discountTotal;
 
         $rate = $this->taxBasisPoints($unit['tax_rate']);
-        $divisor = 10000 + $rate;
 
-        // Extract inclusive tax, rounded to the nearest cent.
-        // Quotient and remainder avoid multiplying a large total.
-        $taxTotal =
-            intdiv($total, $divisor) * $rate
-            + intdiv(
-                ($total % $divisor) * $rate
-                + intdiv($divisor, 2),
-                $divisor
-            );
+        // Calculate tax on the discounted base price.
+        // Round to the nearest cent without floating-point maths.
+        $whole = intdiv($netTotal, 10000);
+        $remainderTax = intdiv(
+            ($netTotal % 10000) * $rate + 5000,
+            10000,
+        );
+
+        if (
+            $rate > 0
+            && $whole > intdiv(PHP_INT_MAX - $remainderTax, $rate)
+        ) {
+            throw new InvalidArgumentException('Tax amount is too large.');
+        }
+
+        $taxTotal = $whole * $rate + $remainderTax;
+
+        if ($netTotal > PHP_INT_MAX - $taxTotal) {
+            throw new InvalidArgumentException('Order total is too large.');
+        }
+
+        $total = $netTotal + $taxTotal;
 
         return [
             ...$unit,
             'quantity' => $quantity,
             'subtotal' => $subtotal,
             'discount_total' => $discountTotal,
-            'net_total' => $total - $taxTotal,
+            'net_total' => $netTotal,
             'tax_total' => $taxTotal,
             'total' => $total,
         ];
