@@ -81,6 +81,16 @@
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
+                    icon="photo"
+                    :tooltip="__('Media library')"
+                    :href="route('admin.media.index')"
+                    :current="request()->routeIs('admin.media.*')"
+                    wire:navigate
+                >
+                    {{ __('Media library') }}
+                </flux:sidebar.item>
+
+                <flux:sidebar.item
                     icon="tag"
                     :tooltip="__('Categories')"
                     :href="route('admin.categories.index')"

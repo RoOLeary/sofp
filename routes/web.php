@@ -53,6 +53,11 @@ Route::view('/dashboard', 'dashboard')
         Route::livewire('/talks/{talk}/edit', 'pages::talks.form')
             ->name('talks.edit');
 
+        // Media library
+
+        Route::livewire('/media', 'pages::media')
+            ->name('media.index');
+
         // Categories
 
         Route::livewire('/categories', 'pages::categories.index')
