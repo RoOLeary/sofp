@@ -17,7 +17,22 @@ class OrderService
     public function __construct(
         private InventoryService $inventory,
         private TicketIssuingService $issuer,
+        private PricingService $pricing,
     ) {}
+
+    private function pricingAttributes(array $quote): array
+    {
+        return [
+            'original_unit_price' => $quote['original_unit_price'],
+            'unit_price' => $quote['discounted_unit_price'],
+            'discount_total' => $quote['discount_total'],
+            'discount_code' => null,
+            'tax_rate' => $quote['tax_rate'],
+            'tax_total' => $quote['tax_total'],
+            'net_total' => $quote['net_total'],
+            'total' => $quote['total'],
+        ];
+    }
 
     public function createManualOrder(
         int $customerId,
@@ -53,7 +68,8 @@ class OrderService
             $customer = Customer::findOrFail($customerId);
 
             $this->inventory->assertAvailable($event, $type, $quantity);
-            $total = $type->price * $quantity;
+            $quote = $this->pricing->quote($type, $quantity);
+            $total = $quote['total'];
 
             if ($total > 0 && !$simulatePayment) {
                 throw ValidationException::withMessages([
@@ -80,8 +96,7 @@ class OrderService
                 'ticket_type_id' => $type->id,
                 'ticket_name' => $type->name,
                 'quantity' => $quantity,
-                'unit_price' => $type->price,
-                'total' => $total,
+                ...$this->pricingAttributes($quote),
             ]);
 
             $operator = auth()->user();
@@ -180,6 +195,8 @@ class OrderService
                 $quantity
             );
 
+            $quote = $this->pricing->quote($type, $quantity);
+
             $order = Order::create([
                 'customer_id' => $customer->id,
                 'event_id' => $event->id,
@@ -199,8 +216,7 @@ class OrderService
                 'ticket_type_id' => $type->id,
                 'ticket_name' => $type->name,
                 'quantity' => $quantity,
-                'unit_price' => 0,
-                'total' => 0,
+                ...$this->pricingAttributes($quote),
             ]);
 
             $actor = AuditActor::supabase(

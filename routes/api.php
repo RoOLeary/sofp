@@ -141,6 +141,17 @@ Route::post(
     ->middleware(\App\Http\Middleware\VerifySupabaseToken::class)
     ->name('api.v1.orders.store');
 
+// Authenticated checkout quotation (read-only).
+Route::post(
+    '/v1/checkout/quote',
+    \App\Http\Controllers\Api\V1\CheckoutQuoteController::class
+)
+    ->middleware([
+        \App\Http\Middleware\VerifySupabaseToken::class,
+        'throttle:30,1',
+    ])
+    ->name('api.v1.checkout.quote');
+
 // Authenticated attendee tickets.
 Route::get(
     '/v1/me/tickets',
